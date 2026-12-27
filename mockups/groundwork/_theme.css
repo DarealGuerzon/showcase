@@ -1,0 +1,42 @@
+:root {
+  --font: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-display: 'Newsreader', Georgia, serif;
+  --serif: 'Newsreader', Georgia, serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --bg: #f4f1ea;
+  --surface: #fffdf8;
+  --surface-2: #f0ece2;
+  --ink: #1f1d1a;
+  --muted: #5f5a51;
+  --faint: #938c7f;
+  --line: #e4ded1;
+  --brand: #a2462a;
+  --brand-soft: #f6e4dc;
+  --good: #3f7a4f;
+  --good-soft: #e3efe4;
+  --warn: #9a6a12;
+  --warn-soft: #f7ecd3;
+  --bad: #a8362f;
+  --bad-soft: #f8e1de;
+  --mark: #f6e3a3;
+  --radius: 8px;
+  --shadow: 0 1px 2px rgb(60 40 20 / 0.05);
+  --hero-bg: #ece6da;
+  --hero-glow: #f3d9c9;
+  --hero-grid: rgb(60 40 20 / 0.05);
+}
+h1, h2, h3 { letter-spacing: -0.005em; font-weight: 600; }
+.side { background: #ebe6db; border-color: #ddd6c7; }
+.side__logo { background: var(--ink); color: #f4f1ea; border-radius: 6px; font-family: var(--serif); font-size: 16px; font-weight: 600; }
+.side__brand { font-family: var(--serif); font-size: 19px; font-weight: 600; }
+.nav.is-on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); border: 1px solid var(--line); }
+.nav svg, .ico { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.mono { font-family: var(--mono); }
+.top { background: var(--bg); }
+.btn--primary { background: var(--ink); border-color: var(--ink); color: #fbf8f1; }
+.cite { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 4px; background: var(--brand); color: #fff; font: 600 10.5px/1 var(--font); vertical-align: 3px; margin: 0 1px; }
+mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 2px; }
+.scope { border: 1px solid #d8d0bf; background: var(--surface); border-radius: 8px; padding: 12px; font-size: 12px; }
+.score { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11.5px; }
+.score .bar { width: 64px; height: 5px; }
+.score .bar > i { background: var(--brand); }

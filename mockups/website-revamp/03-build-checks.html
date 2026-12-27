@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .builds { display: flex; flex-direction: column; }
+  .b { display: flex; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .b.is-on { background: var(--surface-2); box-shadow: inset 2px 0 0 var(--ink); }
+  .b__dot { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; flex: none; margin-top: 1px; }
+  .pass { background: var(--good-soft); color: var(--good); }
+  .fail { background: var(--bad-soft); color: var(--bad); }
+  .step { display: grid; grid-template-columns: 22px 1fr auto 60px; gap: 12px; align-items: center; padding: 6.5px 16px; border-bottom: 1px solid var(--line); }
+  .step:last-child { border-bottom: 0; }
+  .step .t { font-weight: 600; }
+  .step .d { color: var(--faint); font-size: 12px; }
+  .step .dur { font-family: var(--mono); font-size: 11.5px; color: var(--faint); text-align: right; }
+  .ck { width: 18px; height: 18px; border-radius: 50%; background: var(--good-soft); display: grid; place-items: center; }
+  .sm th, .sm td { padding: 7px 14px; white-space: nowrap; font-size: 12.5px; }
+  .sm td.n, .sm th.n { text-align: right; }
+  .sw { display: inline-flex; width: 30px; height: 18px; border-radius: 4px; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; margin-right: 8px; vertical-align: -4px; border: 1px solid rgb(255 255 255 / 0.08); }
+  .log { font-family: var(--mono); font-size: 11.5px; line-height: 1.6; background: #0b0d0f; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; color: var(--muted); white-space: pre; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="hdr" id="hdr"></header>
+  <script src="_ui.js"></script>
+  <script>header('Build checks')</script>
+
+  <div class="body">
+    <div class="page-title">
+      <div>
+        <h1 style="font-size:25px">The build refuses to ship a broken page</h1>
+        <p>Missing content fields and failing colour contrast stop the build before anything reaches the host.</p>
+      </div>
+      <div class="row"><span class="badge" style="background:var(--good-soft);color:var(--good);padding:5px 11px"><i class="dot"></i>Build #61 · 8 of 8 checks pass</span><span class="btn">Download dist.zip</span></div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:270px 1fr 1fr;flex:1;min-height:0">
+      <div class="card builds" style="overflow:hidden">
+        <div class="card__head">Builds <span class="faint" style="font-weight:500;font-size:12px">main</span></div>
+        <script>
+          const ok = '<svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 5.2 4.2 7.4 8 3" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>'
+          const no = '<svg width="10" height="10" viewBox="0 0 10 10"><path d="M3 3l4 4M7 3 3 7" stroke="currentColor" stroke-width="1.8"/></svg>'
+          document.write([
+            [61, 1, 'Launch build', '11 Dec, 3:22 AM', 'on', '38s'],
+            [60, 1, 'Final copy, footer links', '10 Dec, 9:14 PM', '', '37s'],
+            [59, 0, 'Second service page', '10 Dec, 6:02 PM', '', 'content schema'],
+            [58, 1, 'Logo refresh', '9 Dec, 4:40 PM', '', '39s'],
+            [57, 0, 'Revision 2 colours', '8 Dec, 11:05 AM', '', 'contrast'],
+            [56, 1, 'Revision 2 layout', '7 Dec, 7:48 PM', '', '36s'],
+            [55, 1, 'Enquiry handler', '5 Dec, 2:15 PM', '', '35s'],
+            [54, 1, 'Redirect map', '4 Dec, 10:30 AM', '', '34s'],
+            [53, 1, 'Content collections', '3 Dec, 5:12 PM', '', '33s'],
+          ].map(([n, p, m, t, on, d]) => `<div class="b ${on ? 'is-on' : ''}">
+            <span class="b__dot ${p ? 'pass' : 'fail'}">${p ? ok : no}</span>
+            <div style="min-width:0;flex:1"><div class="row between"><span class="mono" style="color:var(--ink)">#${n}</span><span class="mono" style="font-size:11px;color:${p ? 'var(--faint)' : 'var(--bad)'}">${d}</span></div>
+            <div style="font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${m}</div><div class="faint" style="font-size:11.5px">${t}</div></div></div>`).join(''))
+        </script>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;min-height:0">
+        <div class="card" style="overflow:hidden">
+          <div class="card__head">Build #61 <span class="faint mono" style="font-weight:400;font-size:11.5px">38.4s total</span></div>
+          <script>
+            document.write([
+              ['Content schema', '13 pages, every required field present', '0.4s'],
+              ['Type check', 'astro check, 0 errors, 0 warnings', '6.1s'],
+              ['Contrast, WCAG AA', '28 text and background pairs, lowest 4.61:1', '0.2s'],
+              ['Static pages', '13 HTML pages, 0 client framework', '9.8s'],
+              ['Images', '41 sources to AVIF and WebP, 3 widths each', '14.2s'],
+              ['Fonts', '2 families self-hosted, subset at build', '1.9s'],
+              ['Cache headers', 'hashed assets 1 year, HTML revalidates', '0.1s'],
+              ['Package for host', 'dist.zip for the existing cPanel account', '5.7s'],
+            ].map(([t, d, s]) => `<div class="step"><span class="ck">${ok.replace('currentColor', '#2fcf78')}</span><div><div class="t">${t}</div><div class="d">${d}</div></div><span class="badge" style="background:var(--good-soft);color:var(--good)">pass</span><span class="dur">${s}</span></div>`).join(''))
+          </script>
+        </div>
+        <div class="card card__body" style="flex:1;padding:14px 16px">
+          <div class="row between"><span style="font-weight:600">Build #59 failed, nothing deployed</span><span class="badge" style="background:var(--bad-soft);color:var(--bad)">content schema</span></div>
+          <div class="log" style="margin-top:10px"><span style="color:var(--bad)">[content]</span> src/content/services/second-service.md
+  <span style="color:var(--ink)">summary</span>: Required
+  <span style="color:var(--ink)">hero.alt</span>: Expected string, received undefined
+<span style="color:var(--bad)">Build failed:</span> 2 content errors in 1 file.</div>
+          <div class="row between" style="margin-top:14px"><span style="font-weight:600">Build #57 failed, nothing deployed</span><span class="badge" style="background:var(--bad-soft);color:var(--bad)">contrast</span></div>
+          <div class="log" style="margin-top:10px"><span style="color:var(--bad)">[contrast]</span> accent on tint  2.9:1  needs 4.5:1
+<span style="color:var(--bad)">Build failed:</span> 1 of 28 pairs below WCAG AA.</div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;min-height:0">
+        <div class="card" style="overflow:hidden">
+          <div class="card__head">Contrast pairs <span class="faint" style="font-weight:500;font-size:12px">AA: 4.5 body, 3.0 large</span></div>
+          <table class="table sm">
+            <thead><tr><th>Text on background</th><th class="n">Ratio</th><th class="n">Result</th></tr></thead>
+            <tbody>
+              <tr><td><span class="sw" style="background:#f7f7f5;color:#1a1d21">Aa</span>Body on page</td><td class="n num">15.2:1</td><td class="n g mono">AA</td></tr>
+              <tr><td><span class="sw" style="background:#f7f7f5;color:#555c64">Aa</span>Muted on page</td><td class="n num">6.9:1</td><td class="n g mono">AA</td></tr>
+              <tr><td><span class="sw" style="background:#ffffff;color:#2c5d8f">Aa</span>Link on white</td><td class="n num">6.4:1</td><td class="n g mono">AA</td></tr>
+              <tr><td><span class="sw" style="background:#2c5d8f;color:#ffffff">Aa</span>Button text</td><td class="n num">6.4:1</td><td class="n g mono">AA</td></tr>
+              <tr><td><span class="sw" style="background:#e9f0f6;color:#3a6a98">Aa</span>Accent on tint</td><td class="n num">4.61:1</td><td class="n g mono">AA</td></tr>
+              <tr><td><span class="sw" style="background:#1a1d21;color:#c9ced3">Aa</span>Footer on dark</td><td class="n num">11.3:1</td><td class="n g mono">AA</td></tr>
+              <tr style="opacity:.75"><td><span class="sw" style="background:#e9f0f6;color:#7f9bb5">Aa</span>Accent on tint, #57</td><td class="n num">2.9:1</td><td class="n r mono">fail</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card" style="overflow:hidden;flex:1">
+          <div class="card__head">Page weight <span class="faint" style="font-weight:500;font-size:12px">transferred, first visit</span></div>
+          <table class="table sm">
+            <thead><tr><th>Page</th><th class="n">HTML</th><th class="n">CSS</th><th class="n">JS</th><th class="n">Images</th><th class="n">Total</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">/</td><td class="n num">14 KB</td><td class="n num">9 KB</td><td class="n num">1 KB</td><td class="n num">142 KB</td><td class="n num" style="color:var(--ink)">166 KB</td></tr>
+              <tr><td class="mono">/services/</td><td class="n num">12 KB</td><td class="n num">9 KB</td><td class="n num">1 KB</td><td class="n num">96 KB</td><td class="n num" style="color:var(--ink)">118 KB</td></tr>
+              <tr><td class="mono">/about-us/</td><td class="n num">11 KB</td><td class="n num">9 KB</td><td class="n num">1 KB</td><td class="n num">88 KB</td><td class="n num" style="color:var(--ink)">109 KB</td></tr>
+              <tr><td class="mono">/industries/</td><td class="n num">10 KB</td><td class="n num">9 KB</td><td class="n num">1 KB</td><td class="n num">64 KB</td><td class="n num" style="color:var(--ink)">84 KB</td></tr>
+              <tr><td class="mono">/contact-us/</td><td class="n num">9 KB</td><td class="n num">9 KB</td><td class="n num">2 KB</td><td class="n num">18 KB</td><td class="n num" style="color:var(--ink)">38 KB</td></tr>
+            </tbody>
+          </table>
+          <div class="faint" style="font-size:12px;padding:10px 14px;border-top:1px solid var(--line)">Repeat visits fetch only the HTML: hashed CSS, JS and images are cached for a year.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

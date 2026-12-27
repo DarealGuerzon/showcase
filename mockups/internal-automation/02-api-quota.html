@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .table td, .table th { padding: 7px 12px; white-space: nowrap; }
+  .seg { display: inline-flex; border: 1px solid #2d3637; border-radius: 6px; overflow: hidden; }
+  .seg span { padding: 5px 11px; font-size: 11.5px; font-weight: 500; color: var(--muted); border-right: 1px solid #2d3637; }
+  .seg span:last-child { border-right: 0; }
+  .seg span.on { background: var(--surface-2); color: var(--ink); }
+  .legend { display: flex; gap: 14px; font-size: 11.5px; color: var(--muted); }
+  .legend span { display: inline-flex; gap: 6px; align-items: center; }
+  .legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+  .meter { height: 6px; width: 120px; background: #243031; border-radius: 3px; overflow: hidden; display: inline-block; vertical-align: middle; }
+  .meter i { display: block; height: 100%; border-radius: 3px; }
+  .layer { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .layer:last-child { border-bottom: 0; }
+  .layer .n { width: 22px; height: 22px; border-radius: 6px; background: var(--surface-2); display: grid; place-items: center; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .layer b { font-weight: 600; display: block; }
+  .layer small { color: var(--faint); font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="side__brand"><span class="side__logo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12h4l3-7 4 14 3-7h2"/></svg></span>Ops Automation</div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Overview</div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a4 4 0 0 1 4 4v5.5"/></svg>Workflows <span class="nav__count">10</span></div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg>Report builder</div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h7"/></svg>Content pipeline <span class="nav__count">23</span></div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/></svg>Clients <span class="nav__count">48</span></div>
+    <div class="side__group">Platform</div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Data sources</div>
+    <div class="nav is-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18M6 16v-5M11 16V8M16 16v-3M21 16V5"/></svg>API quota</div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Env Vault</div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg>Health</div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>Logs</div>
+    <div class="side__foot">
+      <span class="avatar" style="background:#2f6f5a">DG</span>
+      <div style="min-width:0"><div style="font-weight:600">Dana Garcia</div><div class="faint" style="font-size:11px">Admin · release owner</div></div>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <div class="crumbs">Platform / <span style="color:var(--ink)">API quota</span></div>
+      <div class="row" style="margin-left:auto"><span class="m faint">window resets in 23 min</span><span class="btn">Export CSV</span></div>
+    </div>
+    <div class="content">
+      <div class="page-title">
+        <div><h1 style="font-size:21px">GitHub API quota by identity</h1><p>Each identity gets 5,000 calls an hour. Cron used to share one token with every person on the team.</p></div>
+        <span class="seg"><span>24 h</span><span class="on">7 days</span><span>30 days</span></span>
+      </div>
+
+      <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:12px">
+        <div class="card kpi"><div class="kpi__label muted">cron-app, this hour</div><div class="kpi__value num" style="color:var(--brand)">1,240</div><div class="kpi__delta muted">25% of its own 5,000</div></div>
+        <div class="card kpi"><div class="kpi__label muted">Busiest person, this hour</div><div class="kpi__value num" style="color:var(--warn)">412</div><div class="kpi__delta muted">8% · never competes with cron</div></div>
+        <div class="card kpi"><div class="kpi__label muted">404s served from cache, today</div><div class="kpi__value num">1,870</div><div class="kpi__delta">2 min TTL, calls not spent</div></div>
+        <div class="card kpi"><div class="kpi__label muted">Write-mirror commits per day</div><div class="kpi__value num">0 <span style="font-size:13px;color:var(--faint);font-weight:500;text-decoration:line-through">~3,000</span></div><div class="kpi__delta">mirror removed 17 Dec</div></div>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column">
+        <div class="card__head"><span>Calls per hour, last 7 days</span><div class="legend"><span><i style="background:var(--bad)"></i>shared token (before)</span><span><i style="background:var(--brand)"></i>cron-app</span><span><i style="background:var(--warn)"></i>people</span><span><i style="background:transparent;border-top:1.5px dashed #95a39e;height:0"></i>5,000 / h limit</span></div></div>
+        <div class="card__body" style="padding:10px 14px 6px"><svg id="q" width="100%" height="232"></svg></div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1fr 380px;gap:14px;flex:1;min-height:0">
+        <div class="card" style="overflow:hidden">
+          <div class="card__head">Identities <span class="m faint" style="font-weight:400">current window</span></div>
+          <table class="table">
+            <thead><tr><th>Identity</th><th>Token</th><th>Used this hour</th><th style="text-align:right">Left</th><th>Top caller</th></tr></thead>
+            <tbody>
+              <tr><td><span class="id id--cron">cron-app</span></td><td class="muted">GitHub App installation</td><td><span class="meter"><i style="width:24.8%;background:var(--brand)"></i></span> <span class="m">1,240</span></td><td class="m" style="text-align:right">3,760</td><td class="m faint">rank-pull.fetchClients</td></tr>
+              <tr><td><span class="id id--user">dana.garcia</span></td><td class="muted">User OAuth</td><td><span class="meter"><i style="width:8.2%;background:var(--warn)"></i></span> <span class="m">412</span></td><td class="m" style="text-align:right">4,588</td><td class="m faint">report-builder.export</td></tr>
+              <tr><td><span class="id id--user">leo.ramirez</span></td><td class="muted">User OAuth</td><td><span class="meter"><i style="width:5.1%;background:var(--warn)"></i></span> <span class="m">256</span></td><td class="m" style="text-align:right">4,744</td><td class="m faint">content.saveDraft</td></tr>
+              <tr><td><span class="id id--user">mira.tan</span></td><td class="muted">User OAuth</td><td><span class="meter"><i style="width:2.6%;background:var(--warn)"></i></span> <span class="m">131</span></td><td class="m" style="text-align:right">4,869</td><td class="m faint">clients.list</td></tr>
+              <tr style="opacity:.6"><td><span class="id" style="color:var(--bad);border-color:rgb(239 111 94 / .35)">shared-token</span></td><td class="muted">Personal access token</td><td class="m faint">revoked 18 Dec</td><td class="m" style="text-align:right">n/a</td><td class="m faint">was everything</td></tr>
+            </tbody>
+          </table>
+          <div style="padding:10px 14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);display:flex;gap:10px;align-items:flex-start"><span class="id id--cron" style="flex:none">wrapper</span><span>Internal fetches made during a cron run inherit the cron identity through request context, so a job never falls back to a person's token.</span></div>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column">
+          <div class="card__head">Read fallback chain <span class="m faint" style="font-weight:400">critical reads, 24 h</span></div>
+          <div class="card__body" style="padding-top:4px;padding-bottom:6px">
+            <div class="layer"><span class="n">1</span><div><b>Request cache</b><small>same request in the last 2 min</small></div><span class="m">61.2%</span></div>
+            <div class="layer"><span class="n">2</span><div><b>DB mirror</b><small>synced copy in Postgres</small></div><span class="m">35.1%</span></div>
+            <div class="layer"><span class="n">3</span><div><b>GitHub API</b><small>live read, counted against quota</small></div><span class="m">3.4%</span></div>
+            <div class="layer"><span class="n">4</span><div><b>Build-time seed</b><small>last known good, shipped with the build</small></div><span class="m">0.3%</span></div>
+            <div class="layer"><span class="n" style="color:var(--bad)">5</span><div><b>Health probe</b><small>nothing left: fail loudly, never write empty</small></div><span class="m" style="color:var(--bad)">0 events</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+function rng(seed){ let s = seed; return () => (s = (s * 9301 + 49297) % 233280) / 233280 }
+const svg = document.getElementById('q'), W = svg.getBoundingClientRect().width, H = 232
+const L = 44, T = 14, B = H - 22, n = 168, r = rng(7)
+const x = i => L + i / (n - 1) * (W - L - 4), y = v => B - v / 5600 * (B - T)
+let out = ''
+for (const v of [0, 1000, 2000, 3000, 4000, 5000]) out += `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 5000 ? '#95a39e' : '#202829'}" ${v === 5000 ? 'stroke-dasharray="5 4"' : ''}/><text x="0" y="${y(v) + 4}" font-size="10" fill="#67746f" font-family="Geist Mono">${v ? v / 1000 + 'k' : '0'}</text>`
+const days = ['Wed 16', 'Thu 17', 'Fri 18', 'Sat 19', 'Sun 20', 'Mon 21', 'Tue 22']
+days.forEach((d, k) => { out += `<text x="${x(k * 24) + 2}" y="${H - 4}" font-size="10" fill="#67746f" font-family="Geist Mono">${d}</text>`; if (k) out += `<line x1="${x(k * 24)}" x2="${x(k * 24)}" y1="${T}" y2="${B}" stroke="#1b2223"/>` })
+// before: one shared token pinned at the limit; after day 2: split identities
+const shared = [], cron = [], ppl = []
+for (let i = 0; i < n; i++) {
+  const h = i % 24, work = h >= 9 && h <= 18 ? 1 : 0.35
+  if (i < 30) shared.push([x(i), y(Math.min(5000, 3800 + r() * 1600 + (work > .5 ? 600 : 0)))])
+  else if (i < 44) shared.push([x(i), y(2600 + r() * 900 - (i - 30) * 60)])
+  if (i >= 40) {
+    const c = (h === 3 ? 2300 : h % 6 === 0 ? 1600 : 900) + r() * 350 - (i > 96 ? 250 : 0)
+    cron.push([x(i), y(c)])
+    ppl.push([x(i), y((180 + r() * 240) * (work > .5 ? 2.2 : 0.6))])
+  }
+}
+const path = (p, c, w) => `<path d="M${p.map(q => q.map(v => v.toFixed(1)).join(' ')).join(' L')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`
+out += `<rect x="${x(0)}" y="${y(5000)}" width="${x(29) - x(0)}" height="${y(4700) - y(5000)}" fill="rgb(239 111 94 / .14)"/>`
+out += path(shared, '#ef6f5e', 1.6) + path(ppl, '#e0a84a', 1.4) + path(cron, '#4cc38a', 1.6)
+const note = (i, label, yy) => `<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${B}" stroke="#95a39e" stroke-dasharray="2 3"/><rect x="${x(i) + 4}" y="${yy}" width="${label.length * 6.6 + 16}" height="18" rx="4" fill="#1a2021" stroke="#2d3637"/><text x="${x(i) + 10}" y="${yy + 12.5}" font-size="10.5" fill="#e4ebe8" font-family="Geist">${label}</text>`
+out += note(30, 'Write mirror removed', 20) + note(40, 'cron gets its own App token', 46) + note(60, '404s cached for 2 min', 72)
+out += `<text x="${x(2)}" y="${y(5000) - 5}" font-size="10.5" fill="#ef6f5e" font-family="Geist">hitting 0 remaining every hour</text>`
+svg.innerHTML = out
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .top { padding: 12px 28px; }
+  .content { gap: 14px; padding: 18px 28px 22px; }
+  .hd { display: flex; align-items: flex-end; justify-content: space-between; }
+  .hd h1 { font-size: 40px; line-height: 1; margin-top: 6px; }
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg span { padding: 7px 14px; font-family: var(--mono); font-size: 12px; color: var(--muted); border-right: 1px solid var(--line); }
+  .seg span:last-child { border-right: 0; }
+  .seg span.is-on { background: var(--brand-soft); color: var(--brand); }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .k { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .k b { display: block; font-family: var(--mono); font-size: 28px; font-weight: 600; line-height: 1; margin-top: 8px; }
+  .k b small { font-size: 13px; color: var(--faint); margin-left: 2px; }
+  .k .d { font-family: var(--mono); font-size: 11.5px; margin-top: 6px; color: var(--muted); }
+  .g1 { display: grid; grid-template-columns: 1.75fr 1fr; gap: 12px; flex: 1.25; min-height: 0; }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; flex: 1; min-height: 0; }
+  .c { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; min-height: 0; }
+  .c h3 { font-size: 14px; letter-spacing: 0.04em; }
+  .legend { display: flex; gap: 14px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+  .legend i { display: inline-block; width: 10px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+  .axis { font-family: var(--mono); font-size: 10.5px; color: var(--faint); display: flex; justify-content: space-between; }
+  .vbars { flex: 1; display: flex; align-items: flex-end; gap: 10px; padding-top: 12px; min-height: 0; }
+  .vbars div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 5px; }
+  .vbars i { width: 100%; border-radius: 4px 4px 2px 2px; background: #2e2e35; display: block; }
+  .vbars span { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+  .heat { display: grid; grid-template-columns: 34px repeat(7, 1fr); gap: 5px; margin-top: 12px; flex: 1; align-content: space-between; }
+  .heat i { height: 22px; border-radius: 4px; background: var(--good); display: block; }
+  .heat i.p { background: var(--warn); }
+  .heat i.x { background: #2a2a30; }
+  .heat i.f { background: transparent; border: 1px dashed var(--line); }
+  .heat span { font-family: var(--mono); font-size: 10px; color: var(--faint); align-self: center; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-today" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15" r="2"/></symbol>
+  <symbol id="i-log" viewBox="0 0 24 24"><path d="M6 4h12v16H6z"/><path d="M9 9h6M9 13h6M9 17h3"/></symbol>
+  <symbol id="i-trends" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+  <symbol id="i-prog" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></symbol>
+  <symbol id="i-set" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9L7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+</defs></svg>
+<div class="app">
+  <aside class="side">
+    <div class="side__brand"><span class="side__logo">FB</span>FitBuddy</div>
+    <div class="nav"><svg><use href="#i-today"/></svg>Today</div>
+    <div class="nav"><svg><use href="#i-log"/></svg>Log</div>
+    <div class="nav is-on"><svg><use href="#i-trends"/></svg>Trends</div>
+    <div class="nav"><svg><use href="#i-prog"/></svg>Program</div>
+    <div class="nav"><svg><use href="#i-set"/></svg>Settings</div>
+    <div class="side__group">Lifts tracked</div>
+    <div class="mono" style="padding:0 8px;font-size:12px;line-height:2.1;color:var(--muted)">
+      <div class="row between"><span style="color:var(--ink)">Back squat</span><span>112.5</span></div>
+      <div class="row between"><span style="color:var(--ink)">Romanian DL</span><span>105.0</span></div>
+      <div class="row between"><span style="color:var(--ink)">Bench press</span><span>72.9</span></div>
+      <div class="row between"><span style="color:var(--ink)">Barbell row</span><span>66.0</span></div>
+      <div class="row between"><span style="color:var(--ink)">Overhead press</span><span>45.0</span></div>
+      <div class="row between"><span style="color:var(--ink)">Split squat</span><span>58.7</span></div>
+    </div>
+    <div class="mono" style="padding:8px 8px 0;font-size:10.5px;color:var(--faint)">Best e1RM per lift, kg</div>
+    <div class="side__foot">
+      <span class="avatar">R</span>
+      <div style="flex:1"><div style="font-weight:600">Rafa</div><div class="faint" style="font-size:11px">Own history only</div></div>
+      <svg class="ico" style="color:var(--faint)"><use href="#i-lock"/></svg>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <div class="crumbs mono">TRENDS · 2 NOV TO 22 DEC 2026</div>
+      <span class="btn" style="margin-left:auto">Export CSV</span>
+    </div>
+    <div class="content">
+      <div class="hd">
+        <div><div class="eyebrow">Blocks 1 and 2 · 8 weeks · 37 sessions</div><h1>Trends</h1></div>
+        <div class="seg"><span>4 wk</span><span class="is-on">8 wk</span><span>Block</span><span>All</span></div>
+      </div>
+
+      <div class="kpis">
+        <div class="k"><div class="eyebrow">Weight vs target</div><b>78.4<small>kg</small></b><div class="d">+1.6 kg from 76.8 · −2.0 in 8 wk</div></div>
+        <div class="k"><div class="eyebrow">Adherence streak</div><b style="color:var(--good)">18<small>d</small></b><div class="d">protein and deficit both hit</div></div>
+        <div class="k"><div class="eyebrow">Squat e1RM</div><b style="color:var(--brand)">112.5<small>kg</small></b><div class="d" style="color:var(--good)">+12.5 kg since 2 Nov</div></div>
+        <div class="k"><div class="eyebrow">Last week volume</div><b>11,840<small>kg</small></b><div class="d" style="color:var(--good)">+8% vs previous week</div></div>
+      </div>
+
+      <div class="g1">
+        <div class="c">
+          <div class="row between"><h3>Estimated 1RM by lift</h3>
+            <div class="legend"><span><i style="background:#ff6b1a"></i>Squat</span><span><i style="background:#e0a440"></i>RDL</span><span><i style="background:#edebe7"></i>Bench</span><span><i style="background:#6fa682"></i>OHP</span></div></div>
+          <svg viewBox="0 0 760 236" preserveAspectRatio="none" style="width:100%;flex:1;min-height:0;margin-top:8px" aria-hidden="true">
+            <rect x="290" y="10" width="100" height="200" fill="#ffffff" opacity=".025"/>
+            <text x="340" y="24" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#5e5a55">DELOAD</text>
+            <g stroke="#28282e" stroke-width="1"><line x1="40" y1="200" x2="760" y2="200"/><line x1="40" y1="157" x2="760" y2="157"/><line x1="40" y1="114" x2="760" y2="114"/><line x1="40" y1="71" x2="760" y2="71"/><line x1="40" y1="28" x2="760" y2="28"/></g>
+            <g font-family="IBM Plex Mono" font-size="10" fill="#5e5a55"><text x="0" y="203">40</text><text x="0" y="160">60</text><text x="0" y="117">80</text><text x="0" y="74">100</text><text x="0" y="31">120</text></g>
+            <polyline points="40,66.7 140,62.0 240,57.3 340,57.3 440,50.3 540,48.0 640,43.3 740,37.5" fill="none" stroke="#ff6b1a" stroke-width="2.5"/>
+            <polyline points="40,85.3 140,78.3 240,73.7 340,69.0 440,69.0 540,64.3 640,59.7 740,55.0" fill="none" stroke="#e0a440" stroke-width="2"/>
+            <polyline points="40,150.7 140,148.3 240,146.0 340,141.3 440,139.7 540,136.7 640,136.7 740,129.9" fill="none" stroke="#edebe7" stroke-width="2"/>
+            <polyline points="40,206.7 140,204.3 240,204.3 340,200.8 440,199.7 540,199.7 640,197.3 740,195.0" fill="none" stroke="#6fa682" stroke-width="2" transform="translate(0 -12)"/>
+            <g fill="#0d0d0f" stroke-width="2"><circle cx="740" cy="37.5" r="4" stroke="#ff6b1a"/><circle cx="740" cy="55" r="4" stroke="#e0a440"/><circle cx="740" cy="129.9" r="4" stroke="#edebe7"/><circle cx="740" cy="183" r="4" stroke="#6fa682"/></g>
+          </svg>
+          <div class="axis" style="padding-left:40px;margin-top:4px"><span>2 Nov</span><span>9 Nov</span><span>16 Nov</span><span>23 Nov</span><span>30 Nov</span><span>7 Dec</span><span>14 Dec</span><span>21 Dec</span></div>
+        </div>
+        <div class="c">
+          <div class="row between"><h3>Weekly volume</h3><span class="mono" style="font-size:11px;color:var(--faint)">reps × kg, lifts only</span></div>
+          <div class="vbars">
+            <div><span>8.2k</span><i style="height:62%"></i><span>2 Nov</span></div>
+            <div><span>9.1k</span><i style="height:69%"></i><span>9 Nov</span></div>
+            <div><span>9.6k</span><i style="height:73%"></i><span>16 Nov</span></div>
+            <div><span>6.1k</span><i style="height:46%;opacity:.5"></i><span>23 Nov</span></div>
+            <div><span>10.2k</span><i style="height:77%"></i><span>30 Nov</span></div>
+            <div><span>10.9k</span><i style="height:83%"></i><span>7 Dec</span></div>
+            <div><span style="color:var(--ink)">11.8k</span><i style="height:90%;background:var(--brand)"></i><span>14 Dec</span></div>
+            <div><span>4.1k</span><i style="height:31%;background:repeating-linear-gradient(135deg,rgb(255 107 26 / .45) 0 4px,transparent 4px 8px);border:1px solid rgb(255 107 26 / .6)"></i><span>21 Dec</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="g2">
+        <div class="c">
+          <div class="row between"><h3>Weight vs target</h3><span class="mono" style="font-size:11px;color:var(--faint)">Saturday weigh-ins</span></div>
+          <svg viewBox="0 0 360 140" preserveAspectRatio="none" style="width:100%;flex:1;min-height:0;margin-top:8px" aria-hidden="true">
+            <line x1="0" y1="119" x2="360" y2="119" stroke="#6fa682" stroke-dasharray="5 5"/>
+            <text x="356" y="112" text-anchor="end" font-family="IBM Plex Mono" font-size="10" fill="#6fa682">target 76.8</text>
+            <polyline points="10,25.6 59,36.0 107,46.4 156,54.2 204,59.4 253,64.6 301,72.4 350,77.6" fill="none" stroke="#edebe7" stroke-width="2"/>
+            <g fill="#edebe7"><circle cx="10" cy="25.6" r="3"/><circle cx="59" cy="36" r="3"/><circle cx="107" cy="46.4" r="3"/><circle cx="156" cy="54.2" r="3"/><circle cx="204" cy="59.4" r="3"/><circle cx="253" cy="64.6" r="3"/><circle cx="301" cy="72.4" r="3"/></g>
+            <circle cx="350" cy="77.6" r="4.5" fill="#ff6b1a"/>
+          </svg>
+          <div class="axis"><span>80.4 kg</span><span>next: Sat 26 Dec, push + email</span></div>
+        </div>
+        <div class="c">
+          <div class="row between"><h3>Conditioning</h3><span class="mono" style="font-size:11px;color:var(--faint)">key sessions</span></div>
+          <div class="row" style="gap:18px;margin-top:8px">
+            <div><div class="eyebrow">Sprint kcal / 30 s</div><div class="mono" style="font-size:22px;font-weight:600;color:var(--brand)">14.2</div></div>
+            <div><div class="eyebrow">Erg avg HR</div><div class="mono" style="font-size:22px;font-weight:600">135 <span style="font-size:12px;color:var(--good)">−8</span></div></div>
+          </div>
+          <svg viewBox="0 0 360 110" preserveAspectRatio="none" style="width:100%;flex:1;min-height:0;margin-top:6px" aria-hidden="true">
+            <g fill="#ff6b1a"><rect x="12" y="52" width="30" height="58" rx="3" opacity=".5"/><rect x="80" y="46" width="30" height="64" rx="3" opacity=".58"/><rect x="148" y="44" width="30" height="66" rx="3" opacity=".66"/><rect x="216" y="38" width="30" height="72" rx="3" opacity=".74"/><rect x="284" y="32" width="30" height="78" rx="3" opacity=".82"/><rect x="328" y="26" width="30" height="84" rx="3"/></g>
+            <polyline points="27,26.9 95,38.1 163,43.8 231,55.0 299,60.6 343,71.9" fill="none" stroke="#edebe7" stroke-width="2"/>
+            <circle cx="343" cy="71.9" r="4" fill="#edebe7"/>
+          </svg>
+          <div class="axis"><span>bars: assault bike</span><span>line: erg HR at same pace</span></div>
+        </div>
+        <div class="c">
+          <div class="row between"><h3>Daily check-ins</h3><span class="mono" style="font-size:11px;color:var(--faint)">one row per day, unique</span></div>
+          <div class="heat">
+            <span></span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+            <span>23 N</span><i></i><i class="p"></i><i></i><i></i><i class="x"></i><i></i><i class="p"></i>
+            <span>30 N</span><i></i><i></i><i></i><i class="p"></i><i></i><i></i><i></i>
+            <span>7 D</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <span>14 D</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <span>21 D</span><i></i><i></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i>
+          </div>
+          <div class="legend" style="margin-top:10px"><span><i style="background:var(--good);height:8px;width:8px"></i>both</span><span><i style="background:var(--warn);height:8px;width:8px"></i>one</span><span><i style="background:#2a2a30;height:8px;width:8px"></i>missed</span></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

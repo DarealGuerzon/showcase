@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Mrs+Saint+Delafield&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .app { grid-template-columns: 60px 1fr; }
+  .rail { background: #0d1630; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 0; }
+  .rail .side__logo { width: 30px; height: 30px; margin-bottom: 12px; display: grid; place-items: center; }
+  .rail span.r { width: 38px; height: 38px; border-radius: 9px; display: grid; place-items: center; color: #8d97b3; position: relative; }
+  .rail span.r.is-on { background: rgb(255 255 255 / .1); color: #fff; }
+  .rail span.r b { position: absolute; top: 3px; right: 2px; background: #9fb3ff; color: #0d1630; font-size: 9px; border-radius: 99px; padding: 0 4px; line-height: 14px; }
+  .rail svg { width: 18px; height: 18px; }
+  .work { display: grid; grid-template-columns: 1fr 372px; min-height: 0; flex: 1; }
+  .viewer { display: flex; flex-direction: column; min-width: 0; background: #e4e8f0; }
+  .tools { display: flex; align-items: center; gap: 8px; padding: 9px 16px; background: #fff; border-bottom: 1px solid var(--line); }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg span { padding: 6px 11px; font-weight: 600; font-size: 12px; color: var(--muted); border-right: 1px solid var(--line); display: inline-flex; gap: 6px; align-items: center; }
+  .seg span:last-child { border-right: 0; }
+  .seg span.is-on { background: var(--brand-soft); color: var(--brand); }
+  .canvas { flex: 1; display: grid; grid-template-columns: 96px 1fr; min-height: 0; }
+  .thumbs { padding: 16px 0 0 16px; display: flex; flex-direction: column; gap: 12px; }
+  .thumb { width: 64px; height: 83px; background: #fff; border-radius: 3px; box-shadow: 0 1px 3px rgb(0 0 0 / .12); padding: 8px 7px; position: relative; }
+  .thumb i { display: block; height: 2px; background: #d7dbe4; margin-bottom: 4px; border-radius: 1px; }
+  .thumb.is-on { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .thumb em { position: absolute; bottom: -16px; left: 0; right: 0; text-align: center; font-style: normal; font-size: 10px; color: var(--muted); }
+  .thumb .pin { position: absolute; right: -5px; top: -5px; width: 14px; height: 14px; border-radius: 50%; background: var(--brand); border: 2px solid #e4e8f0; }
+  .paper { margin: 16px auto 0; width: 600px; height: 776px; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 8px 28px -8px rgb(15 25 50 / .28); padding: 46px 56px; font-family: 'Source Serif 4', Georgia, serif; color: #1e2433; font-size: 10px; line-height: 1.55; position: relative; }
+  .paper h4 { font-size: 10.5px; font-weight: 700; margin: 12px 0 4px; letter-spacing: .02em; }
+  .paper p { margin-bottom: 5px; text-align: justify; }
+  .paper .hdr { display: flex; justify-content: space-between; font-family: var(--font); font-size: 8.5px; color: #8a92a6; border-bottom: 1px solid #e6e9ef; padding-bottom: 8px; margin-bottom: 10px; }
+  .sigs { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 34px; margin-top: 16px; }
+  .sig { position: relative; padding-top: 34px; }
+  .sig .line { border-top: 1px solid #2a3142; padding-top: 4px; font-family: var(--font); font-size: 8.5px; color: #3d4559; }
+  .sig .line b { display: block; font-size: 9.5px; color: #1e2433; }
+  .ink { position: absolute; left: 6px; top: -2px; font-family: var(--sig); font-size: 38px; color: #1b2c78; line-height: 1; transform: rotate(-3deg); }
+  .stamp { position: absolute; right: 0; top: 4px; font-family: var(--mono); font-size: 7.5px; color: var(--good); border: 1px solid #a9d8bf; background: #f1faf5; border-radius: 3px; padding: 1px 4px; }
+  .place { position: absolute; border: 1.5px dashed var(--brand); background: rgb(35 70 198 / .07); border-radius: 4px; }
+  .place .lbl { position: absolute; top: -21px; left: -1.5px; background: var(--brand); color: #fff; font-family: var(--font); font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 4px 4px 4px 0; white-space: nowrap; }
+  .place .h { position: absolute; width: 8px; height: 8px; background: #fff; border: 1.5px solid var(--brand); border-radius: 2px; }
+  .place .coord { position: absolute; top: -21px; right: -1.5px; background: #111a2f; color: #dfe5f5; font-family: var(--mono); font-size: 9.5px; padding: 2px 7px; border-radius: 4px; white-space: nowrap; }
+  .place--ext { border-color: var(--teal); background: rgb(12 116 128 / .06); }
+  .place--ext .lbl { background: var(--teal); }
+  .panel { background: #fff; border-left: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+  .panel section { padding: 16px 20px; border-bottom: 1px solid var(--line); }
+  .meta { display: grid; grid-template-columns: 92px 1fr; gap: 6px 10px; font-size: 12px; margin-top: 12px; }
+  .meta dt { color: var(--faint); }
+  .steps { position: relative; margin-top: 12px; }
+  .step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; position: relative; padding-bottom: 13px; }
+  .step::before { content: ''; position: absolute; left: 12px; top: 26px; bottom: 0; width: 2px; background: var(--line); }
+  .step.done::before { background: var(--good); }
+  .step:last-child::before { display: none; }
+  .knob { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; background: var(--surface-2); color: var(--faint); border: 1.5px solid var(--line); z-index: 1; }
+  .done .knob { background: var(--good); border-color: var(--good); color: #fff; }
+  .act .knob { background: #fff; border-color: var(--brand); color: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); }
+  .step .nm { font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .step .rl { font-size: 11.5px; color: var(--muted); }
+  .step .cm { margin-top: 5px; font-size: 11.5px; background: var(--surface-2); border-radius: 6px; padding: 6px 8px; color: var(--muted); }
+  .actbar { margin-top: auto; padding: 14px 20px; border-top: 1px solid var(--line); display: flex; gap: 10px; background: #fbfcfe; }
+  .actbar .btn { flex: 1; justify-content: center; padding: 10px 12px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="rail">
+    <span class="side__logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 17c3-1 4-8 7-8s1 7 4 7 3-3 5-4"/></svg></span>
+    <span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+    <span class="r is-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6H3v-6z"/></svg><b>7</b></span>
+    <span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg></span>
+    <span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>
+    <span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg></span>
+    <span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span>
+    <span class="avatar" style="margin-top:auto;background:#d4893a">AV</span>
+  </nav>
+  <main class="main">
+    <div class="top">
+      <div class="crumbs">My Inbox / <span class="mono" style="color:var(--ink);font-size:12px">SF-2026-0418</span></div>
+      <div style="font-weight:700;font-size:15px;margin-left:8px">Service agreement, facilities maintenance FY2027</div>
+      <span class="badge badge--sig"><i class="dot"></i>For Signature</span><span class="ver">v3</span>
+      <div class="row" style="margin-left:auto"><span class="faint" style="font-size:12px">2 people viewing</span><span class="avatar" style="width:24px;height:24px;font-size:9px;background:#3b7d6e;border:2px solid #fff">LR</span><span class="avatar" style="width:24px;height:24px;font-size:9px;background:#d4893a;border:2px solid #fff;margin-left:-14px">AV</span><span class="btn">Download</span></div>
+    </div>
+    <div class="work">
+      <div class="viewer">
+        <div class="tools">
+          <div class="seg"><span>&lsaquo;</span><span style="color:var(--ink)">Page 3 of 4</span><span>&rsaquo;</span></div>
+          <div class="seg"><span>&minus;</span><span style="color:var(--ink)">100%</span><span>+</span></div>
+          <div class="seg" style="margin-left:8px"><span>Select</span><span class="is-on"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 17c3-1 4-8 7-8s1 7 4 7 3-3 5-4"/></svg>Signature</span><span>Initials</span><span>Date</span></div>
+          <div class="row" style="margin-left:auto;font-size:12px"><span class="muted">Fields placed</span><span class="badge badge--good">2 of 2 required</span></div>
+        </div>
+        <div class="canvas">
+          <div class="thumbs">
+            <div class="thumb"><i></i><i style="width:70%"></i><i></i><i></i><i style="width:80%"></i><i></i><i style="width:60%"></i><i></i><i></i><em>1</em></div>
+            <div class="thumb" style="margin-top:6px"><i></i><i></i><i style="width:75%"></i><i></i><i></i><i style="width:50%"></i><i></i><i></i><i style="width:85%"></i><em>2</em></div>
+            <div class="thumb is-on" style="margin-top:6px"><i></i><i style="width:80%"></i><i></i><i></i><i style="width:70%"></i><i style="margin-top:12px;width:40%"></i><i style="width:40%"></i><span class="pin"></span><em style="color:var(--brand);font-weight:700">3</em></div>
+            <div class="thumb" style="margin-top:6px"><i></i><i style="width:65%"></i><i></i><i style="width:85%"></i><i></i><em>4</em></div>
+          </div>
+          <div>
+            <div class="paper">
+              <div class="hdr"><span>SERVICE AGREEMENT · FACILITIES MAINTENANCE FY2027</span><span>SF-2026-0418 · v3 · Page 3 of 4</span></div>
+              <h4>8. FEES AND PAYMENT TERMS</h4>
+              <p>8.1 The Company shall pay the Contractor a fixed monthly fee of ₱184,500.00, exclusive of VAT, for the scheduled services in Annex A. Unscheduled work shall be billed at the rates in Annex B upon written approval of the Facilities Head.</p>
+              <p>8.2 Invoices are due thirty (30) days from receipt. Disputed amounts shall be raised in writing within ten (10) business days and shall not delay payment of undisputed amounts.</p>
+              <h4>9. SERVICE LEVELS</h4>
+              <p>9.1 The Contractor shall respond to priority one requests within two (2) hours and resolve them within eight (8) hours. Monthly service credits of 5% apply to each missed priority one target, capped at 15% of the monthly fee.</p>
+              <h4>10. TERM AND TERMINATION</h4>
+              <p>10.1 This Agreement takes effect on 1 January 2027 and runs for twelve (12) months. Either party may terminate on sixty (60) days written notice, or immediately upon a material breach not cured within fifteen (15) days of notice.</p>
+              <h4>11. SIGNATURES</h4>
+              <p>IN WITNESS WHEREOF, the parties have signed this Agreement on the dates written below.</p>
+              <div class="sigs">
+                <div class="sig"><span class="ink">J. Castillo</span><span class="stamp">SIGNED 27 NOV</span><div class="line"><b>Jerome Castillo</b>Prepared by · Operations Manager</div></div>
+                <div class="sig"><span class="ink" style="font-size:34px">Paolo Mendoza</span><span class="stamp">SIGNED 9 DEC</span><div class="line"><b>Paolo Mendoza</b>Reviewed by · Legal Counsel</div></div>
+                <div class="sig"><div class="place" style="left:-6px;right:-6px;top:-14px;height:46px">
+                  <span class="lbl">Your signature</span>
+                  <span class="h" style="left:-5px;top:-5px"></span><span class="h" style="right:-5px;top:-5px"></span><span class="h" style="left:-5px;bottom:-5px"></span><span class="h" style="right:-5px;bottom:-5px"></span>
+                  <span class="ink" style="left:14px;top:2px;font-size:36px;color:#2346c6;opacity:.9">A. Villanueva</span>
+                  <span class="coord">x 312.4 · y 618.0 pt · p3</span>
+                </div><div class="line"><b>Andrea Villanueva</b>Approved by · Finance Director</div></div>
+                <div class="sig"><div class="place place--ext" style="left:-6px;right:-6px;top:-14px;height:46px"><span class="lbl">External signer · via email link</span></div><div class="line"><b>Ramon Aquino</b>For the Contractor · Brightline Facility Services</div></div>
+              </div>
+              <h4 style="margin-top:22px">12. ANNEXES</h4>
+              <p>Annex A, Scheduled services and frequencies (page 4). Annex B, Rates for unscheduled work. Annex C, Contractor's certificate of insurance, valid until 31 December 2027.</p>
+              <div style="position:absolute;left:56px;right:56px;bottom:40px;display:flex;justify-content:space-between;align-items:flex-end;font-family:var(--font);font-size:8.5px;color:#8a92a6;border-top:1px solid #e6e9ef;padding-top:8px">
+                <span>Initials &nbsp;<b style="font-family:var(--sig);font-size:20px;color:#1b2c78;font-weight:400">JC</b> &nbsp;<b style="font-family:var(--sig);font-size:20px;color:#1b2c78;font-weight:400">PM</b> &nbsp;____ &nbsp;____</span>
+                <span class="mono" style="font-size:8px">sha256 9f3c71a2…e41a · stored in private bucket</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <section>
+          <div class="row between"><span style="font-weight:700;font-size:14px">Details</span><span class="badge badge--teal">Sequential routing</span></div>
+          <dl class="meta">
+            <dt>Department</dt><dd>Operations</dd>
+            <dt>Type</dt><dd>Service agreement</dd>
+            <dt>Submitted</dt><dd>27 Nov 2026 by Jerome Castillo</dd>
+            <dt>Value</dt><dd class="num">₱2,214,000 / 12 months</dd>
+            <dt>Visibility</dt><dd>Submitter, chain members, Finance admins</dd>
+          </dl>
+        </section>
+        <section style="flex:1;border-bottom:0;padding-bottom:0">
+          <div class="row between"><span style="font-weight:700;font-size:14px">Approval chain</span><span class="faint" style="font-size:12px">Step 4 of 5</span></div>
+          <div class="steps">
+            <div class="step done"><span class="knob">&#10003;</span><div><div class="nm">Jerome Castillo <span class="badge badge--good">Submitted</span></div><div class="rl">Operations Manager · 27 Nov, 9:14 AM</div></div></div>
+            <div class="step done"><span class="knob">&#10003;</span><div><div class="nm">Liza Ramos <span class="badge badge--good">Approved</span></div><div class="rl">Head of Operations · 2 Dec, 4:02 PM</div></div></div>
+            <div class="step done"><span class="knob">&#10003;</span><div><div class="nm">Paolo Mendoza <span class="badge badge--good">Signed</span></div><div class="rl">Legal Counsel · 9 Dec, 11:37 AM</div><div class="cm">"v3 fixes the service credit cap in 9.1. Cleared from Legal."</div></div></div>
+            <div class="step act"><span class="knob">4</span><div><div class="nm">Andrea Villanueva (you) <span class="badge badge--sig"><i class="dot"></i>Your turn</span></div><div class="rl">Finance Director · waiting 7 days</div></div></div>
+            <div class="step"><span class="knob">5</span><div><div class="nm">Ramon Aquino <span class="badge">Waiting</span></div><div class="rl">External · signs through a one-time email link</div></div></div>
+          </div>
+          <div style="margin-top:4px;border:1px dashed #b9c6f0;background:#f6f8fe;border-radius:8px;padding:10px 12px;font-size:11.5px;color:var(--muted)"><b style="color:var(--ink)">After you sign</b>, step 5 opens and Ramon Aquino gets a one-time signing link by email. It expires in 7 days and needs no account.</div>
+        </section>
+        <section style="border-top:1px solid var(--line);border-bottom:0;padding-top:12px;padding-bottom:12px">
+          <div style="font-weight:700;font-size:13px;margin-bottom:8px">Audit trail</div>
+          <div class="stack" style="font-size:11.5px">
+            <div class="row between"><span class="muted">Signature field placed on page 3</span><span class="mono faint">10:41:07</span></div>
+            <div class="row between"><span class="muted">Opened v3 by Andrea Villanueva</span><span class="mono faint">10:39:52</span></div>
+            <div class="row between"><span class="muted">Signed by Paolo Mendoza</span><span class="mono faint">9 Dec 11:37</span></div>
+          </div>
+        </section>
+        <div class="actbar"><span class="btn">Return for revision</span><span class="btn btn--primary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 17c3-1 4-8 7-8s1 7 4 7 3-3 5-4"/></svg>Sign and approve</span></div>
+      </aside>
+    </div>
+  </main>
+</div>
+</body>
+</html>

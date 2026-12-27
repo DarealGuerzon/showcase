@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="mockup-size" content="390x844">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .m { height: 100vh; display: flex; flex-direction: column; padding: 0 22px; }
+  .status { display: flex; justify-content: space-between; align-items: center; height: 44px; font-size: 13px; font-weight: 500; padding: 0 8px; }
+  .mnav { display: flex; align-items: center; justify-content: space-between; height: 46px; }
+  .burger { width: 22px; display: flex; flex-direction: column; gap: 5px; }
+  .burger i { height: 1.5px; background: var(--ink); display: block; }
+  .names { font-family: var(--font-display); font-weight: 400; font-size: 86px; line-height: 0.86; letter-spacing: -0.02em; margin: 12px 0 12px; }
+  .names em { font-style: italic; color: var(--brand); font-size: 0.78em; margin-right: 4px; }
+  .invite { font-family: var(--font-display); font-style: italic; font-size: 19px; color: var(--muted); line-height: 1.3; }
+  .arch { height: 300px; margin-top: 18px; border-radius: 999px 999px 4px 4px; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr 1fr; margin-top: 16px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .facts div { padding: 10px 0; text-align: center; border-right: 1px solid var(--line); }
+  .facts div:last-child { border-right: 0; }
+  .facts small { display: block; font-size: 8.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--faint); }
+  .facts b { font-family: var(--font-display); font-size: 17px; font-weight: 500; }
+  .cta { margin-top: 16px; display: block; text-align: center; padding: 14px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 11.5px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="m">
+  <div class="status"><span>9:41</span><svg width="58" height="12" viewBox="0 0 58 12" aria-hidden="true"><g fill="#23273b"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="1" width="3" height="11" rx="1"/><rect x="33" y="1" width="21" height="10" rx="3" fill="none" stroke="#23273b"/><rect x="35" y="3" width="14" height="6" rx="1.5"/><rect x="55" y="4" width="2" height="4" rx="1"/></g></svg></div>
+  <div class="mnav"><span class="mono" style="font-size:22px">B<b>&amp;</b>T</span><span class="burger"><i></i><i></i><i style="width:14px;margin-left:auto"></i></span></div>
+  <div class="kicker" style="margin-top:14px;font-size:10px">Together with their families</div>
+  <h1 class="names">Bea<br><em>&amp;</em>Tomas</h1>
+  <p class="invite">request the pleasure of your company as they marry, on a cool February afternoon.</p>
+  <div class="arch">
+    <svg viewBox="0 0 346 236" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><path id="leaf" d="M0 0 C6 -8 18 -8 26 0 C18 8 6 8 0 0Z"/><radialGradient id="g" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#3a4166"/><stop offset="1" stop-color="#262c48"/></radialGradient></defs>
+      <rect width="346" height="236" fill="url(#g)"/>
+      <circle cx="173" cy="110" r="66" class="orn"/>
+      <text x="173" y="112" text-anchor="middle" font-family="Cormorant Garamond" font-size="52" fill="#e9d3a6" font-style="italic">B<tspan font-size="28" dx="3" dy="-5" fill="#c9a35f">&amp;</tspan><tspan dx="3" dy="5">T</tspan></text>
+      <text x="173" y="140" text-anchor="middle" font-family="Jost" font-size="9" letter-spacing="3.5" fill="#c9a35f">06 · 02 · 2027</text>
+      <g class="orn">
+        <path d="M52 236 C58 200 48 180 70 150"/><use href="#leaf" transform="translate(56 214) rotate(-125)"/><use href="#leaf" transform="translate(57 204) rotate(-40)"/><use href="#leaf" transform="translate(62 176) rotate(-130)"/><use href="#leaf" transform="translate(70 150) rotate(-75)"/>
+        <path d="M294 236 C288 200 300 180 278 150"/><use href="#leaf" transform="translate(290 214) rotate(-55)"/><use href="#leaf" transform="translate(289 204) rotate(-145)"/><use href="#leaf" transform="translate(286 176) rotate(-50)"/><use href="#leaf" transform="translate(278 150) rotate(-105)"/>
+      </g>
+      <g fill="#c9a35f"><circle cx="80" cy="60" r="1.2"/><circle cx="270" cy="50" r="1.4"/><circle cx="300" cy="110" r="1"/><circle cx="46" cy="110" r="1.2"/></g>
+    </svg>
+  </div>
+  <div class="facts">
+    <div><small>Saturday</small><b>6 Feb 2027</b></div>
+    <div><small>Ceremony</small><b>3:00 PM</b></div>
+    <div><small>Amadeo</small><b>Marigold</b></div>
+  </div>
+  <span class="cta">Reply by 9 January</span>
+  <div class="row" style="justify-content:center;gap:22px;margin-top:14px;font-family:var(--font-display)">
+    <span><b style="font-size:22px;font-weight:500">45</b> <span class="faint" style="font-family:var(--font);font-size:9px;letter-spacing:0.22em">DAYS</span></span>
+    <span><b style="font-size:22px;font-weight:500">06</b> <span class="faint" style="font-family:var(--font);font-size:9px;letter-spacing:0.22em">HRS</span></span>
+    <span><b style="font-size:22px;font-weight:500">12</b> <span class="faint" style="font-family:var(--font);font-size:9px;letter-spacing:0.22em">MIN</span></span>
+  </div>
+</div>
+</body>
+</html>

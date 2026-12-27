@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .work { flex: 1; display: grid; grid-template-columns: 1fr 420px; min-height: 0; }
+  .thread { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); }
+  .msgs { flex: 1; padding: 26px 40px 10px; display: flex; flex-direction: column; gap: 20px; overflow: hidden; }
+  .q { align-self: flex-end; max-width: 620px; background: #e9e3d6; border-radius: 14px 14px 4px 14px; padding: 11px 16px; font-size: 14px; }
+  .a { max-width: 760px; }
+  .a__who { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .a__who .side__logo { width: 22px; height: 22px; font-size: 13px; border-radius: 5px; display: grid; place-items: center; }
+  .a__body { font-family: var(--serif); font-size: 18px; line-height: 1.55; color: #24211d; }
+  .a__body p + p { margin-top: 10px; }
+  .a__foot { display: flex; gap: 14px; align-items: center; margin-top: 12px; font-size: 12px; color: var(--faint); }
+  .composer { margin: 0 40px 22px; border: 1px solid #d8d0bf; border-radius: 12px; background: var(--surface); padding: 12px 14px; box-shadow: 0 1px 2px rgb(60 40 20 / .05); }
+  .src { padding: 20px 20px; display: flex; flex-direction: column; gap: 12px; background: #f8f5ee; min-height: 0; overflow: hidden; }
+  .chunk { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 12px 14px; }
+  .chunk.is-cited { border-color: #e0c3b6; box-shadow: inset 3px 0 0 var(--brand); }
+  .chunk__head { display: flex; align-items: center; gap: 8px; }
+  .chunk__doc { font-weight: 600; font-size: 12.5px; }
+  .chunk__meta { font-family: var(--mono); font-size: 11px; color: var(--faint); margin-top: 2px; }
+  .chunk__text { font-family: var(--serif); font-size: 14px; line-height: 1.5; color: #3a362f; margin-top: 8px; }
+  .chunk.is-dim { opacity: .72; padding: 9px 14px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="side__brand"><span class="side__logo">G</span>Groundwork</div>
+    <div class="nav is-on"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5"/></svg>Library <span class="nav__count">23</span></div>
+    <div class="nav"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Ingestion <span class="nav__count">2</span></div>
+    <div class="nav"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Retrieval log</div>
+    <div class="side__group">Collections</div>
+    <div class="nav" style="color:var(--ink)"><i class="dot" style="color:var(--brand)"></i>Finance &amp; travel <span class="nav__count">7</span></div>
+    <div class="nav"><i class="dot" style="color:#7b8a5a"></i>People &amp; HR <span class="nav__count">9</span></div>
+    <div class="nav"><i class="dot" style="color:#5a7890"></i>IT &amp; security <span class="nav__count">5</span></div>
+    <div class="nav"><i class="dot" style="color:#9a8a6a"></i>Operations <span class="nav__count">2</span></div>
+    <div class="side__group">Recent</div>
+    <div class="nav" style="font-size:12px">Cebu workshop travel</div>
+    <div class="nav" style="font-size:12px">Laptop replacement rules</div>
+    <div class="nav" style="font-size:12px">Leave carry-over</div>
+    <div class="scope" style="margin-top:auto">
+      <div class="row" style="gap:6px;font-weight:600"><i class="dot" style="color:var(--good)"></i>Sources only</div>
+      <div class="muted" style="margin-top:4px;line-height:1.45">Answers come from indexed documents. General model knowledge is off.</div>
+    </div>
+    <div class="side__foot"><span class="avatar" style="background:#6b5a45">JM</span><div><div style="font-weight:600">Jessa Manalo</div><div class="faint" style="font-size:11px">Runs locally · v0.6</div></div></div>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <div><div style="font-family:var(--serif);font-size:19px;font-weight:600">Cebu workshop travel</div><div class="crumbs">Finance &amp; travel · 7 documents · 1,284 chunks</div></div>
+      <span class="badge badge--good" style="margin-left:auto"><i class="dot"></i>Grounded · 3 sources cited</span>
+      <span class="btn">Export thread</span>
+    </div>
+    <div class="work">
+      <div class="thread">
+        <div class="msgs">
+          <div class="q">How much can I claim per night for a hotel in Cebu, and do I need receipts for meals?</div>
+          <div class="a">
+            <div class="a__who"><span class="side__logo">G</span>Groundwork <span class="faint">· answered from 3 chunks</span></div>
+            <div class="a__body">
+              <p>Cebu City falls under the Tier 2 rate, so the hotel cap is <mark>₱4,500 per night</mark> including taxes <span class="cite">1</span><span class="cite">2</span>. Anything above the cap needs written approval from your department head before you book <span class="cite">1</span>.</p>
+              <p>Meals are covered by a flat per diem of <mark>₱1,200 per travel day</mark>, so individual meal receipts are not required. Lodging still needs an official receipt in the company's name <span class="cite">3</span>.</p>
+            </div>
+            <div class="a__foot"><span>Retrieved 6 · cited 3</span><span>·</span><span>0.42s</span><span>·</span><span>Travel &amp; Expense Policy 2026, Rates Annex B</span></div>
+          </div>
+          <div class="q">Can I book a short-term rental instead if it's cheaper?</div>
+          <div class="a">
+            <div class="a__who"><span class="side__logo">G</span>Groundwork <span class="faint">· answered from 1 chunk</span></div>
+            <div class="a__body">
+              <p>Yes, as long as the total stays within ₱4,500 per night and the host can issue an official receipt <span class="cite">3</span>. The policy does not say whether booking-platform invoices count as official receipts, so check with Finance before you rely on one.</p>
+            </div>
+            <div class="a__foot"><span class="badge badge--warn">Partial coverage</span><span>Retrieved 6 · cited 1</span><span>·</span><span>0.38s</span></div>
+          </div>
+          <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:4px">
+            <span class="faint" style="font-size:12px;margin-right:4px">Follow up</span>
+            <span class="btn" style="font-weight:500;font-size:11.5px">Liquidation deadline?</span>
+            <span class="btn" style="font-weight:500;font-size:11.5px">Who approves above the cap?</span>
+            <span class="btn" style="font-weight:500;font-size:11.5px">Is airfare booked by Finance?</span>
+          </div>
+          <div class="scope" style="margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:#f8f5ee">
+            <div><div class="faint" style="font-size:11px">Embed query</div><div class="mono" style="font-size:13px">38 ms</div></div>
+            <div><div class="faint" style="font-size:11px">Pinecone top-6</div><div class="mono" style="font-size:13px">104 ms</div></div>
+            <div><div class="faint" style="font-size:11px">Above 0.75</div><div class="mono" style="font-size:13px">6 of 6</div></div>
+            <div><div class="faint" style="font-size:11px">Generate, context only</div><div class="mono" style="font-size:13px">0.27 s · temp 0</div></div>
+          </div>
+        </div>
+        <div class="composer">
+          <div class="faint" style="font-size:14px">Ask about the Finance &amp; travel documents...</div>
+          <div class="row" style="margin-top:12px">
+            <span class="badge" style="background:var(--surface-2)">Scope: Finance &amp; travel</span>
+            <span class="badge" style="background:var(--surface-2)">top-k 6 · min score 0.75</span>
+            <span class="btn btn--primary" style="margin-left:auto">Ask</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="src">
+        <div class="row between"><div style="font-weight:600">Retrieved context</div><span class="faint mono" style="font-size:11px">pinecone · finance-travel</span></div>
+        <div class="chunk is-cited">
+          <div class="chunk__head"><span class="cite">1</span><span class="chunk__doc">Travel &amp; Expense Policy 2026.pdf</span><span class="score" style="margin-left:auto">0.91</span></div>
+          <div class="chunk__meta">p. 7 · section 4.2 · chunk tep26-p7-c2</div>
+          <div class="chunk__text">"Lodging is reimbursed up to the city tier cap: <mark>Tier 2, ₱4,500 per night</mark> inclusive of taxes. Bookings above the cap require prior written approval from the department head."</div>
+        </div>
+        <div class="chunk is-cited">
+          <div class="chunk__head"><span class="cite">2</span><span class="chunk__doc">Rates Annex B.xlsx</span><span class="score" style="margin-left:auto">0.87</span></div>
+          <div class="chunk__meta">sheet City tiers · row 14 · chunk annb-r14</div>
+          <div class="chunk__text">"Tier 2: <mark>Cebu City</mark>, Davao City, Iloilo City, Bacolod City."</div>
+        </div>
+        <div class="chunk is-cited">
+          <div class="chunk__head"><span class="cite">3</span><span class="chunk__doc">Travel &amp; Expense Policy 2026.pdf</span><span class="score" style="margin-left:auto">0.84</span></div>
+          <div class="chunk__meta">p. 9 · section 5.1 · chunk tep26-p9-c1</div>
+          <div class="chunk__text">"Meals are covered by the daily per diem and need no receipts. <mark>Lodging claims require an official receipt</mark> issued in the company's registered name."</div>
+        </div>
+        <div class="faint" style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-top:4px">Retrieved, not cited</div>
+        <div class="chunk is-dim"><div class="chunk__head"><span class="chunk__doc">Travel &amp; Expense Policy 2026.pdf</span><span class="score" style="margin-left:auto">0.79</span></div><div class="chunk__meta">p. 4 · airfare booking window</div></div>
+        <div class="chunk is-dim"><div class="chunk__head"><span class="chunk__doc">Corporate Card Guide.pdf</span><span class="score" style="margin-left:auto">0.77</span></div><div class="chunk__meta">p. 2 · card limits</div></div>
+        <div class="chunk is-dim"><div class="chunk__head"><span class="chunk__doc">Liquidation Form Guide.docx</span><span class="score" style="margin-left:auto">0.76</span></div><div class="chunk__meta">p. 1 · deadlines</div></div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

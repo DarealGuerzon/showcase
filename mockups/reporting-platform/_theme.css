@@ -1,0 +1,61 @@
+/* Ad Reports: charcoal chrome, warm grey canvas, burnt-orange accent. IBM Plex Sans + Plex Mono. */
+:root {
+  --font: 'IBM Plex Sans', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --bg: #f3f2ee;
+  --surface-2: #f6f5f1;
+  --ink: #17191c;
+  --muted: #5c6168;
+  --faint: #8d9198;
+  --line: #e3e1da;
+  --brand: #c2410c;
+  --brand-soft: #fbeadf;
+  --good: #1d7a4e;
+  --good-soft: #e2f2e8;
+  --warn: #a8620a;
+  --warn-soft: #fbefd9;
+  --bad: #b42318;
+  --bad-soft: #fde6e3;
+  --radius: 6px;
+  --shadow: 0 1px 2px rgb(23 25 28 / 0.05);
+  --g: #3567d6;  /* Google Ads */
+  --m: #7454d9;  /* Meta */
+  --l: #0d8585;  /* LinkedIn */
+  --ms: #d99a0b; /* Microsoft Ads */
+  --ga: #17191c; /* GA4 */
+  --hero-bg: #ecebe5;
+  --hero-glow: #f6dcc8;
+  --hero-grid: rgb(23 25 28 / 0.05);
+}
+body { font-size: 12.5px; }
+h1, h2, h3 { letter-spacing: -0.015em; }
+.mono { font-family: var(--mono); letter-spacing: 0; }
+.card__head { padding: 11px 14px; font-size: 13px; }
+.card__body { padding: 14px; }
+.table th { padding: 8px 12px; font-size: 10.5px; }
+.table td { padding: 8px 12px; }
+.badge { border-radius: 4px; }
+
+/* Charcoal top chrome instead of a sidebar */
+.chrome { background: #17191c; color: #e9e8e4; display: flex; align-items: center; gap: 18px; padding: 0 22px; height: 52px; flex: none; }
+.chrome .logo { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 14px; }
+.chrome .logo i { width: 24px; height: 24px; border-radius: 5px; background: var(--brand); display: grid; place-items: center; }
+.chrome .client { display: flex; align-items: center; gap: 8px; padding: 5px 10px; border: 1px solid #33363b; border-radius: 6px; font-weight: 600; }
+.chrome .client span { width: 20px; height: 20px; border-radius: 4px; background: #e9d6bf; color: #5a3b17; font-size: 9px; font-weight: 700; display: grid; place-items: center; }
+.ptabs { display: flex; gap: 2px; height: 100%; }
+.ptabs span { display: flex; align-items: center; gap: 7px; padding: 0 12px; color: #a3a6ab; font-weight: 500; border-bottom: 2px solid transparent; }
+.ptabs span.on { color: #fff; border-color: var(--brand); }
+.ptabs i { width: 7px; height: 7px; border-radius: 2px; display: inline-block; }
+.fresh { font-family: var(--mono); font-size: 11px; color: #a3a6ab; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #33363b; border-radius: 5px; padding: 4px 8px; }
+.fresh b { color: #fff; font-weight: 500; }
+.sw { width: 8px; height: 8px; border-radius: 2px; display: inline-block; flex: none; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
+.up { color: var(--good); }
+.down { color: var(--bad); }
+.kpi { padding: 12px 14px; }
+.kpi__label { font-size: 11.5px; font-weight: 500; }
+.kpi__value { font-size: 23px; font-weight: 600; letter-spacing: -0.02em; }
+.kpi__delta { font-size: 11.5px; }
+.btn { border-radius: 5px; }
+.btn--light { background: transparent; color: #e9e8e4; border-color: #3a3d42; }
+.btn--primary { background: var(--brand); border-color: var(--brand); }

@@ -1,0 +1,27 @@
+:root {
+  --font: 'Manrope', system-ui, sans-serif;
+  --bg: #f5f3ee;
+  --surface-2: #f3f0e8;
+  --line: #e8e3d8;
+  --brand: #1d7a55;
+  --brand-soft: #e2f2ea;
+  --hero-bg: #e7efe9;
+  --hero-glow: #f6e7c8;
+}
+.side { background: #12452f; border-color: #12452f; color: #e8f2ec; }
+.side .nav { color: #a9c7b6; }
+.side .nav.is-on { background: rgb(255 255 255 / 0.1); color: #fff; }
+.side__logo { background: #f0b44c; color: #12452f; }
+.side__group, .side .faint, .nav__count { color: #7fa592; }
+.side__foot { border-color: rgb(255 255 255 / 0.12); }
+.kpi--hero { background: linear-gradient(135deg, #1d7a55, #12452f); color: #fff; border-color: transparent; }
+.kpi--hero .kpi__label, .kpi--hero .kpi__delta { color: #bfe3cf; }
+
+/* Nav icons and shared screen pieces (02-pos, 03-inventory) */
+.nav svg { width: 17px; height: 17px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ico { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.chip b { font-weight: 600; color: var(--faint); font-size: 11px; }
+.chip.is-on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.chip.is-on b { color: #bfe3cf; }
+.kbd { font-size: 10px; font-weight: 700; color: var(--faint); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 5px; background: var(--surface); }

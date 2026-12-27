@@ -1,0 +1,53 @@
+/* Timekeeper: navy rail, cool paper, teal for "on the clock", amber for a running timer, mono for time. */
+:root {
+  --font: 'IBM Plex Sans', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --bg: #f2f4f7;
+  --surface: #ffffff;
+  --surface-2: #eef1f5;
+  --ink: #111c2d;
+  --muted: #546072;
+  --faint: #8691a2;
+  --line: #e1e6ed;
+  --brand: #0d7466;
+  --brand-soft: #dcf1ed;
+  --amber: #c96a06;
+  --amber-soft: #fdf0de;
+  --good: #1b7f4c;
+  --good-soft: #e0f3e8;
+  --warn: #a96a0a;
+  --warn-soft: #fbf0da;
+  --bad: #be3a34;
+  --bad-soft: #fbe5e3;
+  --navy: #10213d;
+  --radius: 6px;
+  --shadow: 0 1px 2px rgb(17 28 45 / 0.06);
+  --hero-bg: #e6ebf2;
+  --hero-glow: #cfe8e2;
+}
+.mono, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.mono { font-size: 12px; }
+h1 { font-weight: 600; letter-spacing: -0.01em; }
+
+.app { grid-template-columns: 224px 1fr; }
+.side { background: var(--navy); border-color: var(--navy); color: #dbe3ef; padding: 16px 12px; gap: 2px; }
+.side__brand { color: #fff; padding-bottom: 16px; }
+.side__logo { background: #2fb39f; color: var(--navy); border-radius: 50%; }
+.side .nav { color: #9fb0c8; padding: 7px 10px; }
+.side .nav svg { width: 16px; height: 16px; flex: none; opacity: 0.85; }
+.side .nav.is-open { color: #fff; }
+.side .sub { color: #8fa2bd; padding: 5px 10px 5px 36px; font-size: 12.5px; border-radius: 6px; }
+.side .sub.is-on { background: rgb(255 255 255 / 0.09); color: #fff; }
+.side__foot { border-color: rgb(255 255 255 / 0.1); }
+.side .faint { color: #7d8fab; }
+.ver { font-family: var(--mono); font-size: 10.5px; color: #6c7f9c; padding: 8px 10px 0; }
+
+.top { padding: 12px 24px; }
+.content { padding: 18px 24px; gap: 14px; }
+.clockpill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-weight: 600; font-size: 12px; }
+.clockpill b { font-family: var(--mono); }
+.badge--amber { background: var(--amber-soft); color: var(--amber); }
+.btn--teal { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn--amber { background: var(--amber); border-color: var(--amber); color: #fff; }
+.btn--ghost-bad { color: var(--bad); border-color: #efc9c6; }
+.label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--faint); font-weight: 600; }

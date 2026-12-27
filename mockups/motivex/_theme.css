@@ -1,0 +1,41 @@
+:root {
+  --font: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Poppins', 'DM Sans', sans-serif;
+  --bg: #f3f6f5;
+  --surface: #ffffff;
+  --surface-2: #eef3f2;
+  --ink: #10201d;
+  --muted: #55665f;
+  --faint: #8a9994;
+  --line: #e1e9e6;
+  --brand: #009688;
+  --brand-soft: #dff3f0;
+  --deep: #0a3f3a;
+  --coral: #f0805a;
+  --coral-soft: #fde9e1;
+  --good: #11865a;
+  --good-soft: #e1f4ea;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgb(10 40 35 / 0.05), 0 4px 14px -6px rgb(10 40 35 / 0.08);
+  --hero-bg: #e4eeeb;
+  --hero-glow: #fde2d4;
+  --hero-grid: rgb(10 40 35 / 0.05);
+}
+body { font-size: 13.5px; }
+h1, h2, h3, .disp { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; }
+.side { padding: 22px 16px; }
+.side__brand { font-family: var(--font-display); font-weight: 700; font-size: 19px; letter-spacing: 0.04em; color: var(--brand); }
+.side__logo { background: var(--brand); border-radius: 10px; }
+.nav { padding: 10px 12px; border-radius: 10px; font-weight: 500; }
+.nav.is-on { background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+.nav svg, .ico { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pro { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--coral); color: #fff; margin-left: 2px; }
+.btn { border-radius: 10px; }
+.btn--primary { background: var(--brand); border-color: var(--brand); }
+.btn--coral { background: var(--coral); border-color: var(--coral); color: #fff; }
+.card { border-radius: var(--radius); }
+.kpi__value { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; }
+.pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: 12.5px; }
+.pill--on { background: var(--good-soft); color: var(--good); }
+.pill--on::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 3px rgb(17 134 90 / 0.18); }
+.wbar { display: inline-block; width: 22px; height: 8px; border-radius: 3px; }

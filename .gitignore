@@ -48,3 +48,8 @@ next-env.d.ts
 .claude/
 .codex/
 .cursor/
+
+# browser verification screenshots
+.playwright-mcp/
+.impeccable/review/
+.impeccable/hook.cache.json

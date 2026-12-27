@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .top { padding: 12px 28px; }
+  .content { gap: 14px; padding: 20px 28px; }
+  .hd { display: flex; align-items: flex-end; justify-content: space-between; }
+  .hd h1 { font-size: 40px; line-height: 1; margin-top: 6px; }
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+  .day { border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; background: var(--surface); }
+  .day small { font-family: var(--mono); font-size: 10.5px; color: var(--faint); letter-spacing: 0.08em; display: flex; justify-content: space-between; }
+  .day b { display: block; font-family: var(--font-display); text-transform: uppercase; font-size: 13.5px; font-weight: 600; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .day.is-done small span { color: var(--good); }
+  .day.is-today { border-color: var(--brand); background: var(--brand-soft); }
+  .day.is-today b { color: var(--brand); }
+  .day.is-rest { opacity: 0.55; }
+  .main-grid { display: grid; grid-template-columns: 1fr 340px; gap: 16px; flex: 1; min-height: 0; }
+  .ex { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  .ex__head { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+  .ex__name { font-family: var(--font-display); text-transform: uppercase; font-size: 18px; font-weight: 700; letter-spacing: 0.01em; }
+  .ex__rx { font-family: var(--mono); color: var(--muted); font-size: 12.5px; }
+  .ex__tag { margin-left: auto; }
+  .sets { border-top: 1px solid var(--line); }
+  .set { display: grid; grid-template-columns: 54px 1fr 1fr 1.2fr 110px; align-items: center; padding: 7px 16px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13px; }
+  .set:last-child { border-bottom: 0; }
+  .set .k { color: var(--faint); font-size: 11px; }
+  .set .chk { justify-self: end; }
+  .field { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; width: 92px; display: inline-flex; justify-content: space-between; }
+  .field.is-focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+  .note { display: flex; gap: 8px; align-items: center; padding: 8px 16px; font-size: 12px; color: var(--muted); background: rgb(255 255 255 / 0.015); border-top: 1px solid var(--line); border-radius: 0 0 10px 10px; }
+  .row-ex { display: grid; grid-template-columns: 1fr 150px 120px 80px; align-items: center; padding: 11px 16px; border-bottom: 1px solid var(--line); }
+  .row-ex:last-child { border-bottom: 0; }
+  .row-ex .ex__name { font-size: 15px; }
+  .stat { font-family: var(--mono); font-size: 30px; font-weight: 600; line-height: 1; }
+  .stat small { font-size: 13px; color: var(--faint); margin-left: 3px; }
+  .dots { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; margin-top: 12px; }
+  .dots i { height: 16px; border-radius: 3px; background: var(--good); display: block; }
+  .dots i.half { background: var(--warn); }
+  .dots i.today { outline: 1.5px solid var(--ink); outline-offset: 1px; }
+  .check { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+  .box { width: 18px; height: 18px; border-radius: 5px; background: var(--good); display: grid; place-items: center; flex: none; }
+  .box svg { width: 12px; height: 12px; stroke: #0d0d0f; stroke-width: 3; fill: none; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-today" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15" r="2"/></symbol>
+  <symbol id="i-log" viewBox="0 0 24 24"><path d="M6 4h12v16H6z"/><path d="M9 9h6M9 13h6M9 17h3"/></symbol>
+  <symbol id="i-trends" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+  <symbol id="i-prog" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></symbol>
+  <symbol id="i-set" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9L7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-chk" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+</defs></svg>
+<div class="app">
+  <aside class="side">
+    <div class="side__brand"><span class="side__logo">FB</span>FitBuddy</div>
+    <div class="nav is-on"><svg><use href="#i-today"/></svg>Today</div>
+    <div class="nav"><svg><use href="#i-log"/></svg>Log</div>
+    <div class="nav"><svg><use href="#i-trends"/></svg>Trends</div>
+    <div class="nav"><svg><use href="#i-prog"/></svg>Program</div>
+    <div class="nav"><svg><use href="#i-set"/></svg>Settings</div>
+    <div class="side__group">This block</div>
+    <div style="padding:0 8px">
+      <div class="row between mono" style="font-size:12px;color:var(--muted)"><span>Block 2</span><span>Wk 3 / 5</span></div>
+      <div class="bar" style="margin-top:8px"><i style="width:48%"></i></div>
+      <div class="mono" style="font-size:11px;color:var(--faint);margin-top:6px">11 of 23 sessions logged</div>
+    </div>
+    <div class="side__group">Tomorrow</div>
+    <div style="padding:10px;margin:0 2px;border:1px solid var(--line);border-radius:8px;background:var(--surface)">
+      <div style="font-family:var(--font-display);text-transform:uppercase;font-weight:700;font-size:14px">Key session · hard</div>
+      <div class="mono" style="font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.7">Sprints 5 × 0:30 / 3:30<br>Erg 15 to 20 min, &lt;148<br>Bag 4 × 2:00, &lt;155</div>
+    </div>
+    <div class="side__foot">
+      <span class="avatar">R</span>
+      <div style="flex:1"><div style="font-weight:600">Rafa</div><div class="faint" style="font-size:11px">Switch profile</div></div>
+      <svg class="ico" style="color:var(--faint)"><use href="#i-lock"/></svg>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <div class="crumbs mono">TUE 22 DEC 2026 · 6:48 PM PHT</div>
+      <span class="badge" style="margin-left:auto;font-family:var(--mono)">Session 00:41:12</span>
+      <span class="btn">Skip day</span>
+      <span class="btn btn--primary">Finish session</span>
+    </div>
+    <div class="content">
+      <div class="hd">
+        <div><div class="eyebrow">Today · Block 2 · Week 3 of 5</div><h1>Upper + neck</h1></div>
+        <div class="row" style="gap:18px">
+          <div style="text-align:right"><div class="eyebrow">Intensity</div><div class="mono" style="font-size:15px;color:var(--warn);margin-top:2px">Moderate</div></div>
+          <div style="text-align:right"><div class="eyebrow">Sets logged</div><div class="mono" style="font-size:15px;margin-top:2px">5 <span class="faint">/ 13</span></div></div>
+          <div style="text-align:right"><div class="eyebrow">Volume today</div><div class="mono" style="font-size:15px;margin-top:2px">1,535 <span class="faint">kg</span></div></div>
+        </div>
+      </div>
+
+      <div class="week">
+        <div class="day is-done"><small>MON <span>DONE</span></small><b>Lower + aerobic</b></div>
+        <div class="day is-today"><small>TUE <span style="color:var(--brand)">NOW</span></small><b>Upper + neck</b></div>
+        <div class="day"><small>WED</small><b>Key session</b></div>
+        <div class="day"><small>THU</small><b>Bag rounds</b></div>
+        <div class="day"><small>FRI</small><b>Lower + bag</b></div>
+        <div class="day"><small>SAT</small><b>Long aerobic</b></div>
+        <div class="day is-rest"><small>SUN</small><b>Rest</b></div>
+      </div>
+
+      <div class="main-grid">
+        <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+          <div class="ex">
+            <div class="ex__head"><span class="ex__name">Bench press</span><span class="ex__rx">3 × 5 @ 62.5 kg</span><span class="badge badge--good ex__tag" style="font-family:var(--mono)">+2.5 kg · all reps hit last week</span></div>
+            <div class="sets">
+              <div class="set"><span class="k">SET 1</span><span>62.5 kg</span><span>5 reps</span><span style="color:var(--muted)">e1RM 72.9</span><span class="chk"><span class="box"><svg><use href="#i-chk"/></svg></span></span></div>
+              <div class="set"><span class="k">SET 2</span><span>62.5 kg</span><span>5 reps</span><span style="color:var(--muted)">e1RM 72.9</span><span class="chk"><span class="box"><svg><use href="#i-chk"/></svg></span></span></div>
+              <div class="set"><span class="k">SET 3</span><span>62.5 kg</span><span style="color:var(--warn)">4 reps</span><span style="color:var(--muted)">e1RM 70.8</span><span class="chk"><span class="badge badge--warn">Missed 1</span></span></div>
+            </div>
+            <div class="note">Missed reps are saved as logged. Next Tuesday holds at 62.5 kg until 3 × 5 is clean.</div>
+          </div>
+
+          <div class="ex">
+            <div class="ex__head"><span class="ex__name">Barbell row</span><span class="ex__rx">3 × 6 @ 55 kg</span><span class="badge ex__tag" style="font-family:var(--mono)">last week 52.5 × 6, 6, 6</span></div>
+            <div class="sets">
+              <div class="set"><span class="k">SET 1</span><span>55 kg</span><span>6 reps</span><span style="color:var(--muted)">e1RM 66.0</span><span class="chk"><span class="box"><svg><use href="#i-chk"/></svg></span></span></div>
+              <div class="set"><span class="k">SET 2</span><span>55 kg</span><span>6 reps</span><span style="color:var(--muted)">e1RM 66.0</span><span class="chk"><span class="box"><svg><use href="#i-chk"/></svg></span></span></div>
+              <div class="set" style="background:rgb(255 107 26 / 0.05)"><span class="k" style="color:var(--brand)">SET 3</span><span><span class="field">55<span class="faint">kg</span></span></span><span><span class="field is-focus">6<span class="faint">reps</span></span></span><span style="color:var(--faint)">e1RM 66.0</span><span class="chk"><span class="btn btn--primary" style="padding:5px 12px">Log set</span></span></div>
+            </div>
+          </div>
+
+          <div class="ex" style="flex:1;display:flex;flex-direction:column;justify-content:space-between">
+            <div class="row-ex" style="padding:9px 16px;background:var(--surface-2);border-radius:10px 10px 0 0"><span class="eyebrow">Still to do</span><span class="eyebrow" style="grid-column:2 / span 3;text-align:right">about 28 min left</span></div>
+            <div class="row-ex"><span class="ex__name">Overhead press</span><span class="ex__rx">2 × 6 @ 37.5 kg</span><span class="ex__rx">best e1RM 45.0</span><span class="faint mono" style="text-align:right;font-size:12px">Next</span></div>
+            <div class="row-ex"><span class="ex__name">Face pull</span><span class="ex__rx">2 × 15 @ 20 kg</span><span class="ex__rx">rope, forehead</span><span class="faint mono" style="text-align:right;font-size:12px">Queued</span></div>
+            <div class="row-ex"><span class="ex__name">Neck, 3 planes</span><span class="ex__rx">3 × 15 each</span><span class="ex__rx">plate on towel</span><span class="faint mono" style="text-align:right;font-size:12px">Queued</span></div>
+            <div class="row-ex"><span class="ex__name" style="color:var(--good)">Cardio</span><span class="ex__rx">15 min · 128 to 148</span><span class="ex__rx">incline walk</span><span class="faint mono" style="text-align:right;font-size:12px">Queued</span></div>
+            <div class="row-ex"><span class="ex__name" style="color:var(--muted)">Check-in</span><span class="ex__rx">protein + deficit</span><span class="ex__rx">once a day</span><span class="mono" style="text-align:right;font-size:12px;color:var(--good)">Done</span></div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+          <div class="card card__body">
+            <div class="row between"><span class="eyebrow">Bench press · estimated 1RM</span><span class="badge badge--good mono">+2.9</span></div>
+            <div class="stat" style="margin-top:10px">72.9<small>kg</small></div>
+            <svg viewBox="0 0 300 60" style="width:100%;height:56px;margin-top:10px" preserveAspectRatio="none" aria-hidden="true">
+              <polyline points="0,52 43,48 86,44 129,36 171,33 214,28 257,28 300,14" fill="none" stroke="#ff6b1a" stroke-width="2.5"/>
+              <circle cx="300" cy="14" r="4" fill="#ff6b1a"/>
+            </svg>
+            <div class="mono" style="font-size:11px;color:var(--faint);margin-top:6px">Epley: w × (1 + reps / 30), best set</div>
+          </div>
+
+          <div class="card card__body">
+            <div class="row between"><span class="eyebrow">Adherence streak</span><span class="mono" style="font-size:11px;color:var(--faint)">last 14 days</span></div>
+            <div class="stat" style="margin-top:10px;color:var(--good)">18<small>days</small></div>
+            <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="today"></i></div>
+            <div style="margin-top:12px">
+              <div class="check"><span class="box"><svg><use href="#i-chk"/></svg></span><span style="flex:1">Protein target</span><span class="mono" style="font-size:12px;color:var(--muted)">164 / 160 g</span></div>
+              <div class="check"><span class="box"><svg><use href="#i-chk"/></svg></span><span style="flex:1">Calorie deficit</span><span class="mono" style="font-size:12px;color:var(--muted)">−460 kcal</span></div>
+            </div>
+          </div>
+
+          <div class="card card__body" style="flex:1;border-color:rgb(255 107 26 / 0.35)">
+            <div class="row" style="gap:8px;color:var(--brand)"><svg class="ico"><use href="#i-bell"/></svg><span class="eyebrow" style="color:var(--brand)">Next weigh-in</span></div>
+            <div style="font-family:var(--font-display);text-transform:uppercase;font-weight:700;font-size:21px;margin-top:8px">Saturday 26 Dec, 6:30 AM</div>
+            <div class="muted" style="font-size:12.5px;margin-top:4px">Reminder by web push and email. Scheduled on Manila dates, not UTC.</div>
+            
+            <div class="row between" style="margin-top:16px;align-items:flex-end;height:52px;gap:6px">
+              <div style="flex:1;text-align:center"><div style="height:44px;background:#2e2e35;border-radius:4px"></div><div class="mono" style="font-size:10px;color:var(--faint);margin-top:4px">79.6</div></div>
+              <div style="flex:1;text-align:center"><div style="height:39px;background:#2e2e35;border-radius:4px"></div><div class="mono" style="font-size:10px;color:var(--faint);margin-top:4px">79.3</div></div>
+              <div style="flex:1;text-align:center"><div style="height:35px;background:#2e2e35;border-radius:4px"></div><div class="mono" style="font-size:10px;color:var(--faint);margin-top:4px">79.1</div></div>
+              <div style="flex:1;text-align:center"><div style="height:31px;background:#2e2e35;border-radius:4px"></div><div class="mono" style="font-size:10px;color:var(--faint);margin-top:4px">78.9</div></div>
+              <div style="flex:1;text-align:center"><div style="height:25px;background:#2e2e35;border-radius:4px"></div><div class="mono" style="font-size:10px;color:var(--faint);margin-top:4px">78.6</div></div>
+              <div style="flex:1;text-align:center"><div style="height:21px;background:var(--brand);border-radius:4px"></div><div class="mono" style="font-size:10px;color:var(--brand);margin-top:4px">78.4</div></div>
+            </div>
+            <div class="mono" style="font-size:10.5px;color:var(--faint);margin-top:8px">Last 6 Saturdays · target 76.8</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

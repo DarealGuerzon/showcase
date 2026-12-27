@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .browser { background: #0e0f11; border-color: #000; }
+  .browser__bar { background: #1a1c1f; border-color: #000; }
+  .browser__bar i { display: none; }
+  .browser__url { background: transparent; border: 0; color: #8b8a84; }
+  .float { background: #fbf8f0; color: #1d1a14; border-color: rgb(30 26 18 / 0.1); --line: #e6dfcf; }
+  .float .f { color: #8c8574; }
+  .float .m { color: #5e584b; }
+  .cmp { display: grid; grid-template-columns: 74px 1fr 44px; gap: 10px; align-items: center; margin-top: 10px; }
+  .cmp .track { height: 22px; background: #efe9da; border-radius: 4px; overflow: hidden; }
+  .cmp .track i { display: block; height: 100%; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="browser">
+    <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">merge-pilot · ~/code/merge-pilot · python main.py</span></div>
+    <img src="../../public/images/projects/merge-pilot/01-terminal.jpg" alt="">
+  </div>
+
+  <!-- Signature decision: the capability registry turns a 14-call first run into a 3-call repeat -->
+  <div class="float" style="right:60px; top:290px; width:430px; padding:22px 24px">
+    <div class="row between"><span class="badge" style="background:#e3f1df;color:#2f7a3a"><i class="dot"></i>Registry hit</span><span class="f" style="font-size:12px">similarity 0.93</span></div>
+    <div style="font-weight:800;font-size:19px;margin-top:12px">label_stale_prs</div>
+    <div class="m" style="font-size:12px">"mark prs that went quiet for 3 weeks as stale"</div>
+    <div style="margin-top:16px;font-size:12px;font-weight:700;color:#5e584b">GitHub API calls</div>
+    <div class="cmp"><span class="m" style="font-size:12px">first run</span><span class="track"><i style="width:100%;background:#e0a246"></i></span><b class="num" style="font-size:18px;text-align:right">14</b></div>
+    <div class="cmp"><span class="m" style="font-size:12px">repeat</span><span class="track"><i style="width:21.4%;background:#4f9a5a"></i></span><b class="num" style="font-size:18px;text-align:right;color:#2f7a3a">3</b></div>
+    <div class="row between" style="margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);font-size:12px">
+      <span class="m">planning skipped</span><span class="m">6.4s → 1.1s</span><span class="m">reused 4 times</span>
+    </div>
+  </div>
+
+  <div class="float" style="left:470px; bottom:52px; width:640px; padding:16px 20px">
+    <div class="row" style="gap:10px"><span class="badge" style="background:#f6e6c4;color:#8a5a12">New capability</span><span class="f" style="font-size:12px">learned 23 Dec 14:31 · dry-run test 5/5</span></div>
+    <div style="margin-top:10px;font-size:12.5px;line-height:1.9">
+      <span style="color:#2a6f86">list_pull_requests</span> <span class="f">→</span> filter idle ≥ days <span class="f">→</span> <span style="color:#2a6f86">list_labels</span> <span class="f">→</span> <span style="color:#2a6f86">add_labels_to_issue</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

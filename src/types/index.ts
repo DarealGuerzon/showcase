@@ -1,30 +1,24 @@
-export type ProjectType =
-  | 'internal-tool'
-  | 'automation'
-  | 'fullstack'
-  | 'frontend'
-  | 'iot'
-  | 'devops'
-  | 'ai'
-  | 'freelance'
+export type Chapter = 'production' | 'client' | 'lab'
 
-export interface ResultBadge {
+// value is rendered big; a leading integer (e.g. "9,400+") counts up on entry.
+export interface Outcome {
+  value: string
   label: string
-  variant: 'green' | 'purple' | 'amber'
 }
 
 export interface Project {
   id: string
+  chapter: Chapter
+  // Title and description may contain [[client]], rendered as a redaction bar.
   title: string
-  type: ProjectType
   typeLabel: string
+  period?: string
+  status?: string
   description: string
   decisions?: string[]
-  screenshots?: string[]
   stack: string[]
-  results: ResultBadge[]
-  isInternal?: boolean
-  isFeatured?: boolean
+  outcomes: Outcome[]
+  isPeak?: boolean
   credential?: string
   liveUrl?: string
   repoUrl?: string
@@ -33,7 +27,6 @@ export interface Project {
 
 export interface Service {
   id: string
-  icon: string
   title: string
   engagement: string
   description: string

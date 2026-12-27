@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .cal span { aspect-ratio: 1.25; border-radius: 6px; background: var(--surface-2); display: grid; place-items: center; font-size: 10.5px; color: var(--faint); }
+  .cal .h1 { background: #bfe6df; color: var(--deep); } .cal .h2 { background: #6cc8bb; color: #fff; } .cal .h3 { background: var(--brand); color: #fff; }
+  .cal .today { box-shadow: 0 0 0 2px var(--coral); }
+  .cal b { font-size: 10.5px; color: var(--faint); font-weight: 600; text-align: center; }
+  .table td { padding: 10px 14px; white-space: nowrap; } .table th { padding: 9px 14px; }
+  .src { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="side__brand">MOTIVEX</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><path d="M9 7a3 3 0 0 1 6 0"/><path d="M8 8h8l1 2a6 6 0 1 1-10 0z"/></svg>Exercises <span class="nav__count">25</span></div>
+    <div class="nav"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>Form Guides</div>
+    <div class="nav is-on"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>History</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>Device Manual</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Shop</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-2.7-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.6 14H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.1-2.7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 10 3.6V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>Settings</div>
+    <div class="nav" style="color:var(--coral)"><svg viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg>Upgrade <span class="pro">PRO</span></div>
+    <div class="card" style="margin-top:auto;padding:14px;box-shadow:none;background:var(--surface-2);border-color:transparent">
+      <div style="font-weight:700;font-size:12.5px">Weight bar set</div>
+      <div class="row" style="gap:5px;margin-top:8px"><span class="wbar" style="background:#2a2a2a"></span><span class="wbar" style="background:#16a34a"></span><span class="wbar" style="background:#ca8a04;opacity:.3"></span><span class="wbar" style="background:#dc2626"></span></div>
+      <div class="faint" style="font-size:11.5px;margin-top:6px">6 kg base · up to 20 kg</div>
+    </div>
+    <div class="side__foot"><span class="avatar" style="background:var(--coral)">PL</span><div><div style="font-weight:700">Paolo Lim</div><div class="faint" style="font-size:11px">Free plan · Intermediate</div></div></div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <div class="crumbs">History</div>
+      <div class="input" style="margin-left:auto">Search sessions...</div>
+      <span class="pill pill--on">Kettlebell connected</span>
+      <span class="avatar" style="background:var(--coral)">PL</span>
+    </div>
+    <div class="content" style="gap:16px">
+      <div class="page-title">
+        <div><h1>Session history</h1><p>Every rep below was counted on the kettlebell and synced to your account</p></div>
+        <div class="row"><span class="btn">December</span><span class="btn">Export</span></div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:16px">
+        <div class="card kpi"><div class="kpi__label">Sessions in December</div><div class="kpi__value">17</div><div class="kpi__delta">+4 vs November</div></div>
+        <div class="card kpi"><div class="kpi__label">Reps counted</div><div class="kpi__value">1,962</div><div class="kpi__delta" style="color:var(--muted)">98% by the device</div></div>
+        <div class="card kpi"><div class="kpi__label">Volume lifted</div><div class="kpi__value">27,480 kg</div><div class="kpi__delta">+18% vs November</div></div>
+        <div class="card kpi"><div class="kpi__label">Swing working weight</div><div class="kpi__value">16 kg</div><div class="kpi__delta">up from 10 kg in 8 weeks</div></div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px">
+        <div class="card card__body" style="display:flex;flex-direction:column">
+          <div class="row between"><span class="disp" style="font-size:15px">Working weight, Russian Swing</span><span class="row faint" style="gap:12px;font-size:12px"><span class="row" style="gap:5px"><i class="dot" style="color:var(--brand)"></i>weight</span><span class="row" style="gap:5px"><i class="dot" style="color:var(--coral)"></i>reps per session</span></span></div>
+          <svg viewBox="0 0 640 170" preserveAspectRatio="none" style="width:100%;height:170px;margin-top:10px">
+            <g stroke="#e1e9e6"><line x1="0" y1="20" x2="640" y2="20"/><line x1="0" y1="70" x2="640" y2="70"/><line x1="0" y1="120" x2="640" y2="120"/><line x1="0" y1="165" x2="640" y2="165"/></g>
+            <g fill="#fde2d6">
+              <rect x="22" y="104" width="28" height="61" rx="5"/><rect x="102" y="96" width="28" height="69" rx="5"/><rect x="182" y="100" width="28" height="65" rx="5"/><rect x="262" y="88" width="28" height="77" rx="5"/><rect x="342" y="92" width="28" height="73" rx="5"/><rect x="422" y="80" width="28" height="85" rx="5"/><rect x="502" y="84" width="28" height="81" rx="5"/><rect x="582" y="72" width="28" height="93" rx="5"/>
+            </g>
+            <path d="M36 120 L116 120 L116 104 L196 104 L276 104 L276 82 L356 82 L436 82 L436 52 L516 52 L596 52 L596 30" fill="none" stroke="#009688" stroke-width="3.5" stroke-linejoin="round"/>
+            <g fill="#fff" stroke="#009688" stroke-width="3"><circle cx="36" cy="120" r="5"/><circle cx="196" cy="104" r="5"/><circle cx="356" cy="82" r="5"/><circle cx="516" cy="52" r="5"/><circle cx="596" cy="30" r="6" fill="#009688"/></g>
+            <g font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#0a3f3a"><text x="44" y="112">10 kg</text><text x="204" y="96">11 kg</text><text x="364" y="74">13 kg</text><text x="524" y="44">15 kg</text><text x="560" y="22">16 kg</text></g>
+          </svg>
+          <div class="row between faint" style="font-size:11px;margin-top:6px"><span>wk 44</span><span>wk 45</span><span>wk 46</span><span>wk 47</span><span>wk 48</span><span>wk 49</span><span>wk 50</span><span>wk 51</span></div>
+        </div>
+        <div class="card card__body">
+          <div class="row between" style="margin-bottom:10px"><span class="disp" style="font-size:15px">December</span><span class="faint" style="font-size:12px">6-day best streak</span></div>
+          <div class="cal">
+            <b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b><b>S</b>
+            <span class="h2">1</span><span>2</span><span class="h1">3</span><span>4</span><span class="h2">5</span><span class="h1">6</span><span>7</span>
+            <span class="h2">8</span><span class="h1">9</span><span class="h3">10</span><span class="h2">11</span><span class="h1">12</span><span class="h3">13</span><span>14</span>
+            <span>15</span><span class="h1">16</span><span>17</span><span class="h2">18</span><span class="h3">19</span><span class="h3">20</span><span class="h2">21</span>
+            <span class="h3">22</span><span class="h3 today">23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="overflow:hidden;flex:1">
+        <table class="table">
+          <thead><tr><th>Date</th><th>Exercise</th><th>Weight</th><th>Sets</th><th style="text-align:right">Reps</th><th style="text-align:right">Avg tempo</th><th>Counted by</th><th style="text-align:right">Time</th></tr></thead>
+          <tbody>
+            <tr><td><b>Today</b> <span class="faint">19:38</span></td><td style="font-weight:600">Russian Swing, alternating</td><td><span class="row" style="gap:6px"><b>16 kg</b><span class="wbar" style="width:12px;background:#2a2a2a"></span><span class="wbar" style="width:12px;background:#16a34a"></span><span class="wbar" style="width:12px;background:#dc2626"></span></span></td><td>3 of 4</td><td class="num" style="text-align:right;font-weight:700">44</td><td class="num" style="text-align:right">2.1 s</td><td><span class="src" style="color:var(--brand)"><i class="dot"></i>Kettlebell KB-01</span></td><td class="num" style="text-align:right">in progress</td></tr>
+            <tr><td><b>Mon 22</b> <span class="faint">18:55</span></td><td style="font-weight:600">Russian Swing, alternating</td><td><span class="row" style="gap:6px"><b>15 kg</b><span class="wbar" style="width:12px;background:#2a2a2a"></span><span class="wbar" style="width:12px;background:#ca8a04"></span><span class="wbar" style="width:12px;background:#16a34a"></span></span></td><td>4</td><td class="num" style="text-align:right;font-weight:700">58</td><td class="num" style="text-align:right">2.2 s</td><td><span class="src" style="color:var(--brand)"><i class="dot"></i>Kettlebell KB-01</span></td><td class="num" style="text-align:right">14:20</td></tr>
+            <tr><td><b>Sat 20</b> <span class="faint">08:12</span></td><td style="font-weight:600">Goblet Squat</td><td><span class="row" style="gap:6px"><b>12 kg</b><span class="wbar" style="width:12px;background:#2a2a2a"></span><span class="wbar" style="width:12px;background:#ca8a04"></span></span></td><td>3</td><td class="num" style="text-align:right;font-weight:700">36</td><td class="num" style="text-align:right">3.0 s</td><td><span class="src" style="color:var(--brand)"><i class="dot"></i>Kettlebell KB-01</span></td><td class="num" style="text-align:right">11:05</td></tr>
+            <tr><td><b>Fri 19</b> <span class="faint">19:02</span></td><td style="font-weight:600">Single-Arm Clean</td><td><span class="row" style="gap:6px"><b>14 kg</b><span class="wbar" style="width:12px;background:#16a34a"></span><span class="wbar" style="width:12px;background:#dc2626"></span></span></td><td>4</td><td class="num" style="text-align:right;font-weight:700">40</td><td class="num" style="text-align:right">2.6 s</td><td><span class="src" style="color:var(--brand)"><i class="dot"></i>Kettlebell KB-01</span></td><td class="num" style="text-align:right">12:48</td></tr>
+            <tr><td><b>Thu 18</b> <span class="faint">06:40</span></td><td style="font-weight:600">Figure Eight</td><td><b>8 kg</b></td><td>3</td><td class="num faint" style="text-align:right">timed</td><td class="num faint" style="text-align:right">-</td><td><span class="src" style="color:var(--muted)"><i class="dot"></i>Timer only</span></td><td class="num" style="text-align:right">6:00</td></tr>
+            <tr><td><b>Tue 16</b> <span class="faint">07:15</span></td><td style="font-weight:600">Kettlebell Deadlift</td><td><span class="row" style="gap:6px"><b>10 kg</b><span class="wbar" style="width:12px;background:#ca8a04"></span></span></td><td>3</td><td class="num" style="text-align:right;font-weight:700">45</td><td class="num" style="text-align:right">2.4 s</td><td><span class="src" style="color:var(--brand)"><i class="dot"></i>Kettlebell KB-01</span></td><td class="num" style="text-align:right">9:40</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

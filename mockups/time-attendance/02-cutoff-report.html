@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .chips { display: inline-flex; gap: 6px; }
+  .chip { padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-weight: 600; font-size: 12px; color: var(--muted); }
+  .chip.is-on { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); }
+  .chip small { font-weight: 500; color: inherit; opacity: 0.8; margin-left: 4px; }
+  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .kpi { padding: 12px 14px; }
+  .kpi__value { font-family: var(--mono); font-size: 22px; font-weight: 500; letter-spacing: -0.03em; }
+  .rep td, .rep th { padding: 9.5px 12px; white-space: nowrap; }
+  .who small { display: block; font-size: 11px; color: var(--faint); line-height: 1.2; }
+  .rep td { font-size: 12.5px; }
+  .rep td.r, .rep th.r { text-align: right; }
+  .rep tfoot td { background: var(--surface-2); font-weight: 600; border-top: 1px solid var(--line); }
+  .who { display: flex; align-items: center; gap: 8px; }
+  .who .avatar { width: 24px; height: 24px; font-size: 10px; }
+  .corr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .corr:last-child { border-bottom: 0; }
+  .diff { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; margin-top: 8px; font-family: var(--mono); font-size: 11.5px; }
+  .diff > div { padding: 6px 8px; border-radius: 5px; }
+  .was { background: var(--bad-soft); color: #8d2b26; text-decoration: line-through; text-decoration-color: rgb(141 43 38 / 0.5); }
+  .now { background: var(--good-soft); color: #14603a; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" data-on="Task time report" data-who="RS" data-name="Rhea Santos" data-role="HR · Time manager"></aside>
+  <script src="_side.js"></script>
+  <main class="main">
+    <div class="top">
+      <div class="crumbs">Reports / Task time report</div>
+      <div class="input" style="margin-left:auto">Search people</div>
+      <span class="btn">Export CSV</span>
+      <span class="btn btn--teal">Export for payroll</span>
+    </div>
+    <div class="content">
+      <div class="page-title">
+        <div><h1>Payroll cutoff report</h1><p>Worked time and task time per person. Windows come from the <span class="mono">payroll_cutoff_windows</span> setting, not from code.</p></div>
+        <div class="chips">
+          <span class="chip is-on">25-10<small>25 Nov to 10 Dec</small></span>
+          <span class="chip">11-24<small>in progress</small></span>
+          <span class="chip">Custom range</span>
+          <span class="chip">All teams</span>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="card kpi"><div class="kpi__label">People in report</div><div class="kpi__value">42</div><div class="kpi__delta" style="color:var(--muted)">11 working days · 8 Dec holiday</div></div>
+        <div class="card kpi"><div class="kpi__label">Worked hours</div><div class="kpi__value">3,318:40</div><div class="kpi__delta" style="color:var(--muted)">clock sessions, breaks excluded</div></div>
+        <div class="card kpi"><div class="kpi__label">Task hours</div><div class="kpi__value">3,104:12</div><div class="kpi__delta">93.5% of worked time tracked</div></div>
+        <div class="card kpi"><div class="kpi__label">3 AM auto clock-outs</div><div class="kpi__value" style="color:var(--warn)">7</div><div class="kpi__delta" style="color:var(--warn)">flagged, review before export</div></div>
+        <div class="card kpi"><div class="kpi__label">Time corrections</div><div class="kpi__value">19</div><div class="kpi__delta" style="color:var(--muted)">16 applied · 3 waiting</div></div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1fr 430px;flex:1;min-height:0">
+        <div class="card" style="overflow:hidden">
+          <table class="table rep">
+            <thead><tr><th>Employee</th><th class="r">Days</th><th class="r">Worked</th><th class="r">Task time</th><th class="r">Untracked</th><th class="r">Forced</th><th class="r">Fixes</th><th>Check</th></tr></thead>
+            <tbody>
+              <tr><td><span class="who"><span class="avatar" style="background:#0d7466">CM</span><span>Carla Mendoza<small>Paid social</small></span></span></td><td class="r num">11</td><td class="r num">87:40</td><td class="r num">84:12</td><td class="r num">4.0%</td><td class="r num faint">0</td><td class="r num">1</td><td><span class="badge badge--good">Ready</span></td></tr>
+              <tr><td><span class="who"><span class="avatar" style="background:#2b4a7a">JC</span><span>Jun Paolo Castro<small>SEO</small></span></span></td><td class="r num">10</td><td class="r num">79:22</td><td class="r num">77:58</td><td class="r num">1.8%</td><td class="r num" style="color:var(--warn)">1</td><td class="r num">2</td><td><span class="badge badge--warn">Fix waiting</span></td></tr>
+              <tr><td><span class="who"><span class="avatar" style="background:#7a4f9a">MV</span><span>Mae Villanueva<small>Content</small></span></span></td><td class="r num">11</td><td class="r num">88:10</td><td class="r num">85:01</td><td class="r num">3.6%</td><td class="r num faint">0</td><td class="r num faint">0</td><td><span class="badge badge--good">Ready</span></td></tr>
+              <tr><td><span class="who"><span class="avatar" style="background:#b55a2e">RT</span><span>Ronald Tiu<small>Web dev</small></span></span></td><td class="r num">11</td><td class="r num">92:47</td><td class="r num">90:15</td><td class="r num">2.7%</td><td class="r num faint">0</td><td class="r num">1</td><td><span class="badge badge--good">Ready</span></td></tr>
+              <tr><td><span class="who"><span class="avatar" style="background:#be3a34">BS</span><span>Bianca Soriano<small>Paid search</small></span></span></td><td class="r num">9</td><td class="r num">70:30</td><td class="r num">63:44</td><td class="r num">9.6%</td><td class="r num" style="color:var(--warn)">2</td><td class="r num">3</td><td><span class="badge badge--warn">Fix waiting</span></td></tr>
+              <tr><td><span class="who"><span class="avatar" style="background:#1b7f4c">KL</span><span>Kevin Lacson<small>Analytics</small></span></span></td><td class="r num">11</td><td class="r num">86:55</td><td class="r num">86:02</td><td class="r num">1.0%</td><td class="r num faint">0</td><td class="r num faint">0</td><td><span class="badge badge--good">Ready</span></td></tr>
+              <tr><td><span class="who"><span class="avatar" style="background:#a96a0a">LD</span><span>Liza Domingo<small>Design</small></span></span></td><td class="r num">10</td><td class="r num">80:12</td><td class="r num">74:40</td><td class="r num">6.9%</td><td class="r num faint">0</td><td class="r num">1</td><td><span class="badge badge--bad">Overlap refused</span></td></tr>
+              <tr><td><span class="who"><span class="avatar" style="background:#546072">PG</span><span>Paul Gatchalian<small>Client services</small></span></span></td><td class="r num">11</td><td class="r num">89:30</td><td class="r num">70:18</td><td class="r num" style="color:var(--bad);font-weight:600">21.5%</td><td class="r num" style="color:var(--warn)">1</td><td class="r num faint">0</td><td><span class="badge badge--warn">High untracked</span></td></tr>
+              <tr><td><span class="who"><span class="avatar" style="background:#2fb39f;color:#10213d">NE</span><span>Nina Esguerra<small>Content</small></span></span></td><td class="r num">8</td><td class="r num">63:05</td><td class="r num">61:20</td><td class="r num">2.8%</td><td class="r num faint">0</td><td class="r num faint">0</td><td><span class="badge">3 days leave</span></td></tr>
+              <tr><td><span class="who"><span class="avatar" style="background:#0d7466">RS</span><span>Rhea Santos<small>HR</small></span></span></td><td class="r num">11</td><td class="r num">90:05</td><td class="r num">81:30</td><td class="r num">9.5%</td><td class="r num faint">0</td><td class="r num faint">0</td><td><span class="badge badge--good">Ready</span></td></tr>
+            </tbody>
+            <tfoot><tr><td colspan="2">Showing 10 of 42 · totals for all 42</td><td class="r num">3,318:40</td><td class="r num">3,104:12</td><td class="r num">6.5%</td><td class="r num">7</td><td class="r num">19</td><td></td></tr></tfoot>
+          </table>
+        </div>
+
+        <div class="card" style="display:flex;flex-direction:column;overflow:hidden">
+          <div class="card__head">Time corrections <span class="badge badge--warn">3 waiting</span></div>
+          <div class="corr">
+            <div class="row between"><span class="who" style="font-weight:600"><span class="avatar" style="background:#2b4a7a">JC</span>Jun Paolo Castro</span><span class="faint mono" style="font-size:11px">Thu 10 Dec</span></div>
+            <div style="margin-top:6px;font-size:12.5px"><b>Keyword research, spring menu</b> <span class="badge badge--warn" style="margin-left:4px">auto clock-out 3:00 AM</span></div>
+            <div class="diff"><div class="was">4:10 PM to 3:00 AM</div><span class="faint">to</span><div class="now">4:10 PM to 6:20 PM</div></div>
+            <div class="row between" style="margin-top:9px"><span class="muted" style="font-size:12px">Forgot to stop the timer. <b class="num" style="color:var(--bad)">−8:40</b></span><span class="row" style="gap:6px"><span class="btn btn--ghost-bad">Reject</span><span class="btn btn--teal">Apply</span></span></div>
+          </div>
+          <div class="corr">
+            <div class="row between"><span class="who" style="font-weight:600"><span class="avatar" style="background:#be3a34">BS</span>Bianca Soriano</span><span class="faint mono" style="font-size:11px">Wed 9 Dec</span></div>
+            <div style="margin-top:6px;font-size:12.5px"><b>Missing work session</b> <span class="badge" style="margin-left:4px">no clock-in</span></div>
+            <div class="diff"><div class="was" style="text-decoration:none;background:var(--surface-2);color:var(--faint)">no session</div><span class="faint">to</span><div class="now">8:30 AM to 12:00 PM</div></div>
+            <div class="row between" style="margin-top:9px"><span class="muted" style="font-size:12px">Client site visit, phone offline. <b class="num" style="color:var(--good)">+3:30</b></span><span class="row" style="gap:6px"><span class="btn btn--ghost-bad">Reject</span><span class="btn btn--teal">Apply</span></span></div>
+          </div>
+          <div class="corr" style="background:#fdf7f6">
+            <div class="row between"><span class="who" style="font-weight:600"><span class="avatar" style="background:#a96a0a">LD</span>Liza Domingo</span><span class="faint mono" style="font-size:11px">Mon 7 Dec</span></div>
+            <div style="margin-top:6px;font-size:12.5px"><b>Banner set v2</b></div>
+            <div class="diff"><div class="was">1:00 PM to 3:30 PM</div><span class="faint">to</span><div class="now" style="background:var(--bad-soft);color:var(--bad)">1:00 PM to 4:15 PM</div></div>
+            <div style="margin-top:9px;padding:8px 10px;border-radius:5px;background:var(--bad-soft);color:#8d2b26;font-size:12px"><b class="mono">OVERLAP</b> with "Brand review call" 3:30 PM to 4:15 PM. The same 45 minutes would count twice.</div>
+          </div>
+          <div class="faint" style="margin-top:auto;padding:10px 14px;font-size:11.5px;border-top:1px solid var(--line);background:var(--surface-2)">Employees cannot correct their own time. Each apply runs as one database function and is written to the audit log.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

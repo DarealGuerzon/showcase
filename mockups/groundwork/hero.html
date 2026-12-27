@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .page { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; margin-top: 14px; box-shadow: inset 0 0 0 4px #faf7f0; }
+  .page .ln { height: 6px; border-radius: 3px; background: #e9e3d6; margin-top: 7px; }
+  .page .h { height: 8px; width: 46%; background: #cfc5b2; border-radius: 3px; }
+  .quote { font-family: var(--serif); font-size: 15.5px; line-height: 1.5; margin: 10px 0 4px; padding: 8px 10px; background: #fbf1cf; border-left: 3px solid var(--brand); border-radius: 0 4px 4px 0; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="browser">
+    <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">localhost:8501/ask</span></div>
+    <img src="../../public/images/projects/groundwork/01-chat.jpg" alt="">
+  </div>
+
+  <!-- Signature decision: every claim is traceable to a retrieved chunk -->
+  <div class="float" style="right:56px; top:250px; width:410px; padding:20px 22px">
+    <div class="row between"><span class="row" style="gap:8px"><span class="cite" style="vertical-align:0">1</span><span style="font-weight:600">Cited source</span></span><span class="score">cosine 0.91</span></div>
+    <div style="font-family:var(--serif);font-size:20px;font-weight:600;margin-top:10px">Travel &amp; Expense Policy 2026</div>
+    <div class="faint mono" style="font-size:11px">p. 7 · section 4.2 · chunk tep26-p7-c2</div>
+    <div class="page">
+      <div class="h"></div>
+      <div class="ln" style="width:94%"></div><div class="ln" style="width:88%"></div>
+      <div class="quote">"Lodging is reimbursed up to the city tier cap: <b>Tier 2, ₱4,500 per night</b> inclusive of taxes."</div>
+      <div class="ln" style="width:91%"></div><div class="ln" style="width:72%"></div><div class="ln" style="width:84%"></div>
+    </div>
+    <div class="row between" style="margin-top:14px;font-size:12px"><span class="muted">Used in 2 sentences of the answer</span><span style="color:var(--brand);font-weight:600">Open page</span></div>
+  </div>
+
+  <div class="float" style="left:300px; bottom:96px; width:470px; padding:16px 20px">
+    <div class="row" style="gap:12px">
+      <span style="width:36px;height:36px;border-radius:9px;background:var(--good-soft);color:var(--good);display:grid;place-items:center;flex:none"><svg class="ico" viewBox="0 0 24 24" style="width:19px;height:19px"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+      <div><div style="font-weight:600">Sources only. General knowledge is off.</div><div class="muted" style="font-size:12px">37 questions this month got "not in the documents" instead of a guess</div></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

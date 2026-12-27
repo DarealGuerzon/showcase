@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .pipe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .stage { padding: 14px 16px; border-right: 1px solid var(--line); position: relative; }
+  .stage:last-child { border-right: 0; }
+  .stage__n { font-family: var(--mono); font-size: 11px; color: var(--faint); }
+  .stage__t { font-weight: 600; margin-top: 2px; }
+  .stage__d { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .stage.is-live { background: #fbf3ee; }
+  .stage.is-live .stage__t { color: var(--brand); }
+  .doc { display: flex; align-items: center; gap: 10px; }
+  .ftype { width: 30px; height: 34px; border-radius: 4px; display: grid; place-items: center; font: 600 9px var(--mono); color: #fff; flex: none; }
+  .pdf { background: #a2462a; } .docx { background: #3d5f86; } .xlsx { background: #3f7a4f; } .md { background: #6b6358; }
+  .table td { padding: 8px 12px; white-space: nowrap; } .table th { padding: 9px 12px; white-space: nowrap; }
+  .gap { padding: 10px 0; border-bottom: 1px dashed var(--line); }
+  .gap:last-child { border-bottom: 0; }
+  .drop { border: 1.5px dashed #cdbfa6; border-radius: 10px; padding: 16px; text-align: center; color: var(--muted); background: #faf6ee; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="side__brand"><span class="side__logo">G</span>Groundwork</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask</div>
+    <div class="nav is-on"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5"/></svg>Library <span class="nav__count">23</span></div>
+    <div class="nav"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Ingestion <span class="nav__count">2</span></div>
+    <div class="nav"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Retrieval log</div>
+    <div class="side__group">Collections</div>
+    <div class="nav"><i class="dot" style="color:var(--brand)"></i>Finance &amp; travel <span class="nav__count">7</span></div>
+    <div class="nav"><i class="dot" style="color:#7b8a5a"></i>People &amp; HR <span class="nav__count">9</span></div>
+    <div class="nav"><i class="dot" style="color:#5a7890"></i>IT &amp; security <span class="nav__count">5</span></div>
+    <div class="nav"><i class="dot" style="color:#9a8a6a"></i>Operations <span class="nav__count">2</span></div>
+    <div class="side__group">Recent</div>
+    <div class="nav" style="font-size:12px">Cebu workshop travel</div>
+    <div class="nav" style="font-size:12px">Laptop replacement rules</div>
+    <div class="nav" style="font-size:12px">Leave carry-over</div>
+    <div class="scope" style="margin-top:auto">
+      <div class="row" style="gap:6px;font-weight:600"><i class="dot" style="color:var(--good)"></i>Sources only</div>
+      <div class="muted" style="margin-top:4px;line-height:1.45">Answers come from indexed documents. General model knowledge is off.</div>
+    </div>
+    <div class="side__foot"><span class="avatar" style="background:#6b5a45">JM</span><div><div style="font-weight:600">Jessa Manalo</div><div class="faint" style="font-size:11px">Runs locally · v0.6</div></div></div>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <div><div style="font-family:var(--serif);font-size:19px;font-weight:600">Library</div><div class="crumbs">Everything Groundwork is allowed to answer from</div></div>
+      <div class="input" style="margin-left:auto">Search documents...</div>
+      <span class="btn btn--primary">Add documents</span>
+    </div>
+    <div class="content" style="gap:16px;padding:20px 28px">
+      <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:14px">
+        <div class="card kpi"><div class="kpi__label">Documents indexed</div><div class="kpi__value">21 <span class="faint" style="font-size:15px;font-weight:500">of 23</span></div><div class="kpi__delta" style="color:var(--muted)">1 embedding, 1 needs OCR</div></div>
+        <div class="card kpi"><div class="kpi__label">Vectors in Pinecone</div><div class="kpi__value">4,812</div><div class="kpi__delta" style="color:var(--muted)">4 namespaces · 1536 dims</div></div>
+        <div class="card kpi"><div class="kpi__label">Answered from sources, 30 days</div><div class="kpi__value">412</div><div class="kpi__delta">every answer cited</div></div>
+        <div class="card kpi"><div class="kpi__label">Refused, not in sources</div><div class="kpi__value" style="color:var(--warn)">37</div><div class="kpi__delta" style="color:var(--warn)">8% of questions</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card__head" style="padding:11px 16px">Ingestion pipeline <span class="row" style="gap:8px;font-weight:500"><span class="faint mono" style="font-size:11px">LangChain loaders · RecursiveCharacterTextSplitter</span><span class="badge badge--brand"><i class="dot"></i>Running</span></span></div>
+        <div class="pipe">
+          <div class="stage"><div class="stage__n">01</div><div class="stage__t">Load</div><div class="stage__d">PDF, DOCX, XLSX, MD</div></div>
+          <div class="stage"><div class="stage__n">02</div><div class="stage__t">Split</div><div class="stage__d">800 tokens · 120 overlap</div></div>
+          <div class="stage is-live"><div class="stage__n">03</div><div class="stage__t">Embed · Procurement Manual v3</div><div class="stage__d">312 of 506 chunks</div><div class="bar" style="margin-top:8px"><i style="width:62%;background:var(--brand)"></i></div></div>
+          <div class="stage"><div class="stage__n">04</div><div class="stage__t">Upsert</div><div class="stage__d">ns = collection · id = doc#page#chunk</div></div>
+        </div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1fr 330px;flex:1;min-height:0;gap:16px">
+        <div class="card" style="overflow:hidden">
+          <table class="table">
+            <thead><tr><th>Document</th><th>Collection</th><th style="text-align:right">Chunks</th><th>Status</th><th>Indexed</th><th style="text-align:right">Cited 30d</th></tr></thead>
+            <tbody>
+              <tr><td><div class="doc"><span class="ftype pdf">PDF</span><div><div style="font-weight:600">Travel &amp; Expense Policy 2026</div><div class="faint" style="font-size:11px">32 pages · v2026.1</div></div></div></td><td class="muted">Finance &amp; travel</td><td class="num" style="text-align:right">214</td><td><span class="badge badge--good">Indexed</span></td><td class="muted">12 Dec</td><td class="num" style="text-align:right;font-weight:600">168</td></tr>
+              <tr><td><div class="doc"><span class="ftype pdf">PDF</span><div><div style="font-weight:600">Procurement Manual v3</div><div class="faint" style="font-size:11px">88 pages · replaces v2</div></div></div></td><td class="muted">Operations</td><td class="num" style="text-align:right">506</td><td><span class="badge badge--brand">Embedding 62%</span></td><td class="faint">now</td><td class="num faint" style="text-align:right">-</td></tr>
+              <tr><td><div class="doc"><span class="ftype docx">DOC</span><div><div style="font-weight:600">Employee Handbook 2026</div><div class="faint" style="font-size:11px">64 pages</div></div></div></td><td class="muted">People &amp; HR</td><td class="num" style="text-align:right">398</td><td><span class="badge badge--good">Indexed</span></td><td class="muted">3 Dec</td><td class="num" style="text-align:right;font-weight:600">97</td></tr>
+              <tr><td><div class="doc"><span class="ftype xlsx">XLS</span><div><div style="font-weight:600">Rates Annex B</div><div class="faint" style="font-size:11px">3 sheets</div></div></div></td><td class="muted">Finance &amp; travel</td><td class="num" style="text-align:right">46</td><td><span class="badge badge--good">Indexed</span></td><td class="muted">12 Dec</td><td class="num" style="text-align:right;font-weight:600">71</td></tr>
+              <tr><td><div class="doc"><span class="ftype pdf">PDF</span><div><div style="font-weight:600">Vendor Agreements 2025</div><div class="faint" style="font-size:11px">41 pages · scanned</div></div></div></td><td class="muted">Operations</td><td class="num faint" style="text-align:right">0</td><td><span class="badge badge--bad">Needs OCR</span></td><td class="faint">failed 22 Dec</td><td class="num faint" style="text-align:right">-</td></tr>
+              <tr><td><div class="doc"><span class="ftype md">MD</span><div><div style="font-weight:600">IT Security Standard</div><div class="faint" style="font-size:11px">changed since last index</div></div></div></td><td class="muted">IT &amp; security</td><td class="num" style="text-align:right">122</td><td><span class="badge badge--warn">Re-index queued</span></td><td class="muted">18 Nov</td><td class="num" style="text-align:right;font-weight:600">44</td></tr>
+              <tr><td><div class="doc"><span class="ftype docx">DOC</span><div><div style="font-weight:600">Leave &amp; Benefits Guide</div><div class="faint" style="font-size:11px">22 pages</div></div></div></td><td class="muted">People &amp; HR</td><td class="num" style="text-align:right">131</td><td><span class="badge badge--good">Indexed</span></td><td class="muted">3 Dec</td><td class="num" style="text-align:right;font-weight:600">38</td></tr>
+              <tr><td><div class="doc"><span class="ftype pdf">PDF</span><div><div style="font-weight:600">Corporate Card Guide</div><div class="faint" style="font-size:11px">9 pages</div></div></div></td><td class="muted">Finance &amp; travel</td><td class="num" style="text-align:right">52</td><td><span class="badge badge--good">Indexed</span></td><td class="muted">28 Nov</td><td class="num" style="text-align:right;font-weight:600">19</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;min-height:0">
+          <div class="card">
+            <div class="card__head" style="padding:11px 16px">Coverage gaps <span class="faint" style="font-weight:500;font-size:11px">from refusals, 30 days</span></div>
+            <div class="card__body" style="padding:4px 16px 8px">
+              <div class="gap"><div class="row between"><span style="font-weight:600">International per diem</span><span class="badge badge--warn">9 asks</span></div><div class="faint" style="font-size:11.5px">Finance &amp; travel · best score 0.62</div></div>
+              <div class="gap"><div class="row between"><span style="font-weight:600">Leave for adoptive parents</span><span class="badge badge--warn">5 asks</span></div><div class="faint" style="font-size:11.5px">People &amp; HR · best score 0.66</div></div>
+              <div class="gap"><div class="row between"><span style="font-weight:600">Vendor payment terms</span><span class="badge badge--warn">4 asks</span></div><div class="faint" style="font-size:11.5px">in the scanned agreements, blocked on OCR</div></div>
+              <div class="gap"><div class="row between"><span style="font-weight:600">VPN on personal devices</span><span class="badge">2 asks</span></div><div class="faint" style="font-size:11.5px">IT &amp; security · re-index may fix</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__head" style="padding:11px 16px">Pinecone namespaces <span class="faint mono" style="font-size:11px;font-weight:400">cosine</span></div>
+            <div class="card__body stack" style="padding:12px 16px">
+              <div><div class="row between"><span class="mono" style="font-size:12px">people-hr</span><span class="num muted">2,016</span></div><div class="bar"><i style="width:100%;background:#7b8a5a"></i></div></div>
+              <div><div class="row between"><span class="mono" style="font-size:12px">finance-travel</span><span class="num muted">1,284</span></div><div class="bar"><i style="width:64%"></i></div></div>
+              <div><div class="row between"><span class="mono" style="font-size:12px">operations</span><span class="num muted">824</span></div><div class="bar"><i style="width:41%;background:#9a8a6a"></i></div></div>
+              <div><div class="row between"><span class="mono" style="font-size:12px">it-security</span><span class="num muted">688</span></div><div class="bar"><i style="width:34%;background:#5a7890"></i></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

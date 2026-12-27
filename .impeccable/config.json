@@ -1,0 +1,44 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "mockups/bentahub/hero.html"
+        ],
+        "createdAt": "2026-12-23T02:56:35.134Z",
+        "reason": "Claude: hero floats replicate dense product UI cards at real app sizes; hierarchy comes from weight (800 titles/totals vs 400 rows), not a marketing type scale"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "mockups/signflow/02-document.html"
+        ],
+        "createdAt": "2026-12-23T03:21:53.163Z",
+        "reason": "Claude: L31 is the PDF page elevation shadow (0 1px 2px / 0 8px 28px -8px, neutral navy-gray at .28, on a light ground); offset neutral elevation, not a chromatic halo"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "mockups/merge-pilot/03-pr-summary.html"
+        ],
+        "createdAt": "2026-12-23T07:50:47.428Z",
+        "reason": "Claude: terminal UI mockup; a CLI renders one monospace size by nature, hierarchy comes from weight and colour"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "mockups/merge-pilot/hero.html"
+        ],
+        "createdAt": "2026-12-23T07:50:47.533Z",
+        "reason": "Claude: terminal UI mockup; a CLI renders one monospace size by nature, hierarchy comes from weight and colour"
+      }
+    ]
+  }
+}

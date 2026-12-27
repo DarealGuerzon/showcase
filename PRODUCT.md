@@ -35,6 +35,10 @@ Visitors land from a résumé link, LinkedIn, a referral, or a cold recruiter se
 - Several projects are **code-private** by necessity (employer / client work) — architecture writeups offered "on request." This framing must stay honest; do not imply public repos exist where they do not.
 - Real contact links exist: GitHub (DarealGuerzon), LinkedIn (daryl-guerzon), email. Some project-level live/repo URLs are still `TODO` placeholders and are not yet publishable.
 
+## Client Redaction
+
+Client work is **fully anonymous**: no client names, logos, domains, people or records anywhere in the site source. Client-identifying spots in project copy use `[[client]]`, which renders as a redaction bar whose DOM text is only the word "redacted". The two newest client projects ship without screenshots because neither has a safe, de-branded demo.
+
 ## Brand Commitments
 
 - **Real name and identity are binding.** Daryl Guerzon, real GitHub, real LinkedIn, real projects. No placeholder personas or invented identity.
@@ -42,7 +46,7 @@ Visitors land from a résumé link, LinkedIn, a referral, or a cold recruiter se
 
 ## Evidence on Hand
 
-Real, verified project records in `src/data/projects.ts` — including SignFlow (0→prod in 2 months, sole builder), a multi-tenant reporting platform, an internal automation platform (~90% manual-work reduction, 10–20 DAU), BentaHub POS (adopted by 5 real businesses), a paid freelance wedding site, Merge Pilot (self-learning PR agent), a private RAG assistant, PoultryGuard (Ideathon Finalist, 90% detection accuracy), and Motivex. Screenshots exist for most projects under `/public/images`.
+Real, verified project records in `src/data/projects.ts` (refreshed December 2026), grouped into three chapters. Production: a real estate brokerage CRM with hourly Google Sheets sync (sole developer, 206 commits in 11 weeks), a work-management and time-attendance rebuild (sole developer, cutover 7 Dec 2026), SignFlow, a multi-tenant ad reporting platform (4 ad platforms plus GA4, now a team codebase) and an internal automation platform. Client and product: a website rebuild (mobile PageSpeed 78 to 100), a paid wedding site, BentaHub POS and FitBuddy. Lab: Merge Pilot, Groundwork, PoultryGuard and Motivex. Credential: PH100 2026, StellarPH's annual list of the brightest minds under 30 in the Philippines (powered by PayMongo). The official PH100 cards in `public/` are reference only; they print the employer's name, so they never ship on the site. Screenshots exist for most projects under `/public/images`.
 
 **Do not fabricate**: no additional testimonials, benchmarks, client names, or metrics beyond what already lives in the data file. Every `results` badge is a factual claim the visitor may verify in conversation.
 

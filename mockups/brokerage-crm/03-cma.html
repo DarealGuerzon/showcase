@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .steps { display: flex; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .step { flex: 1; display: flex; align-items: center; gap: 8px; padding: 9px 12px; font-size: 12px; font-weight: 600; color: var(--faint); border-right: 1px solid var(--line); white-space: nowrap; }
+  .step:last-child { border-right: 0; }
+  .step i { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; font-style: normal; font-size: 10px; flex: none; }
+  .step.is-done { color: var(--good); }
+  .step.is-done i { background: var(--good); border-color: var(--good); color: #fff; }
+  .step.is-now { color: var(--brand); background: var(--brand-soft); }
+  .step.is-now i { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .wrap { display: grid; grid-template-columns: 1fr 430px; gap: 14px; flex: 1; min-height: 0; }
+  .facts { display: grid; grid-template-columns: repeat(6, 1fr); }
+  .facts > div { padding: 11px 14px; border-right: 1px solid var(--line); }
+  .facts > div:last-child { border-right: 0; }
+  .facts small { display: block; color: var(--faint); font-size: 11px; }
+  .facts b { font-size: 14px; }
+  .comps td, .comps th { padding: 6px 12px; font-size: 12.5px; }
+  .comps td.r, .comps th.r { text-align: right; }
+  .comps tr.is-out td { color: var(--faint); background: #faf7f2; }
+  .cb { width: 15px; height: 15px; border-radius: 4px; border: 1.5px solid var(--line); display: inline-grid; place-items: center; }
+  .cb.on { background: var(--brand); border-color: var(--brand); }
+  .cb.on::after { content: ''; width: 7px; height: 4px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
+  .big { font-family: var(--font-display); font-size: 40px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
+  .kv { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+  .kv:last-child { border-bottom: 0; }
+  .card__head { padding: 10px 16px; }
+  .body { gap: 12px; padding-top: 16px; }
+  .wrap > div { gap: 12px !important; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="tb">
+    <div class="tb__brand"><span class="tb__mark">B</span>Brokerage OS</div>
+    <nav class="tabs">
+      <span class="tab">Pipeline</span><span class="tab">Inquiries</span><span class="tab is-on">CMA</span><span class="tab">Listings</span><span class="tab">Marketing</span><span class="tab">Closings</span><span class="tab">Clients</span><span class="tab">Metrics</span>
+    </nav>
+    <div class="tb__right">
+      <span class="sync-chip"><i class="dot"></i>Sheets synced 2:00 PM · next 3:00</span>
+      <span class="input">Search ref, client, property</span>
+      <div class="who"><span class="avatar" style="background:#b0502a">AM</span><div>Aya Morales<small>Owner</small></div></div>
+    </div>
+  </header>
+
+  <div class="body">
+    <div class="page-title">
+      <div>
+        <div class="crumbs">CMA / <span class="mono">CMA-0217</span> · from <span class="mono">INQ-24071</span> · seller Ramon Bautista</div>
+        <h1 style="font-size:26px;margin-top:2px">3BR condo, The Alder Residences Tower 2, Makati</h1>
+      </div>
+      <div class="row">
+        <span class="badge badge--warn"><i class="dot"></i>Draft · 6 of 7 comparables in</span>
+        <span class="btn">Seller copy</span>
+        <span class="btn">Export to CMA sheet</span>
+        <span class="btn btn--primary">Mark CMA done</span>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step is-done"><i><svg width="9" height="9" viewBox="0 0 10 10"><path d="M2 5.2 4.2 7.4 8 3" stroke="#fff" stroke-width="1.8" fill="none"/></svg></i>Inquiry</div>
+      <div class="step is-now"><i>2</i>CMA</div>
+      <div class="step"><i>3</i>Discovery call</div>
+      <div class="step"><i>4</i>Listing</div>
+      <div class="step"><i>5</i>Marketing</div>
+      <div class="step"><i>6</i>Closing</div>
+      <div class="step"><i>7</i>Commission</div>
+      <div class="step"><i>8</i>Post-close</div>
+    </div>
+
+    <div class="wrap">
+      <div style="display:flex;flex-direction:column;gap:14px;min-height:0">
+        <div class="card">
+          <div class="card__head">Subject property <span class="faint" style="font-weight:500;font-size:12px">Residential condominium · ATS requested</span></div>
+          <div class="facts">
+            <div><small>Floor area</small><b class="num">142 sqm</b></div>
+            <div><small>Layout</small><b>3BR, 3 T&amp;B</b></div>
+            <div><small>Floor</small><b class="num">18th of 32</b></div>
+            <div><small>Furnishing</small><b>Semi-furnished</b></div>
+            <div><small>Parking</small><b>1 slot, deeded</b></div>
+            <div><small>Seller's ask</small><b class="num">₱31.0M</b></div>
+          </div>
+        </div>
+
+        <div class="card" style="min-height:0;overflow:hidden">
+          <div class="card__head">Comparables <span class="row"><span class="faint" style="font-weight:500;font-size:12px">Same building and 1 km radius, last 12 months</span><span class="btn">Add comparable</span></span></div>
+          <table class="table comps">
+            <thead><tr><th style="width:34px"></th><th>Property</th><th>Source</th><th class="r">Floor sqm</th><th>Furnishing</th><th class="r">Price</th><th class="r">Per sqm</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><span class="cb on"></span></td><td><b>The Alder T1, 21F</b><div class="faint" style="font-size:11px">3BR, 1 parking</div></td><td><span class="badge badge--info">Portal listing</span></td><td class="r num">138</td><td>Semi</td><td class="r num">₱31,500,000</td><td class="r num"><b>₱228,261</b></td><td class="muted">Listed 41 days</td></tr>
+              <tr><td><span class="cb on"></span></td><td><b>The Alder T2, 9F</b><div class="faint" style="font-size:11px">3BR, 1 parking</div></td><td><span class="badge badge--good">Closed deal</span></td><td class="r num">145</td><td>Bare</td><td class="r num">₱30,400,000</td><td class="r num"><b>₱209,655</b></td><td class="muted">Sold Aug 2026</td></tr>
+              <tr><td><span class="cb on"></span></td><td><b>Northbank Lofts, 15F</b><div class="faint" style="font-size:11px">3BR, 2 parking</div></td><td><span class="badge badge--info">Portal listing</span></td><td class="r num">150</td><td>Fully</td><td class="r num">₱33,800,000</td><td class="r num"><b>₱225,333</b></td><td class="muted">Listed 18 days</td></tr>
+              <tr><td><span class="cb on"></span></td><td><b>Sereno Place, 11F</b><div class="faint" style="font-size:11px">2BR + den, 1 parking</div></td><td><span class="badge badge--info">Portal listing</span></td><td class="r num">128</td><td>Semi</td><td class="r num">₱27,200,000</td><td class="r num"><b>₱212,500</b></td><td class="muted">Listed 66 days</td></tr>
+              <tr><td><span class="cb on"></span></td><td><b>Calderon Park, 24F</b><div class="faint" style="font-size:11px">3BR, 2 parking</div></td><td><span class="badge badge--good">Closed deal</span></td><td class="r num">160</td><td>Semi</td><td class="r num">₱34,100,000</td><td class="r num"><b>₱213,125</b></td><td class="muted">Sold Jun 2026</td></tr>
+              <tr><td><span class="cb on"></span></td><td><b>Northbank Lofts, 7F</b><div class="faint" style="font-size:11px">3BR, 1 parking</div></td><td><span class="badge badge--brand">Own listing</span></td><td class="r num">136</td><td>Semi</td><td class="r num">₱29,900,000</td><td class="r num"><b>₱219,853</b></td><td class="muted">Under contract</td></tr>
+              <tr class="is-out"><td><span class="cb"></span></td><td><b>The Alder T1, 30F</b><div style="font-size:11px">Penthouse level, city view</div></td><td><span class="badge">Own listing</span></td><td class="r num">140</td><td>Fully</td><td class="r num">₱32,900,000</td><td class="r num">₱235,000</td><td><span class="badge badge--bad">Expired · overpriced</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid" style="grid-template-columns:1.25fr 1fr;flex:1;min-height:0">
+          <div class="card card__body" style="padding:13px 16px">
+            <div class="row between"><span style="font-weight:700">Activity</span><span class="faint" style="font-size:11px">newest first</span></div>
+            <div class="stack" style="margin-top:9px;font-size:12.5px">
+              <div class="row"><span class="av" style="background:#2f5f8a">JD</span><span><b>Jo Dimaculangan</b> excluded T1, 30F (expired, penthouse)</span><span class="faint" style="margin-left:auto;white-space:nowrap">2:12 PM</span></div>
+              <div class="row"><span class="av" style="background:#2e7a4f">KL</span><span><b>Kat Lopez</b> added 2 closed deals from the closings ledger</span><span class="faint" style="margin-left:auto;white-space:nowrap">11:40 AM</span></div>
+              <div class="row"><span class="av" style="background:#b0502a">AM</span><span><b>Aya Morales</b> created this CMA from <span class="mono">INQ-24071</span></span><span class="faint" style="margin-left:auto;white-space:nowrap">Mon</span></div>
+            </div>
+          </div>
+          <div class="card card__body" style="padding:13px 16px">
+            <div class="row between"><span style="font-weight:700">Next stage</span><span class="badge">Discovery call</span></div>
+            <div style="font-size:16px;font-weight:800;margin-top:8px">Thu 17 Dec, 10:30 AM</div>
+            <div class="muted" style="font-size:12.5px">Video call with the seller, using the seller copy.</div>
+            <div class="row" style="gap:6px;margin-top:9px"><span class="badge badge--good">Seller copy ready</span><span class="badge">ATS draft</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;min-height:0">
+        <div class="card card__body">
+          <div class="row between"><span style="font-weight:700">Pricing</span><span class="badge">A guide only</span></div>
+          <div class="faint" style="font-size:12px;margin-top:10px">Suggested list price</div>
+          <div class="row" style="align-items:baseline;gap:10px;margin-top:4px"><span class="big num">₱31.8M</span><span class="badge badge--good">Seller's ask is within range</span></div>
+          <svg viewBox="0 0 400 92" style="width:100%;margin-top:14px;display:block">
+            <line x1="10" y1="46" x2="390" y2="46" stroke="#e5dfd3" stroke-width="8" stroke-linecap="round"/>
+            <line x1="61" y1="46" x2="263" y2="46" stroke="#f0c9b3" stroke-width="8" stroke-linecap="round"/>
+            <g fill="#b0502a"><circle cx="61" cy="46" r="6"/><circle cx="91" cy="46" r="6"/><circle cx="98" cy="46" r="6"/><circle cx="171" cy="46" r="6"/><circle cx="231" cy="46" r="6"/><circle cx="263" cy="46" r="6"/></g>
+            <circle cx="336" cy="46" r="6" fill="#fff" stroke="#8c9195" stroke-width="2" stroke-dasharray="3 2"/>
+            <line x1="135" y1="20" x2="135" y2="72" stroke="#1d2327" stroke-width="2"/>
+            <text x="135" y="13" text-anchor="middle" font-size="11" font-weight="700" fill="#1d2327">median ₱216,489 / sqm</text>
+            <g font-size="10.5" fill="#8c9195"><text x="10" y="90">₱205k / sqm</text><text x="390" y="90" text-anchor="end">₱240k</text><text x="336" y="76" text-anchor="middle">excluded</text></g>
+          </svg>
+          <div style="margin-top:8px">
+            <div class="kv"><span class="muted">Median per sqm × 142 sqm</span><span class="num">₱30,741,438</span></div>
+            <div class="kv"><span class="muted">Parking, 1 slot</span><span class="num">₱1,100,000</span></div>
+            <div class="kv"><span class="muted">Range, low to high comparable</span><span class="num">₱30.9M to ₱33.5M</span></div>
+            <div class="kv" style="font-weight:800"><span>Total price</span><span class="num">₱31,841,438</span></div>
+          </div>
+        </div>
+        <div class="card card__body" style="flex:1">
+          <div class="row between"><span style="font-weight:700">BIR zonal, typed per CMA</span><span class="faint" style="font-size:11px">Makati · residential condo</span></div>
+          <div class="kv" style="margin-top:6px"><span class="muted">Zonal per sqm</span><span class="num">₱168,000</span></div>
+          <div class="kv"><span class="muted">Total zonal value</span><span class="num">₱23,856,000</span></div>
+          <div class="kv"><span class="muted">Suggested price vs zonal</span><span class="num">1.33×</span></div>
+          <div class="kv"><span class="muted">CMA sheet export</span><span>Not yet · locks after export</span></div>
+          <div style="margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--surface-2);font-size:12px;line-height:1.45" class="muted">
+            Commission and tax are computed in the database when the deal closes. This page never calculates a peso of either.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

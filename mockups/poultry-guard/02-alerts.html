@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .content { padding: 18px 24px; gap: 16px; }
+  .table td { padding: 10px 12px; white-space: nowrap; } .table th { padding: 9px 12px; }
+  .ch { display: inline-flex; gap: 3px; }
+  .ch span { font: 700 10px/1 var(--mono); padding: 4px 5px; border-radius: 3px; }
+  .ok { background: var(--good-soft); color: var(--good); }
+  .rt { background: var(--warn-soft); color: var(--warn); }
+  .on { background: var(--bad); color: #fff; }
+  .na { background: var(--surface-2); color: var(--faint); }
+  tr.is-sel td { background: #fff7ee; }
+  tr.is-sel td:first-child { box-shadow: inset 3px 0 0 var(--brand); }
+  .tl { position: relative; padding-left: 22px; }
+  .tl::before { content: ''; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+  .ev { position: relative; padding: 5px 0; font-size: 12.5px; }
+  .ev::before { content: ''; position: absolute; left: -20px; top: 10px; width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2px solid var(--faint); }
+  .ev.r::before { border-color: var(--bad); background: var(--bad); }
+  .ev.g::before { border-color: var(--good); background: var(--good); }
+  .ev.p::before { border-style: dashed; }
+  .ev .t { font-family: var(--mono); font-size: 11px; color: var(--faint); margin-right: 6px; }
+  .sms { background: #eef1ec; border-radius: 12px 12px 12px 4px; padding: 10px 12px; font-size: 12.5px; line-height: 1.45; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="side__brand"><span class="side__logo"><svg class="ico" viewBox="0 0 24 24" style="stroke-width:2.2"><path d="M12 3c3 3 5 6 5 9a5 5 0 0 1-10 0c0-1.5.6-3 1.5-4.2.4 1.5 1.3 2.2 2.2 2.2C11 8 11 5.5 12 3z"/></svg></span>PoultryGuard</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><circle cx="12" cy="11.5" r="3"/></svg>Live monitor</div>
+    <div class="nav is-on"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5h4"/></svg>Alerts <span class="nav__count" style="color:#ffb15c">3</span></div>
+    <div class="nav"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg>Devices <span class="nav__count">14</span></div>
+    <div class="nav"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg>Trends</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Farm map</div>
+    <div class="side__group">House A · broilers</div>
+    <div class="pen"><i class="dot" style="color:#3fbf7f"></i>Pen 1<small>48</small></div>
+    <div class="pen"><i class="dot" style="color:#ff5a4d"></i>Pen 2<small>46</small></div>
+    <div class="pen"><i class="dot" style="color:#f0b43a"></i>Pen 3<small>51</small></div>
+    <div class="pen"><i class="dot" style="color:#3fbf7f"></i>Pen 4<small>47</small></div>
+    <div class="side__group">House B · layers</div>
+    <div class="pen"><i class="dot" style="color:#3fbf7f"></i>Pen 5<small>62</small></div>
+    <div class="pen"><i class="dot" style="color:#3fbf7f"></i>Pen 6<small>59</small></div>
+    <div class="side__foot">
+      <span class="avatar" style="background:#e07a12;color:#17211d">RD</span>
+      <div><div style="font-weight:700">Sta. Ines Poultry</div><div class="faint" style="font-size:11px">Caretaker: R. Dizon</div></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <div class="crumbs">Farm / Alerts</div>
+      <span class="mono" style="margin-left:auto;font-size:12px;color:var(--muted)">Tue 23 Dec · 13:02:41</span>
+      <span class="btn">Export CSV</span>
+      <span class="btn btn--primary">Alert rules</span>
+    </div>
+    <div class="content">
+      <div class="page-title">
+        <div><h1>Alerts</h1><p>Every alert goes out on two paths: phones (SMS and email) and the buzzer in the pen</p></div>
+        <div class="row"><span class="badge badge--bad">1 open</span><span class="badge">Last 7 days</span><span class="badge">All pens</span></div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:16px">
+        <div class="card kpi"><div class="kpi__label">Alerts, 7 days</div><div class="kpi__value">11</div><div class="kpi__delta" style="color:var(--muted)">1 open · 1 false alarm</div></div>
+        <div class="card kpi"><div class="kpi__label">Median caretaker response</div><div class="kpi__value">2m 37s</div><div class="kpi__delta">3x faster than SMS only (8m 10s)</div></div>
+        <div class="card kpi"><div class="kpi__label">SMS delivered</div><div class="kpi__value">17 / 18</div><div class="kpi__delta" style="color:var(--warn)">1 retried after no signal</div></div>
+        <div class="card kpi"><div class="kpi__label">Detection to buzzer</div><div class="kpi__value">2.3 s</div><div class="kpi__delta" style="color:var(--muted)">frame, inference, relay on</div></div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1fr 372px;gap:16px;flex:1;min-height:0">
+        <div class="card" style="overflow:hidden;display:flex;flex-direction:column">
+          <table class="table">
+            <thead><tr><th>Alert</th><th>Pen</th><th>Trigger</th><th>Channels</th><th>Raised</th><th>Acknowledged</th><th style="text-align:right">Response</th></tr></thead>
+            <tbody>
+              <tr class="is-sel"><td class="mono" style="font-weight:700">PG-1184</td><td>Pen 2</td><td>7 of 46 · 15% <span class="faint">· HI 42°</span></td><td><span class="ch"><span class="ok">SMS</span><span class="ok">MAIL</span><span class="on">BUZZ</span></span></td><td class="muted">Today 13:02</td><td><span class="badge badge--bad"><i class="dot"></i>Waiting</span></td><td class="mono" style="text-align:right;color:var(--bad)">0:36</td></tr>
+              <tr><td class="mono" style="font-weight:700">PG-1183</td><td>Pen 3</td><td>6 of 51 · 12% <span class="faint">· HI 41°</span></td><td><span class="ch"><span class="ok">SMS</span><span class="ok">MAIL</span><span class="ok">BUZZ</span></span></td><td class="muted">Today 12:18</td><td>R. Dizon <span class="faint">· pen button</span></td><td class="mono" style="text-align:right">2m 04s</td></tr>
+              <tr><td class="mono" style="font-weight:700">PG-1181</td><td>Pen 2</td><td>5 of 46 · 11% <span class="faint">· HI 41°</span></td><td><span class="ch"><span class="ok">SMS</span><span class="ok">MAIL</span><span class="ok">BUZZ</span></span></td><td class="muted">Mon 14:41</td><td>J. Tolentino <span class="faint">· SMS reply</span></td><td class="mono" style="text-align:right">2m 37s</td></tr>
+              <tr><td class="mono" style="font-weight:700">PG-1179</td><td>Pen 1</td><td>9 of 48 · 19% <span class="faint">· HI 44°</span></td><td><span class="ch"><span class="ok">SMS</span><span class="ok">MAIL</span><span class="ok">BUZZ</span></span></td><td class="muted">Mon 13:55</td><td>R. Dizon <span class="faint">· pen button</span></td><td class="mono" style="text-align:right">1m 52s</td></tr>
+              <tr><td class="mono" style="font-weight:700">PG-1176</td><td>Pen 5</td><td>7 of 62 · 11% <span class="faint">· HI 40°</span></td><td><span class="ch"><span class="ok">SMS</span><span class="ok">MAIL</span><span class="ok">BUZZ</span></span></td><td class="muted">Sun 15:10</td><td>M. Aquino <span class="faint">· app</span></td><td class="mono" style="text-align:right">3m 06s</td></tr>
+              <tr><td class="mono" style="font-weight:700">PG-1174</td><td>Pen 4</td><td>6 of 47 · 13% <span class="faint">· HI 42°</span></td><td><span class="ch"><span class="rt">SMS</span><span class="ok">MAIL</span><span class="ok">BUZZ</span></span></td><td class="muted">Fri 14:05</td><td>R. Dizon <span class="faint">· pen button</span></td><td class="mono" style="text-align:right">1m 41s</td></tr>
+              <tr><td class="mono" style="font-weight:700">PG-1171</td><td>Pen 3</td><td>8 of 51 · 16% <span class="faint">· HI 43°</span></td><td><span class="ch"><span class="ok">SMS</span><span class="ok">MAIL</span><span class="ok">BUZZ</span></span></td><td class="muted">Fri 12:47</td><td>J. Tolentino <span class="faint">· SMS reply</span></td><td class="mono" style="text-align:right">3m 20s</td></tr>
+              <tr><td class="mono" style="font-weight:700">PG-1168</td><td>Pen 2</td><td>5 of 46 · 11% <span class="faint">· HI 40°</span></td><td><span class="ch"><span class="ok">SMS</span><span class="ok">MAIL</span><span class="ok">BUZZ</span></span></td><td class="muted">Thu 13:29</td><td><span class="badge badge--good">Cleared</span> <span class="faint">under 10% in 4 min</span></td><td class="mono faint" style="text-align:right">-</td></tr>
+              <tr><td class="mono" style="font-weight:700">PG-1165</td><td>Pen 6</td><td>6 of 59 · 10% <span class="faint">· HI 38°</span></td><td><span class="ch"><span class="ok">SMS</span><span class="na">MAIL</span><span class="ok">BUZZ</span></span></td><td class="muted">Wed 14:22</td><td><span class="badge">False alarm</span> <span class="faint">brooder lamp</span></td><td class="mono" style="text-align:right">2m 58s</td></tr>
+              <tr><td class="mono" style="font-weight:700">PG-1162</td><td>Pen 1</td><td>7 of 48 · 15% <span class="faint">· HI 42°</span></td><td><span class="ch"><span class="ok">SMS</span><span class="ok">MAIL</span><span class="ok">BUZZ</span></span></td><td class="muted">Wed 12:56</td><td>M. Aquino <span class="faint">· pen button</span></td><td class="mono" style="text-align:right">2m 12s</td></tr>
+              <tr><td class="mono" style="font-weight:700">PG-1160</td><td>Pen 3</td><td>5 of 51 · 10% <span class="faint">· HI 40°</span></td><td><span class="ch"><span class="ok">SMS</span><span class="ok">MAIL</span><span class="ok">BUZZ</span></span></td><td class="muted">Tue 13:48</td><td>R. Dizon <span class="faint">· SMS reply</span></td><td class="mono" style="text-align:right">2m 49s</td></tr>
+            </tbody>
+          </table>
+          <div class="row faint" style="gap:10px;white-space:nowrap;padding:12px 14px;border-top:1px solid var(--line);font-size:12px;margin-top:auto"><span class="ch"><span class="ok">SMS</span></span>delivered<span class="ch"><span class="rt">SMS</span></span>retried<span class="ch"><span class="on">BUZZ</span></span>sounding now<span class="ch"><span class="na">MAIL</span></span>not configured<span style="margin-left:auto">Ack: pen button, SMS reply or app</span></div>
+        </div>
+
+        <div class="card" style="display:flex;flex-direction:column;overflow:hidden">
+          <div class="card__head" style="padding:12px 16px"><span>PG-1184 · Pen 2</span><span class="badge badge--bad"><i class="dot"></i>Open</span></div>
+          <div class="card__body" style="padding:14px 16px;display:flex;flex-direction:column;gap:12px">
+            <div class="feed" style="width:340px;height:120px">
+<div class="fixture" style="left:39px;top:65px;width:108px;height:3px"></div>
+<div class="fixture" style="left:186px;top:130px;width:108px;height:3px"></div>
+<div class="fixture" style="left:242px;top:47px;width:14px;height:14px;border-radius:50%"></div>
+<div class="bird hot" style="left:81px;top:95px;width:25px;height:19px;transform:rotate(0deg)"><i></i></div>
+<div class="bird hot" style="left:46px;top:95px;width:24px;height:19px;transform:rotate(-17deg)"><i></i></div>
+<div class="bird hot" style="left:82px;top:79px;width:26px;height:18px;transform:rotate(3deg)"><i></i></div>
+<div class="bird hot" style="left:51px;top:79px;width:26px;height:18px;transform:rotate(13deg)"><i></i></div>
+<div class="bird hot" style="left:19px;top:95px;width:23px;height:16px;transform:rotate(-31deg)"><i></i></div>
+<div class="bird hot" style="left:118px;top:95px;width:26px;height:19px;transform:rotate(4deg)"><i></i></div>
+<div class="bird hot" style="left:12px;top:79px;width:25px;height:19px;transform:rotate(-6deg)"><i></i></div>
+<div class="bird" style="left:112px;top:79px;width:20px;height:15px;transform:rotate(33deg)"><i></i></div>
+<div class="bird" style="left:80px;top:63px;width:22px;height:17px;transform:rotate(4deg)"><i></i></div>
+<div class="bird" style="left:45px;top:63px;width:18px;height:13px;transform:rotate(-33deg)"><i></i></div>
+<div class="bird" style="left:122px;top:63px;width:19px;height:13px;transform:rotate(23deg)"><i></i></div>
+<div class="bird" style="left:17px;top:65px;width:18px;height:13px;transform:rotate(15deg)"><i></i></div>
+<div class="bird" style="left:151px;top:95px;width:22px;height:15px;transform:rotate(8deg)"><i></i></div>
+<div class="bird" style="left:148px;top:79px;width:22px;height:15px;transform:rotate(-11deg)"><i></i></div>
+<div class="bird" style="left:45px;top:46px;width:18px;height:14px;transform:rotate(-22deg)"><i></i></div>
+<div class="bird" style="left:154px;top:64px;width:20px;height:14px;transform:rotate(25deg)"><i></i></div>
+<div class="bird" style="left:120px;top:46px;width:22px;height:17px;transform:rotate(31deg)"><i></i></div>
+<div class="bird" style="left:9px;top:47px;width:20px;height:14px;transform:rotate(-33deg)"><i></i></div>
+<div class="bird" style="left:187px;top:95px;width:19px;height:15px;transform:rotate(36deg)"><i></i></div>
+<div class="bird" style="left:148px;top:46px;width:18px;height:12px;transform:rotate(6deg)"><i></i></div>
+<div class="bird" style="left:79px;top:30px;width:21px;height:14px;transform:rotate(-8deg)"><i></i></div>
+<div class="bird" style="left:48px;top:30px;width:22px;height:16px;transform:rotate(22deg)"><i></i></div>
+<div class="bird" style="left:186px;top:62px;width:22px;height:16px;transform:rotate(-27deg)"><i></i></div>
+<div class="bird" style="left:117px;top:30px;width:21px;height:16px;transform:rotate(26deg)"><i></i></div>
+<div class="bird" style="left:188px;top:46px;width:18px;height:14px;transform:rotate(29deg)"><i></i></div>
+<div class="bird" style="left:149px;top:30px;width:22px;height:17px;transform:rotate(-29deg)"><i></i></div>
+<div class="bird" style="left:219px;top:95px;width:21px;height:15px;transform:rotate(-12deg)"><i></i></div>
+<div class="bird" style="left:219px;top:79px;width:20px;height:16px;transform:rotate(-16deg)"><i></i></div>
+<div class="bird" style="left:52px;top:13px;width:21px;height:17px;transform:rotate(26deg)"><i></i></div>
+<div class="bird" style="left:91px;top:14px;width:20px;height:15px;transform:rotate(20deg)"><i></i></div>
+<div class="bird" style="left:229px;top:63px;width:19px;height:14px;transform:rotate(4deg)"><i></i></div>
+<div class="bird" style="left:11px;top:13px;width:22px;height:16px;transform:rotate(-15deg)"><i></i></div>
+<div class="bird" style="left:195px;top:31px;width:19px;height:14px;transform:rotate(-40deg)"><i></i></div>
+<div class="bird" style="left:226px;top:46px;width:20px;height:15px;transform:rotate(-25deg)"><i></i></div>
+<div class="bird" style="left:258px;top:95px;width:22px;height:17px;transform:rotate(-18deg)"><i></i></div>
+<div class="bird" style="left:250px;top:80px;width:20px;height:15px;transform:rotate(10deg)"><i></i></div>
+<div class="bird" style="left:215px;top:30px;width:20px;height:15px;transform:rotate(-24deg)"><i></i></div>
+<div class="bird" style="left:187px;top:15px;width:18px;height:13px;transform:rotate(38deg)"><i></i></div>
+<div class="bird" style="left:291px;top:95px;width:22px;height:17px;transform:rotate(30deg)"><i></i></div>
+<div class="bird" style="left:294px;top:81px;width:20px;height:13px;transform:rotate(-27deg)"><i></i></div>
+<div class="bird" style="left:255px;top:30px;width:20px;height:16px;transform:rotate(-13deg)"><i></i></div>
+<div class="bird" style="left:291px;top:65px;width:18px;height:12px;transform:rotate(1deg)"><i></i></div>
+<div class="bird" style="left:285px;top:48px;width:19px;height:14px;transform:rotate(5deg)"><i></i></div>
+<div class="bird" style="left:259px;top:14px;width:22px;height:16px;transform:rotate(24deg)"><i></i></div>
+<div class="bird" style="left:291px;top:33px;width:19px;height:13px;transform:rotate(-17deg)"><i></i></div>
+<div class="bird" style="left:285px;top:13px;width:21px;height:16px;transform:rotate(39deg)"><i></i></div>
+<div class="box hot" style="left:80px;top:94px;width:27px;height:21px"></div>
+<div class="box hot" style="left:45px;top:94px;width:27px;height:22px"></div>
+<div class="box hot" style="left:80px;top:78px;width:28px;height:20px"></div>
+<div class="box hot" style="left:49px;top:77px;width:28px;height:21px"></div>
+<div class="box hot" style="left:17px;top:94px;width:25px;height:19px"></div>
+<div class="box hot" style="left:117px;top:94px;width:29px;height:22px"></div>
+<div class="box hot" style="left:11px;top:78px;width:28px;height:21px"></div>
+<div class="box" style="left:111px;top:78px;width:23px;height:18px"></div>
+<div class="box" style="left:79px;top:61px;width:25px;height:20px"></div>
+<div class="box" style="left:44px;top:61px;width:21px;height:16px"></div>
+<div class="box" style="left:121px;top:62px;width:22px;height:16px"></div>
+<div class="box" style="left:15px;top:64px;width:21px;height:16px"></div>
+<div class="box" style="left:149px;top:94px;width:24px;height:18px"></div>
+<div class="box" style="left:146px;top:78px;width:25px;height:18px"></div>
+<div class="box" style="left:44px;top:45px;width:21px;height:17px"></div>
+<div class="box" style="left:152px;top:63px;width:22px;height:17px"></div>
+<div class="box" style="left:119px;top:45px;width:25px;height:19px"></div>
+<div class="box" style="left:8px;top:46px;width:22px;height:17px"></div>
+<div class="box" style="left:185px;top:94px;width:21px;height:18px"></div>
+<div class="box" style="left:147px;top:45px;width:21px;height:15px"></div>
+<div class="box" style="left:78px;top:29px;width:23px;height:16px"></div>
+<div class="box" style="left:47px;top:28px;width:25px;height:19px"></div>
+<div class="box" style="left:184px;top:61px;width:25px;height:19px"></div>
+<div class="box" style="left:116px;top:29px;width:24px;height:19px"></div>
+<div class="box" style="left:187px;top:45px;width:21px;height:17px"></div>
+<div class="box" style="left:148px;top:29px;width:25px;height:19px"></div>
+<div class="box" style="left:218px;top:94px;width:24px;height:17px"></div>
+<div class="box" style="left:218px;top:77px;width:23px;height:18px"></div>
+<div class="box" style="left:50px;top:12px;width:24px;height:19px"></div>
+<div class="box" style="left:89px;top:13px;width:23px;height:18px"></div>
+<div class="box" style="left:228px;top:62px;width:22px;height:17px"></div>
+<div class="box" style="left:9px;top:12px;width:25px;height:18px"></div>
+<div class="box" style="left:193px;top:29px;width:22px;height:17px"></div>
+<div class="box" style="left:224px;top:45px;width:23px;height:18px"></div>
+<div class="box" style="left:257px;top:94px;width:25px;height:19px"></div>
+<div class="box" style="left:249px;top:79px;width:22px;height:17px"></div>
+<div class="box" style="left:214px;top:28px;width:23px;height:18px"></div>
+<div class="box" style="left:186px;top:14px;width:21px;height:16px"></div>
+<div class="box" style="left:290px;top:94px;width:24px;height:20px"></div>
+<div class="box" style="left:293px;top:79px;width:23px;height:16px"></div>
+<div class="box" style="left:253px;top:29px;width:23px;height:19px"></div>
+<div class="box" style="left:290px;top:64px;width:21px;height:15px"></div>
+<div class="box" style="left:284px;top:47px;width:22px;height:16px"></div>
+<div class="box" style="left:258px;top:12px;width:24px;height:19px"></div>
+<div class="box" style="left:290px;top:31px;width:21px;height:15px"></div>
+<div class="box" style="left:284px;top:12px;width:23px;height:18px"></div>
+              <div class="feed__hud" style="left:6px;bottom:6px;font-size:10px;background:rgb(10 4 20 / .75);padding:1px 6px;border-radius:3px">frame 13:02:05 · 7 heat_stress</div>
+            </div>
+            <div class="tl">
+              <div class="ev r"><span class="t">13:02:01</span>Frame 1 over threshold, 7 birds</div>
+              <div class="ev r"><span class="t">13:02:05</span><b>Alert raised</b> after 3 frames in a row</div>
+              <div class="ev r"><span class="t">13:02:05</span>Buzzer on, Arduino node A2 relay</div>
+              <div class="ev g"><span class="t">13:02:07</span>SMS delivered to 2 caretakers</div>
+              <div class="ev g"><span class="t">13:02:08</span>Email sent to farm manager</div>
+              <div class="ev p"><span class="t">13:07:05</span><span class="muted">Escalate to manager if not acknowledged</span></div>
+            </div>
+            <div>
+              <div class="faint" style="font-size:11px;margin-bottom:5px">SMS sent · +63 917 *** 4821</div>
+              <div class="sms">PoultryGuard ALERT: Pen 2, House A. 7 of 46 birds heat-stressed (15%). Heat index 42C. Check fans and water. Reply ACK to silence the buzzer.</div>
+            </div>
+            <div class="grid" style="grid-template-columns:1fr 1fr;gap:8px;margin-top:2px"><span class="btn btn--danger" style="justify-content:center;padding:9px">Acknowledge</span><span class="btn" style="justify-content:center;padding:9px">Mark false alarm</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
