@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .browser { left: 56px; top: 76px; width: 1130px; border-radius: 12px; }
+  .phone { right: 58px; top: 176px; }
+  .mail { left: 650px; top: 592px; width: 450px; overflow: hidden; border-radius: 10px; font-size: 13px; }
+  .mail__top { display: flex; gap: 12px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); background: #fff; }
+  .mail__av { width: 36px; height: 36px; border-radius: 50%; background: var(--night); color: #e9d3a6; display: grid; place-items: center; font-family: var(--font-display); font-style: italic; font-size: 16px; flex: none; }
+  .mail__body { padding: 20px 22px 18px; background: var(--surface); }
+  .kv { display: grid; grid-template-columns: 92px 1fr; row-gap: 7px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .kv span { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--faint); padding-top: 3px; }
+  .kv b { font-family: var(--font-display); font-weight: 500; font-size: 17px; line-height: 1.2; }
+  .sent { display: flex; align-items: center; gap: 8px; padding: 10px 18px; background: #f0ebe2; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); }
+  .sent i { width: 7px; height: 7px; border-radius: 50%; background: #3f8a5c; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="browser">
+    <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">wedding.example.com</span></div>
+    <img src="../../public/images/projects/wedding-site/01-home.jpg" alt="">
+  </div>
+
+  <div class="phone"><img src="../../public/images/projects/wedding-site/04-mobile.jpg" alt=""></div>
+
+  <!-- The decision: an RSVP triggers a real confirmation email instead of silence -->
+  <div class="float mail">
+    <div class="mail__top">
+      <span class="mail__av">B&amp;T</span>
+      <div style="flex:1;min-width:0">
+        <div class="row between"><b style="font-weight:500">Bea &amp; Tomas</b><span class="faint" style="font-size:11.5px">2:14 PM</span></div>
+        <div class="faint" style="font-size:11.5px">rsvp@wedding.example.com to carla.mendoza@example.com</div>
+      </div>
+    </div>
+    <div class="mail__body">
+      <div class="kicker" style="font-size:10px">RSVP received</div>
+      <div class="serif" style="font-size:34px;font-weight:500;line-height:1.05;margin-top:6px">You're on the list</div>
+      <p class="muted" style="margin-top:8px;font-weight:300;line-height:1.55">Dear Carla, thank you for replying. We have saved two seats for you and Paolo, and we cannot wait to see you in Amadeo.</p>
+      <div class="kv">
+        <span>Your reply</span><b>Joyfully accepts, 2 guests</b>
+        <span>When</span><b>Saturday 6 February, 3:00 PM</b>
+        <span>Where</span><b>Hacienda Marigold, Amadeo</b>
+        <span>Shuttle</span><b>2 seats, Tagaytay Rotonda at 1:30</b>
+      </div>
+    </div>
+    <div class="sent"><i></i>Sent through Resend 2 seconds after the form was submitted</div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .browser { left: 48px; top: 96px; width: 900px; border-color: rgb(13 13 15 / 0.2); background: #0d0d0f; }
+  .browser__bar { background: #1b1b1f; border-color: #28282e; }
+  .browser__bar i { background: #3a3a42; }
+  .browser__url { background: #0d0d0f; border-color: #28282e; color: #8e8a83; }
+  .phone { width: 320px; height: 662px; border-radius: 48px; padding: 12px; background: #050506; box-shadow: 0 0 0 1.5px #2b2b31 inset, 0 40px 80px -24px rgb(13 13 15 / 0.55); }
+  .phone img { border-radius: 37px; }
+  .notif { left: 96px; top: 746px; width: 452px; padding: 14px 16px; border-radius: 20px; background: rgb(250 248 245 / 0.92); backdrop-filter: blur(16px); color: #14181f; font-family: var(--font); border: 1px solid rgb(13 13 15 / 0.08); }
+  .notif__app { width: 38px; height: 38px; border-radius: 10px; background: #0d0d0f; display: grid; place-items: center; color: #ff6b1a; font-family: var(--font-display); font-weight: 700; font-size: 14px; flex: none; }
+  .mailchip { left: 196px; top: 890px; width: 352px; padding: 11px 14px; border-radius: 14px; background: #fff; color: #14181f; font-family: var(--font); border: 1px solid rgb(13 13 15 / 0.08); }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="browser">
+    <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">fitbuddy.example.com/today</span></div>
+    <img src="../../public/images/projects/fitbuddy/01-today.jpg" alt="">
+  </div>
+
+  <div class="phone" style="left:858px;top:262px"><img src="../../public/images/projects/fitbuddy/03-mobile-today.jpg" alt=""></div>
+  <div class="phone" style="left:1218px;top:150px"><img src="../../public/images/projects/fitbuddy/04-mobile-progress.jpg" alt=""></div>
+
+  <!-- The decision: reminders keyed to Manila dates, delivered by web push and email -->
+  <div class="float notif">
+    <div class="row" style="gap:12px;align-items:flex-start">
+      <span class="notif__app">FB</span>
+      <div style="flex:1">
+        <div class="row between" style="font-size:12px;color:#5b6472"><span style="font-weight:600;letter-spacing:0.02em">FITBUDDY</span><span>Sat 6:30 AM</span></div>
+        <div style="font-weight:600;font-size:15.5px;margin-top:3px">Weigh-in reminder</div>
+        <div style="font-size:13.5px;color:#3d4350;margin-top:2px;line-height:1.4">Morning, Rafa. Step on the scale before breakfast and log it. Last week: 78.4 kg.</div>
+      </div>
+    </div>
+  </div>
+  <div class="float mailchip">
+    <div class="row between" style="font-size:11.5px;color:#5b6472"><span>Also sent by email</span><span style="font-family:var(--mono)">26 Dec, Asia/Manila</span></div>
+    <div style="font-weight:600;font-size:13.5px;margin-top:3px">Weigh-in day: log today's weight</div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .shell { display: flex; flex-direction: column; height: 100vh; }
+  .sub { display: flex; align-items: center; gap: 12px; padding: 10px 22px; background: #fff; border-bottom: 1px solid var(--line); }
+  .content { padding: 16px 22px; gap: 14px; }
+  .spark { display: block; margin-top: 6px; }
+  .split td { padding: 7px 12px; }
+  .share { width: 90px; height: 5px; background: var(--surface-2); border-radius: 3px; overflow: hidden; display: inline-block; vertical-align: middle; }
+  .share i { display: block; height: 100%; }
+  .ai p { margin-bottom: 7px; line-height: 1.55; color: #2d3136; }
+  .ai b { font-weight: 600; color: var(--ink); }
+  .legend { display: flex; gap: 14px; font-size: 11.5px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="chrome">
+    <div class="logo"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 19V11M12 19V5M19 19v-5"/></svg></i>Ad Reports</div>
+    <div class="client"><span>HP</span>Harbor &amp; Pine Furniture</div>
+    <div class="ptabs">
+      <span class="on">Overview</span>
+      <span><i style="background:var(--g)"></i>Google Ads</span>
+      <span><i style="background:var(--m)"></i>Meta</span>
+      <span><i style="background:var(--l)"></i>LinkedIn</span>
+      <span><i style="background:var(--ms)"></i>Microsoft Ads</span>
+      <span><i style="background:#c9c7c0"></i>GA4</span>
+    </div>
+    <div class="row" style="margin-left:auto;gap:10px">
+      <span class="fresh"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Snapshot · <b>2h ago</b></span>
+      <span class="btn btn--primary"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download PDF</span>
+    </div>
+  </div>
+  <div class="sub">
+    <span class="badge" style="background:#17191c;color:#fff"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Client view · read-only</span>
+    <span class="btn">1 to 30 Nov 2026</span><span class="muted">compared with</span><span class="btn">1 to 31 Oct 2026</span>
+    <span class="muted" style="margin-left:auto">All figures in USD · 4 ad platforms and GA4, normalized to one report</span>
+  </div>
+  <div class="content">
+    <div class="page-title">
+      <div><h1 style="font-size:21px">November performance</h1><p>Spend held flat while conversions rose. LinkedIn now brings trade leads at close to Google's price.</p></div>
+      <div class="legend"><span><i class="sw" style="background:var(--g)"></i>Google Ads</span><span><i class="sw" style="background:var(--m)"></i>Meta</span><span><i class="sw" style="background:var(--l)"></i>LinkedIn</span><span><i class="sw" style="background:var(--ms)"></i>Microsoft Ads</span></div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:repeat(6,1fr);gap:12px">
+      <div class="card kpi"><div class="kpi__label muted">Spend</div><div class="kpi__value num">$48,212</div><div class="kpi__delta muted">+1.8% vs Oct</div><svg class="spark" data-s="3" width="100%" height="22"></svg></div>
+      <div class="card kpi"><div class="kpi__label muted">Conversions</div><div class="kpi__value num">1,284</div><div class="kpi__delta up">+14.2% vs Oct</div><svg class="spark" data-s="7" width="100%" height="22"></svg></div>
+      <div class="card kpi"><div class="kpi__label muted">Cost per conversion</div><div class="kpi__value num">$37.55</div><div class="kpi__delta up">&minus;10.9% vs Oct</div><svg class="spark" data-s="11" data-d="1" width="100%" height="22"></svg></div>
+      <div class="card kpi"><div class="kpi__label muted">ROAS</div><div class="kpi__value num">4.8&times;</div><div class="kpi__delta up">+0.6 vs Oct</div><svg class="spark" data-s="5" width="100%" height="22"></svg></div>
+      <div class="card kpi"><div class="kpi__label muted">Clicks</div><div class="kpi__value num">61,940</div><div class="kpi__delta down">&minus;3.1% vs Oct</div><svg class="spark" data-s="9" data-d="1" width="100%" height="22"></svg></div>
+      <div class="card kpi"><div class="kpi__label muted">GA4 sessions</div><div class="kpi__value num">92,310</div><div class="kpi__delta up">+6.4% vs Oct</div><svg class="spark" data-s="2" width="100%" height="22"></svg></div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1fr 470px;gap:14px">
+      <div class="card" style="display:flex;flex-direction:column">
+        <div class="card__head">Daily spend by platform <span class="row" style="font-weight:500;font-size:11.5px;color:var(--muted)"><svg width="18" height="8"><path d="M0 4h18" stroke="#17191c" stroke-width="2" stroke-dasharray="4 3"/></svg>Conversions</span></div>
+        <div class="card__body" style="padding:10px 14px 8px"><svg id="bars" width="100%" height="214"></svg></div>
+      </div>
+      <div class="card">
+        <div class="card__head">Platform split <span class="faint" style="font-weight:400;font-size:11.5px">one contract, four sources</span></div>
+        <table class="table split">
+          <thead><tr><th>Platform</th><th style="text-align:right">Spend</th><th>Share</th><th style="text-align:right">Conv.</th><th style="text-align:right">CPA</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill"><i class="sw" style="background:var(--g)"></i>Google Ads</span></td><td class="num" style="text-align:right">$21,460</td><td><span class="share"><i style="width:44.5%;background:var(--g)"></i></span></td><td class="num" style="text-align:right">612</td><td class="num" style="text-align:right">$35.07</td></tr>
+            <tr><td><span class="pill"><i class="sw" style="background:var(--m)"></i>Meta</span></td><td class="num" style="text-align:right">$14,180</td><td><span class="share"><i style="width:29.4%;background:var(--m)"></i></span></td><td class="num" style="text-align:right">371</td><td class="num" style="text-align:right">$38.22</td></tr>
+            <tr><td><span class="pill"><i class="sw" style="background:var(--l)"></i>LinkedIn</span></td><td class="num" style="text-align:right">$8,940</td><td><span class="share"><i style="width:18.5%;background:var(--l)"></i></span></td><td class="num" style="text-align:right">236</td><td class="num" style="text-align:right">$37.88</td></tr>
+            <tr><td><span class="pill"><i class="sw" style="background:var(--ms)"></i>Microsoft Ads</span></td><td class="num" style="text-align:right">$3,632</td><td><span class="share"><i style="width:7.5%;background:var(--ms)"></i></span></td><td class="num" style="text-align:right">65</td><td class="num" style="text-align:right">$55.88</td></tr>
+            <tr style="background:var(--surface-2);font-weight:600"><td>Total</td><td class="num" style="text-align:right">$48,212</td><td class="faint" style="font-weight:400">100%</td><td class="num" style="text-align:right">1,284</td><td class="num" style="text-align:right">$37.55</td></tr>
+          </tbody>
+        </table>
+        <div style="padding:9px 12px;font-size:11.5px;border-top:1px solid var(--line)" class="row between"><span class="muted">GA4 attributes <b style="color:var(--ink)">1,402</b> key events to paid sessions</span><span class="mono faint" style="font-size:10.5px">source of truth: platforms</span></div>
+      </div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1fr 1.25fr;gap:14px;flex:1;min-height:0">
+      <div class="card ai" style="display:flex;flex-direction:column">
+        <div class="card__head">What changed this month <span class="badge" style="background:var(--brand-soft);color:var(--brand)">AI draft · reviewed</span></div>
+        <div class="card__body" style="flex:1">
+          <p><b>Conversions rose 14% on flat spend.</b> Most of the gain came from Google Ads search after the 12 Nov bid change on the "solid wood dining" group, which cut CPA from $44 to $33.</p>
+          <p><b>LinkedIn lead forms</b> now bring trade buyers at $37.88, close to Google. We moved $1,200 from Meta prospecting into LinkedIn for December.</p>
+          <p style="margin-bottom:0"><b>Microsoft Ads</b> stays the most expensive. We are testing a tighter location list before deciding on its budget.</p>
+        </div>
+        <div class="row between" style="padding:8px 14px;border-top:1px solid var(--line);font-size:11px"><span class="faint">Reviewed by Mia Santiago, strategist · 2 Dec</span><span class="mono faint">3 changes logged</span></div>
+      </div>
+      <div class="card" style="overflow:hidden">
+        <table class="table">
+          <thead><tr><th>Top campaigns</th><th>Platform</th><th style="text-align:right">Spend</th><th style="text-align:right">Conv.</th><th style="text-align:right">CPA</th><th style="text-align:right">ROAS</th></tr></thead>
+          <tbody>
+            <tr><td>Search · Solid wood dining</td><td><span class="pill"><i class="sw" style="background:var(--g)"></i>Google Ads</span></td><td class="num" style="text-align:right">$7,820</td><td class="num" style="text-align:right">236</td><td class="num" style="text-align:right">$33.14</td><td class="num" style="text-align:right">6.2&times;</td></tr>
+            <tr><td>Advantage+ · Holiday catalog</td><td><span class="pill"><i class="sw" style="background:var(--m)"></i>Meta</span></td><td class="num" style="text-align:right">$6,410</td><td class="num" style="text-align:right">184</td><td class="num" style="text-align:right">$34.84</td><td class="num" style="text-align:right">5.1&times;</td></tr>
+            <tr><td>Lead gen · Trade and interior designers</td><td><span class="pill"><i class="sw" style="background:var(--l)"></i>LinkedIn</span></td><td class="num" style="text-align:right">$5,120</td><td class="num" style="text-align:right">148</td><td class="num" style="text-align:right">$34.59</td><td class="num" style="text-align:right">n/a</td></tr>
+            <tr><td>Performance Max · Outdoor sets</td><td><span class="pill"><i class="sw" style="background:var(--g)"></i>Google Ads</span></td><td class="num" style="text-align:right">$5,040</td><td class="num" style="text-align:right">131</td><td class="num" style="text-align:right">$38.47</td><td class="num" style="text-align:right">4.4&times;</td></tr>
+            <tr><td>Retargeting · Cart viewers, 14 days</td><td><span class="pill"><i class="sw" style="background:var(--m)"></i>Meta</span></td><td class="num" style="text-align:right">$3,920</td><td class="num" style="text-align:right">121</td><td class="num" style="text-align:right">$32.40</td><td class="num" style="text-align:right">5.8&times;</td></tr>
+            <tr><td>Search · Brand</td><td><span class="pill"><i class="sw" style="background:var(--ms)"></i>Microsoft Ads</span></td><td class="num" style="text-align:right">$1,980</td><td class="num" style="text-align:right">41</td><td class="num" style="text-align:right">$48.29</td><td class="num" style="text-align:right">3.0&times;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+// deterministic pseudo-random so every render is identical
+function rng(seed){ let s = seed; return () => (s = (s * 9301 + 49297) % 233280) / 233280 }
+document.querySelectorAll('.spark').forEach(el => {
+  const r = rng(+el.dataset.s), w = el.getBoundingClientRect().width, n = 30, d = el.dataset.d ? -1 : 1
+  let v = 10, pts = []
+  for (let i = 0; i < n; i++) { v += (r() - 0.42) * 3 * d; pts.push([i / (n - 1) * w, v]) }
+  const ys = pts.map(p => p[1]), lo = Math.min(...ys), hi = Math.max(...ys)
+  const P = pts.map(([x, y]) => [x, 20 - (y - lo) / (hi - lo) * 18])
+  el.innerHTML = `<path d="M${P.map(p => p.join(' ')).join(' L')}" fill="none" stroke="#c2410c" stroke-width="1.5"/>`
+})
+const svg = document.getElementById('bars'), W = svg.getBoundingClientRect().width, H = 214, n = 30
+const r = rng(42), cols = ['#3567d6', '#7454d9', '#0d8585', '#d99a0b'], base = [700, 470, 300, 120]
+let out = '', conv = [], max = 2400, bw = (W - 40) / n
+for (let g = 0; g <= 4; g++) { const y = 10 + g * (H - 34) / 4; out += `<line x1="34" x2="${W}" y1="${y}" y2="${y}" stroke="#ecebe5"/><text x="0" y="${y + 4}" font-size="10" fill="#8d9198" font-family="IBM Plex Mono">$${(2400 - g * 600) / 1000}k</text>` }
+for (let i = 0; i < n; i++) {
+  const wk = (i % 7 === 5 || i % 7 === 6) ? 0.78 : 1, lift = i > 11 ? 1.08 : 1
+  let y = H - 24, x = 38 + i * bw
+  base.forEach((b, k) => { const h = b * wk * (0.85 + r() * 0.3) * (k === 0 ? lift : 1) / max * (H - 34); y -= h; out += `<rect x="${x}" y="${y}" width="${bw - 5}" height="${h}" fill="${cols[k]}" ${k === 3 ? 'rx="1.5"' : ''}/>` })
+  conv.push([x + (bw - 5) / 2, 150 - (i > 11 ? 38 : 18) - r() * 28 - (i / n) * 20])
+  if (i % 5 === 0) out += `<text x="${x}" y="${H - 6}" font-size="10" fill="#8d9198" font-family="IBM Plex Mono">${i + 1} Nov</text>`
+}
+out += `<path d="M${conv.map(p => p.join(' ')).join(' L')}" fill="none" stroke="#17191c" stroke-width="1.8" stroke-dasharray="5 3"/>`
+out += `<line x1="${38 + 11 * bw - 2}" x2="${38 + 11 * bw - 2}" y1="10" y2="${H - 24}" stroke="#c2410c" stroke-dasharray="2 3"/><rect x="${38 + 11 * bw + 2}" y="10" width="92" height="17" rx="3" fill="#fbeadf"/><text x="${38 + 11 * bw + 8}" y="22" font-size="10" fill="#c2410c" font-family="IBM Plex Sans" font-weight="600">12 Nov bid change</text>`
+svg.innerHTML = out
+</script>
+</body>
+</html>

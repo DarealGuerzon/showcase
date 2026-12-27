@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .wf b { display: block; font-weight: 600; font-size: 13px; }
+  .wf span { color: var(--faint); font-size: 11.5px; }
+  .table td, .table th { padding: 7px 12px; white-space: nowrap; }
+  .strip { display: inline-flex; gap: 2px; }
+  .strip i { width: 7px; height: 16px; border-radius: 2px; background: var(--good); opacity: .85; }
+  .strip i.w { background: var(--warn); }
+  .strip i.r { background: var(--bad); }
+  .strip i.n { background: #2a3233; }
+  .st { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 500; }
+  .st i { width: 7px; height: 7px; border-radius: 50%; }
+  .feed > div { display: grid; grid-template-columns: 46px 1fr; gap: 8px; padding: 7px 14px; border-bottom: 1px solid var(--line); font-size: 12px; }
+  .feed > div:last-child { border-bottom: 0; }
+  .feed .m { color: var(--faint); font-size: 11px; padding-top: 1px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="side__brand"><span class="side__logo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12h4l3-7 4 14 3-7h2"/></svg></span>Ops Automation</div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Overview</div>
+    <div class="nav is-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a4 4 0 0 1 4 4v5.5"/></svg>Workflows <span class="nav__count">10</span></div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg>Report builder</div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h7"/></svg>Content pipeline <span class="nav__count">23</span></div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/></svg>Clients <span class="nav__count">48</span></div>
+    <div class="side__group">Platform</div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Data sources</div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18M6 16v-5M11 16V8M16 16v-3M21 16V5"/></svg>API quota</div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Env Vault</div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg>Health</div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>Logs</div>
+    <div class="side__foot">
+      <span class="avatar" style="background:#2f6f5a">DG</span>
+      <div style="min-width:0"><div style="font-weight:600">Dana Garcia</div><div class="faint" style="font-size:11px">Admin · release owner</div></div>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <div class="crumbs">Ops / <span style="color:var(--ink)">Workflows</span></div>
+      <div class="input" style="margin-left:auto;min-width:280px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search workflows, runs, clients<span class="mono" style="margin-left:auto;font-size:10.5px">ctrl K</span></div>
+      <span class="btn">Run history</span>
+      <span class="btn btn--primary">Run a workflow</span>
+    </div>
+    <div class="content">
+      <div class="page-title">
+        <div><h1 style="font-size:21px">Workflows</h1><p>10 recurring jobs that used to be spreadsheets and copy-paste. 14 people active today.</p></div>
+        <div class="row"><span class="badge badge--good"><i class="dot"></i>9 healthy</span><span class="badge badge--warn"><i class="dot"></i>1 retrying</span></div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:12px">
+        <div class="card kpi" style="border-color:rgb(76 195 138 / .35);background:linear-gradient(180deg,rgb(76 195 138 / .08),transparent 70%),var(--surface)"><div class="kpi__label muted">Hours saved this month</div><div class="kpi__value num">252 h</div><div class="kpi__delta">about 90% less manual work</div></div>
+        <div class="card kpi"><div class="kpi__label muted">Runs in the last 24 h</div><div class="kpi__value num">186</div><div class="kpi__delta muted">142 by cron, 44 by people</div></div>
+        <div class="card kpi"><div class="kpi__label muted">Success rate, 14 days</div><div class="kpi__value num">98.9%</div><div class="kpi__delta">failures fail loudly, none silent</div></div>
+        <div class="card kpi"><div class="kpi__label muted">GitHub API, this hour</div><div class="kpi__value num">1,240 <span style="font-size:13px;color:var(--faint);font-weight:500">/ 5,000</span></div><div class="kpi__delta">cron runs on its own token</div></div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1fr 290px;gap:14px;flex:1;min-height:0">
+        <div class="card" style="overflow:hidden">
+          <table class="table">
+            <thead><tr><th>Workflow</th><th>Schedule and identity</th><th>Last run</th><th>Last 14 days</th><th style="text-align:right">Saved / mo</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td class="wf"><b>Monthly client reports</b><span>Builds 42 decks from GSC, GA4 and rankings</span></td><td><span class="m">0 6 1 * *</span> &nbsp;<span class="id id--cron">cron-app</span></td><td class="m muted">1 Dec, 06:00</td><td><span class="strip" data-p="nnnnnnnnnnnnng"></span></td><td class="num" style="text-align:right">96 h</td><td><span class="st" style="color:var(--good)"><i style="background:var(--good)"></i>Done</span></td></tr>
+              <tr><td class="wf"><b>Content pipeline</b><span>Brief to draft to review to publish</span></td><td><span class="m">0 9 * * 1-5</span> &nbsp;<span class="id id--user">people</span></td><td class="m muted">12 min ago</td><td><span class="strip" data-p="ggggngggggnggg"></span></td><td class="num" style="text-align:right">64 h</td><td><span class="st" style="color:var(--sky)"><i style="background:var(--sky)"></i>Running 3</span></td></tr>
+              <tr><td class="wf"><b>Rank tracking pull</b><span>2,860 keywords across 48 clients</span></td><td><span class="m">0 3 * * *</span> &nbsp;<span class="id id--cron">cron-app</span></td><td class="m muted">03:00</td><td><span class="strip" data-p="gggggggggggggg"></span></td><td class="num" style="text-align:right">22 h</td><td><span class="st" style="color:var(--good)"><i style="background:var(--good)"></i>Healthy</span></td></tr>
+              <tr><td class="wf"><b>Search Console sync</b><span>Clicks and positions into the DB mirror</span></td><td><span class="m">15 */6 * * *</span> &nbsp;<span class="id id--cron">cron-app</span></td><td class="m muted">2h ago</td><td><span class="strip" data-p="ggggggwggggggg"></span></td><td class="num" style="text-align:right">18 h</td><td><span class="st" style="color:var(--good)"><i style="background:var(--good)"></i>Healthy</span></td></tr>
+              <tr><td class="wf"><b>Page change watch</b><span>Diffs titles, meta and canonicals</span></td><td><span class="m">*/30 * * * *</span> &nbsp;<span class="id id--cron">cron-app</span></td><td class="m muted">6 min ago</td><td><span class="strip" data-p="gggggggggggggw"></span></td><td class="num" style="text-align:right">14 h</td><td><span class="st" style="color:var(--warn)"><i style="background:var(--warn)"></i>Retrying, 502</span></td></tr>
+              <tr><td class="wf"><b>Index coverage monitor</b><span>Flags pages that drop out of the index</span></td><td><span class="m">0 */4 * * *</span> &nbsp;<span class="id id--cron">cron-app</span></td><td class="m muted">1h ago</td><td><span class="strip" data-p="gggggggggggggg"></span></td><td class="num" style="text-align:right">11 h</td><td><span class="st" style="color:var(--good)"><i style="background:var(--good)"></i>Healthy</span></td></tr>
+              <tr><td class="wf"><b>PageSpeed audits</b><span>Core Web Vitals for key templates</span></td><td><span class="m">30 4 * * 1</span> &nbsp;<span class="id id--cron">cron-app</span></td><td class="m muted">Mon, 04:30</td><td><span class="strip" data-p="nnngnnnnnngnnn"></span></td><td class="num" style="text-align:right">9 h</td><td><span class="st" style="color:var(--good)"><i style="background:var(--good)"></i>Healthy</span></td></tr>
+              <tr><td class="wf"><b>Overdue task digest</b><span>One email per owner, not one per task</span></td><td><span class="m">0 7 * * 1-5</span> &nbsp;<span class="id id--cron">cron-app</span></td><td class="m muted">07:00</td><td><span class="strip" data-p="gggggnngggggnn"></span></td><td class="num" style="text-align:right">8 h</td><td><span class="st" style="color:var(--good)"><i style="background:var(--good)"></i>Healthy</span></td></tr>
+              <tr><td class="wf"><b>Client silence alerts</b><span>No contact in 14 days, nudges the owner</span></td><td><span class="m">0 8 * * 1-5</span> &nbsp;<span class="id id--cron">cron-app</span></td><td class="m muted">08:00</td><td><span class="strip" data-p="gggggnngggggnn"></span></td><td class="num" style="text-align:right">6 h</td><td><span class="st" style="color:var(--good)"><i style="background:var(--good)"></i>Healthy</span></td></tr>
+              <tr><td class="wf"><b>Algorithm update watch</b><span>Posts confirmed updates to the team</span></td><td><span class="m">0 */2 * * *</span> &nbsp;<span class="id id--cron">cron-app</span></td><td class="m muted">48 min ago</td><td><span class="strip" data-p="gggggggggggggg"></span></td><td class="num" style="text-align:right">4 h</td><td><span class="st" style="color:var(--good)"><i style="background:var(--good)"></i>Healthy</span></td></tr>
+            </tbody>
+          </table>
+          <div class="row between" style="padding:11px 14px;border-top:1px solid var(--line);font-size:12px"><span class="muted">Every cron job runs as <span class="id id--cron">cron-app</span>, a GitHub App with its own 5,000 / h quota. People run as themselves.</span><span class="num" style="font-weight:600">252 h / month</span></div>
+        </div>
+
+        <div class="grid" style="grid-template-rows:auto 1fr;gap:14px;min-height:0">
+          <div class="card card__body">
+            <div class="row between" style="font-weight:600;font-size:13px">Runs per hour <span class="m faint" style="font-weight:400">24 h</span></div>
+            <svg id="hours" width="100%" height="74" style="margin-top:10px;display:block"></svg>
+            <div class="row between m faint" style="font-size:10.5px;margin-top:4px"><span>11:00</span><span>23:00</span><span>now</span></div>
+          </div>
+          <div class="card" style="overflow:hidden">
+            <div class="card__head">Live run log <span class="badge badge--good"><i class="dot"></i>tailing</span></div>
+            <div class="feed">
+              <div><span class="m">10:42</span><span>Content pipeline: draft for <b>Kestrel Dental</b> moved to review</span></div>
+              <div><span class="m">10:36</span><span>Page change watch: upstream 502, retry 2 of 3 in 90 s</span></div>
+              <div><span class="m">10:30</span><span>Page change watch: 118 pages diffed, 2 canonicals changed</span></div>
+              <div><span class="m">10:12</span><span>Report builder: <b>Pinecrest Realty</b> November deck exported by Leo</span></div>
+              <div><span class="m">09:48</span><span>Algorithm update watch: nothing new confirmed</span></div>
+              <div><span class="m">09:15</span><span>Search Console sync: 48 of 48 clients, 1.9 s p95</span></div>
+              <div><span class="m">09:00</span><span>Content pipeline: 6 briefs queued for the week</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+document.querySelectorAll('.strip').forEach(el => {
+  el.innerHTML = [...el.dataset.p].map(c => `<i class="${c === 'g' ? '' : c}"></i>`).join('')
+})
+const svg = document.getElementById('hours'), W = svg.getBoundingClientRect().width, H = 74
+const v = [5,4,3,3,6,9,7,5,4,3,2,2,3,4,6,9,22,7,11,14,12,10,13,9]
+const bw = W / v.length
+svg.innerHTML = v.map((n, i) => { const h = n / 22 * (H - 4); return `<rect x="${i * bw + 1}" y="${H - h}" width="${bw - 3}" height="${h}" rx="1.5" fill="${i === 16 ? '#4cc38a' : '#3a4647'}"/>` }).join('')
+  + `<text x="${16 * bw - 6}" y="10" text-anchor="end" font-size="9.5" fill="#95a39e" font-family="Geist Mono">03:00 nightly pulls</text>`
+</script>
+</body>
+</html>

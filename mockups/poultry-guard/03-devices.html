@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .content { padding: 18px 24px; gap: 16px; }
+  .cam { padding: 10px; }
+  .cam .feed { width: 100%; height: 98px; border-radius: 6px; }
+  .table td { padding: 11px 10px; white-space: nowrap; font-size: 12.5px; } .table th { padding: 9px 10px; white-space: nowrap; }
+  .sig { display: inline-flex; gap: 2px; align-items: flex-end; height: 12px; }
+  .sig i { width: 3px; background: var(--good); border-radius: 1px; }
+  .sig i.off { background: #d3d8d1; }
+  .wire { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; align-items: center; text-align: center; }
+  .part { border: 1px solid var(--line); border-radius: 8px; padding: 9px 6px; background: var(--surface-2); font-size: 12px; font-weight: 600; }
+  .part small { display: block; font-weight: 500; color: var(--faint); font-size: 10.5px; }
+  .cmd { display: grid; grid-template-columns: 70px 1fr auto; gap: 8px; font-size: 12px; padding: 5px 0; border-bottom: 1px dashed var(--line); }
+  .cmd:last-child { border-bottom: 0; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="side__brand"><span class="side__logo"><svg class="ico" viewBox="0 0 24 24" style="stroke-width:2.2"><path d="M12 3c3 3 5 6 5 9a5 5 0 0 1-10 0c0-1.5.6-3 1.5-4.2.4 1.5 1.3 2.2 2.2 2.2C11 8 11 5.5 12 3z"/></svg></span>PoultryGuard</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><circle cx="12" cy="11.5" r="3"/></svg>Live monitor</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5h4"/></svg>Alerts <span class="nav__count" style="color:#ffb15c">3</span></div>
+    <div class="nav is-on"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg>Devices <span class="nav__count">14</span></div>
+    <div class="nav"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg>Trends</div>
+    <div class="nav"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Farm map</div>
+    <div class="side__group">House A · broilers</div>
+    <div class="pen"><i class="dot" style="color:#3fbf7f"></i>Pen 1<small>48</small></div>
+    <div class="pen"><i class="dot" style="color:#ff5a4d"></i>Pen 2<small>46</small></div>
+    <div class="pen"><i class="dot" style="color:#f0b43a"></i>Pen 3<small>51</small></div>
+    <div class="pen"><i class="dot" style="color:#3fbf7f"></i>Pen 4<small>47</small></div>
+    <div class="side__group">House B · layers</div>
+    <div class="pen"><i class="dot" style="color:#3fbf7f"></i>Pen 5<small>62</small></div>
+    <div class="pen"><i class="dot" style="color:#3fbf7f"></i>Pen 6<small>59</small></div>
+    <div class="side__foot">
+      <span class="avatar" style="background:#e07a12;color:#17211d">RD</span>
+      <div><div style="font-weight:700">Sta. Ines Poultry</div><div class="faint" style="font-size:11px">Caretaker: R. Dizon</div></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <div class="crumbs">Farm / Devices</div>
+      <span class="mono" style="margin-left:auto;font-size:12px;color:var(--muted)">Tue 23 Dec · 13:02:41</span>
+      <span class="btn">Run self-test</span>
+      <span class="btn btn--primary">Add device</span>
+    </div>
+    <div class="content">
+      <div class="page-title">
+        <div><h1>Devices</h1><p>Cameras, sensors and buzzer nodes report a heartbeat every 30 seconds</p></div>
+        <div class="row"><span class="badge badge--good"><i class="dot"></i>13 of 14 online</span><span class="badge badge--warn">BZ-B1 offline</span></div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:minmax(0,1fr) 372px;gap:16px;flex:1;min-height:0">
+        <div style="display:flex;flex-direction:column;gap:16px;min-height:0">
+          <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:12px">
+            <div class="card cam"><div class="feed"><div class="fixture" style="left:19px;top:32px;width:53px;height:3px"></div>
+<div class="fixture" style="left:92px;top:64px;width:53px;height:3px"></div>
+<div class="fixture" style="left:120px;top:23px;width:7px;height:7px;border-radius:50%"></div>
+<div class="bird" style="left:27px;top:86px;width:9px;height:7px;transform:rotate(13deg)"><i></i></div>
+<div class="bird" style="left:40px;top:84px;width:10px;height:7px;transform:rotate(34deg)"><i></i></div>
+<div class="bird" style="left:11px;top:79px;width:9px;height:7px;transform:rotate(-5deg)"><i></i></div>
+<div class="bird" style="left:56px;top:85px;width:11px;height:8px;transform:rotate(29deg)"><i></i></div>
+<div class="bird" style="left:59px;top:66px;width:11px;height:8px;transform:rotate(33deg)"><i></i></div>
+<div class="bird" style="left:7px;top:70px;width:9px;height:6px;transform:rotate(21deg)"><i></i></div>
+<div class="bird" style="left:41px;top:51px;width:9px;height:7px;transform:rotate(-3deg)"><i></i></div>
+<div class="bird" style="left:22px;top:55px;width:10px;height:7px;transform:rotate(-35deg)"><i></i></div>
+<div class="bird" style="left:8px;top:57px;width:10px;height:7px;transform:rotate(-5deg)"><i></i></div>
+<div class="bird" style="left:74px;top:80px;width:10px;height:8px;transform:rotate(36deg)"><i></i></div>
+<div class="bird" style="left:28px;top:37px;width:10px;height:8px;transform:rotate(-7deg)"><i></i></div>
+<div class="bird" style="left:45px;top:38px;width:9px;height:6px;transform:rotate(-23deg)"><i></i></div>
+<div class="bird" style="left:75px;top:54px;width:11px;height:8px;transform:rotate(36deg)"><i></i></div>
+<div class="bird" style="left:10px;top:42px;width:10px;height:7px;transform:rotate(-6deg)"><i></i></div>
+<div class="bird" style="left:57px;top:38px;width:10px;height:7px;transform:rotate(-7deg)"><i></i></div>
+<div class="bird" style="left:89px;top:82px;width:10px;height:7px;transform:rotate(34deg)"><i></i></div>
+<div class="bird" style="left:93px;top:66px;width:10px;height:7px;transform:rotate(40deg)"><i></i></div>
+<div class="bird" style="left:79px;top:40px;width:10px;height:7px;transform:rotate(-5deg)"><i></i></div>
+<div class="bird" style="left:21px;top:26px;width:10px;height:7px;transform:rotate(7deg)"><i></i></div>
+<div class="bird" style="left:42px;top:23px;width:9px;height:7px;transform:rotate(6deg)"><i></i></div>
+<div class="bird" style="left:95px;top:52px;width:9px;height:7px;transform:rotate(8deg)"><i></i></div>
+<div class="bird" style="left:12px;top:26px;width:9px;height:7px;transform:rotate(-24deg)"><i></i></div>
+<div class="bird" style="left:61px;top:23px;width:10px;height:7px;transform:rotate(-17deg)"><i></i></div>
+<div class="bird" style="left:73px;top:25px;width:10px;height:8px;transform:rotate(2deg)"><i></i></div>
+<div class="bird" style="left:111px;top:86px;width:10px;height:7px;transform:rotate(-30deg)"><i></i></div>
+<div class="bird" style="left:112px;top:68px;width:10px;height:7px;transform:rotate(-12deg)"><i></i></div>
+<div class="bird" style="left:27px;top:9px;width:11px;height:7px;transform:rotate(33deg)"><i></i></div>
+<div class="bird" style="left:44px;top:12px;width:9px;height:6px;transform:rotate(39deg)"><i></i></div>
+<div class="bird" style="left:108px;top:56px;width:10px;height:7px;transform:rotate(-6deg)"><i></i></div>
+<div class="bird" style="left:57px;top:10px;width:10px;height:7px;transform:rotate(-36deg)"><i></i></div>
+<div class="bird" style="left:4px;top:13px;width:11px;height:7px;transform:rotate(39deg)"><i></i></div>
+<div class="bird" style="left:95px;top:27px;width:11px;height:8px;transform:rotate(-12deg)"><i></i></div>
+<div class="bird" style="left:112px;top:42px;width:9px;height:6px;transform:rotate(-4deg)"><i></i></div>
+<div class="bird" style="left:78px;top:12px;width:10px;height:8px;transform:rotate(-4deg)"><i></i></div>
+<div class="bird" style="left:123px;top:86px;width:9px;height:6px;transform:rotate(25deg)"><i></i></div>
+<div class="bird" style="left:128px;top:68px;width:11px;height:9px;transform:rotate(-39deg)"><i></i></div>
+<div class="bird" style="left:92px;top:8px;width:10px;height:7px;transform:rotate(-38deg)"><i></i></div>
+<div class="bird" style="left:129px;top:40px;width:10px;height:7px;transform:rotate(3deg)"><i></i></div>
+<div class="bird" style="left:110px;top:12px;width:9px;height:7px;transform:rotate(-33deg)"><i></i></div>
+<div class="bird" style="left:144px;top:86px;width:10px;height:7px;transform:rotate(-19deg)"><i></i></div>
+<div class="bird" style="left:147px;top:66px;width:9px;height:7px;transform:rotate(-40deg)"><i></i></div>
+<div class="bird" style="left:126px;top:26px;width:10px;height:7px;transform:rotate(-9deg)"><i></i></div>
+<div class="bird" style="left:143px;top:54px;width:9px;height:7px;transform:rotate(-40deg)"><i></i></div>
+<div class="bird" style="left:140px;top:36px;width:11px;height:8px;transform:rotate(21deg)"><i></i></div>
+<div class="bird" style="left:123px;top:9px;width:11px;height:9px;transform:rotate(0deg)"><i></i></div>
+<div class="bird" style="left:143px;top:24px;width:9px;height:6px;transform:rotate(-2deg)"><i></i></div>
+<div class="box" style="left:26px;top:85px;width:11px;height:8px"></div>
+<div class="box" style="left:40px;top:83px;width:11px;height:8px"></div>
+<div class="box" style="left:10px;top:79px;width:11px;height:8px"></div>
+<div class="box" style="left:55px;top:84px;width:12px;height:10px"></div>
+<div class="box" style="left:59px;top:65px;width:12px;height:9px"></div>
+<div class="box" style="left:7px;top:69px;width:11px;height:8px"></div>
+<div class="box" style="left:40px;top:51px;width:10px;height:8px"></div>
+<div class="box" style="left:21px;top:54px;width:11px;height:8px"></div>
+<div class="box" style="left:7px;top:56px;width:11px;height:8px"></div>
+<div class="box" style="left:73px;top:79px;width:11px;height:9px"></div>
+<div class="box" style="left:27px;top:37px;width:11px;height:9px"></div>
+<div class="box" style="left:44px;top:38px;width:10px;height:7px"></div>
+<div class="box" style="left:74px;top:53px;width:12px;height:9px"></div>
+<div class="box" style="left:10px;top:41px;width:12px;height:8px"></div>
+<div class="box" style="left:56px;top:37px;width:11px;height:9px"></div>
+<div class="box" style="left:88px;top:82px;width:11px;height:9px"></div>
+<div class="box" style="left:93px;top:65px;width:11px;height:8px"></div>
+<div class="box" style="left:78px;top:40px;width:11px;height:8px"></div>
+<div class="box" style="left:21px;top:25px;width:12px;height:8px"></div>
+<div class="box" style="left:42px;top:23px;width:11px;height:8px"></div>
+<div class="box" style="left:95px;top:51px;width:11px;height:8px"></div>
+<div class="box" style="left:11px;top:25px;width:10px;height:8px"></div>
+<div class="box" style="left:60px;top:22px;width:11px;height:8px"></div>
+<div class="box" style="left:72px;top:24px;width:12px;height:9px"></div>
+<div class="box" style="left:111px;top:86px;width:12px;height:8px"></div>
+<div class="box" style="left:112px;top:67px;width:11px;height:8px"></div>
+<div class="box" style="left:26px;top:8px;width:12px;height:8px"></div>
+<div class="box" style="left:43px;top:11px;width:11px;height:8px"></div>
+<div class="box" style="left:107px;top:56px;width:11px;height:8px"></div>
+<div class="box" style="left:56px;top:10px;width:11px;height:9px"></div>
+<div class="box" style="left:3px;top:13px;width:12px;height:9px"></div>
+<div class="box" style="left:94px;top:26px;width:12px;height:9px"></div>
+<div class="box" style="left:111px;top:41px;width:10px;height:8px"></div>
+<div class="box" style="left:77px;top:12px;width:11px;height:9px"></div>
+<div class="box" style="left:122px;top:85px;width:10px;height:8px"></div>
+<div class="box" style="left:128px;top:67px;width:12px;height:10px"></div>
+<div class="box" style="left:92px;top:8px;width:11px;height:8px"></div>
+<div class="box" style="left:129px;top:39px;width:11px;height:8px"></div>
+<div class="box" style="left:109px;top:12px;width:10px;height:9px"></div>
+<div class="box" style="left:143px;top:85px;width:11px;height:8px"></div>
+<div class="box" style="left:146px;top:65px;width:11px;height:8px"></div>
+<div class="box" style="left:125px;top:26px;width:11px;height:9px"></div>
+<div class="box" style="left:142px;top:53px;width:11px;height:8px"></div>
+<div class="box" style="left:140px;top:35px;width:12px;height:10px"></div>
+<div class="box" style="left:123px;top:9px;width:12px;height:10px"></div>
+<div class="box" style="left:142px;top:24px;width:10px;height:7px"></div></div><div class="row between" style="margin-top:8px"><b>CAM-A1</b><span class="badge badge--good">Live</span></div><div class="faint" style="font-size:11.5px">Pen 1 · 0.5 fps · 48 birds</div></div>
+            <div class="card cam" style="border-color:#f1b7b1"><div class="feed"><div class="fixture" style="left:19px;top:32px;width:53px;height:3px"></div>
+<div class="fixture" style="left:92px;top:64px;width:53px;height:3px"></div>
+<div class="fixture" style="left:120px;top:23px;width:7px;height:7px;border-radius:50%"></div>
+<div class="bird hot" style="left:40px;top:82px;width:12px;height:9px;transform:rotate(0deg)"><i></i></div>
+<div class="bird hot" style="left:23px;top:80px;width:12px;height:9px;transform:rotate(-17deg)"><i></i></div>
+<div class="bird hot" style="left:40px;top:68px;width:13px;height:9px;transform:rotate(3deg)"><i></i></div>
+<div class="bird hot" style="left:25px;top:65px;width:13px;height:9px;transform:rotate(13deg)"><i></i></div>
+<div class="bird hot" style="left:9px;top:82px;width:11px;height:8px;transform:rotate(-31deg)"><i></i></div>
+<div class="bird hot" style="left:59px;top:81px;width:13px;height:9px;transform:rotate(4deg)"><i></i></div>
+<div class="bird hot" style="left:6px;top:69px;width:12px;height:9px;transform:rotate(-6deg)"><i></i></div>
+<div class="bird" style="left:55px;top:70px;width:10px;height:7px;transform:rotate(33deg)"><i></i></div>
+<div class="bird" style="left:40px;top:52px;width:11px;height:9px;transform:rotate(4deg)"><i></i></div>
+<div class="bird" style="left:22px;top:51px;width:9px;height:6px;transform:rotate(-33deg)"><i></i></div>
+<div class="bird" style="left:61px;top:53px;width:9px;height:7px;transform:rotate(23deg)"><i></i></div>
+<div class="bird" style="left:8px;top:57px;width:9px;height:7px;transform:rotate(15deg)"><i></i></div>
+<div class="bird" style="left:74px;top:82px;width:11px;height:8px;transform:rotate(8deg)"><i></i></div>
+<div class="bird" style="left:73px;top:66px;width:11px;height:7px;transform:rotate(-11deg)"><i></i></div>
+<div class="bird" style="left:22px;top:38px;width:9px;height:7px;transform:rotate(-22deg)"><i></i></div>
+<div class="bird" style="left:76px;top:57px;width:10px;height:7px;transform:rotate(25deg)"><i></i></div>
+<div class="bird" style="left:59px;top:38px;width:11px;height:8px;transform:rotate(31deg)"><i></i></div>
+<div class="bird" style="left:5px;top:40px;width:10px;height:7px;transform:rotate(-33deg)"><i></i></div>
+<div class="bird" style="left:92px;top:80px;width:9px;height:7px;transform:rotate(36deg)"><i></i></div>
+<div class="bird" style="left:73px;top:36px;width:9px;height:6px;transform:rotate(6deg)"><i></i></div>
+<div class="bird" style="left:39px;top:24px;width:10px;height:7px;transform:rotate(-8deg)"><i></i></div>
+<div class="bird" style="left:24px;top:22px;width:11px;height:8px;transform:rotate(22deg)"><i></i></div>
+<div class="bird" style="left:92px;top:51px;width:11px;height:8px;transform:rotate(-27deg)"><i></i></div>
+<div class="bird" style="left:58px;top:25px;width:10px;height:8px;transform:rotate(26deg)"><i></i></div>
+<div class="bird" style="left:93px;top:37px;width:9px;height:7px;transform:rotate(29deg)"><i></i></div>
+<div class="bird" style="left:74px;top:25px;width:11px;height:8px;transform:rotate(-29deg)"><i></i></div>
+<div class="bird" style="left:108px;top:80px;width:10px;height:7px;transform:rotate(-12deg)"><i></i></div>
+<div class="bird" style="left:108px;top:66px;width:10px;height:8px;transform:rotate(-16deg)"><i></i></div>
+<div class="bird" style="left:26px;top:8px;width:11px;height:8px;transform:rotate(26deg)"><i></i></div>
+<div class="bird" style="left:45px;top:12px;width:10px;height:8px;transform:rotate(20deg)"><i></i></div>
+<div class="bird" style="left:113px;top:53px;width:9px;height:7px;transform:rotate(4deg)"><i></i></div>
+<div class="bird" style="left:5px;top:8px;width:11px;height:8px;transform:rotate(-15deg)"><i></i></div>
+<div class="bird" style="left:96px;top:26px;width:10px;height:7px;transform:rotate(-40deg)"><i></i></div>
+<div class="bird" style="left:112px;top:36px;width:10px;height:7px;transform:rotate(-25deg)"><i></i></div>
+<div class="bird" style="left:127px;top:82px;width:11px;height:8px;transform:rotate(-18deg)"><i></i></div>
+<div class="bird" style="left:123px;top:71px;width:10px;height:7px;transform:rotate(10deg)"><i></i></div>
+<div class="bird" style="left:106px;top:22px;width:10px;height:8px;transform:rotate(-24deg)"><i></i></div>
+<div class="bird" style="left:93px;top:12px;width:9px;height:7px;transform:rotate(38deg)"><i></i></div>
+<div class="bird" style="left:144px;top:81px;width:11px;height:9px;transform:rotate(30deg)"><i></i></div>
+<div class="bird" style="left:145px;top:70px;width:10px;height:7px;transform:rotate(-27deg)"><i></i></div>
+<div class="bird" style="left:126px;top:27px;width:10px;height:8px;transform:rotate(-13deg)"><i></i></div>
+<div class="bird" style="left:144px;top:56px;width:9px;height:6px;transform:rotate(1deg)"><i></i></div>
+<div class="bird" style="left:141px;top:43px;width:9px;height:7px;transform:rotate(5deg)"><i></i></div>
+<div class="bird" style="left:128px;top:10px;width:11px;height:8px;transform:rotate(24deg)"><i></i></div>
+<div class="bird" style="left:144px;top:28px;width:9px;height:6px;transform:rotate(-17deg)"><i></i></div>
+<div class="bird" style="left:141px;top:7px;width:10px;height:8px;transform:rotate(39deg)"><i></i></div>
+<div class="box hot" style="left:40px;top:81px;width:14px;height:10px"></div>
+<div class="box hot" style="left:22px;top:80px;width:13px;height:11px"></div>
+<div class="box hot" style="left:40px;top:67px;width:14px;height:10px"></div>
+<div class="box hot" style="left:24px;top:65px;width:14px;height:10px"></div>
+<div class="box hot" style="left:9px;top:81px;width:13px;height:9px"></div>
+<div class="box hot" style="left:58px;top:80px;width:14px;height:11px"></div>
+<div class="box hot" style="left:5px;top:68px;width:14px;height:10px"></div>
+<div class="box" style="left:55px;top:69px;width:11px;height:9px"></div>
+<div class="box" style="left:39px;top:52px;width:12px;height:10px"></div>
+<div class="box" style="left:22px;top:50px;width:10px;height:8px"></div>
+<div class="box" style="left:60px;top:53px;width:11px;height:8px"></div>
+<div class="box" style="left:8px;top:57px;width:10px;height:8px"></div>
+<div class="box" style="left:74px;top:81px;width:12px;height:9px"></div>
+<div class="box" style="left:72px;top:66px;width:12px;height:9px"></div>
+<div class="box" style="left:22px;top:37px;width:10px;height:8px"></div>
+<div class="box" style="left:75px;top:57px;width:11px;height:8px"></div>
+<div class="box" style="left:59px;top:38px;width:12px;height:10px"></div>
+<div class="box" style="left:4px;top:40px;width:11px;height:8px"></div>
+<div class="box" style="left:92px;top:79px;width:11px;height:9px"></div>
+<div class="box" style="left:72px;top:36px;width:10px;height:7px"></div>
+<div class="box" style="left:39px;top:23px;width:11px;height:8px"></div>
+<div class="box" style="left:23px;top:21px;width:12px;height:9px"></div>
+<div class="box" style="left:91px;top:50px;width:12px;height:9px"></div>
+<div class="box" style="left:57px;top:25px;width:12px;height:9px"></div>
+<div class="box" style="left:92px;top:36px;width:10px;height:8px"></div>
+<div class="box" style="left:73px;top:24px;width:12px;height:10px"></div>
+<div class="box" style="left:108px;top:80px;width:12px;height:9px"></div>
+<div class="box" style="left:108px;top:66px;width:11px;height:9px"></div>
+<div class="box" style="left:25px;top:7px;width:12px;height:10px"></div>
+<div class="box" style="left:44px;top:11px;width:11px;height:9px"></div>
+<div class="box" style="left:112px;top:53px;width:11px;height:8px"></div>
+<div class="box" style="left:5px;top:7px;width:12px;height:9px"></div>
+<div class="box" style="left:96px;top:25px;width:11px;height:8px"></div>
+<div class="box" style="left:111px;top:35px;width:11px;height:9px"></div>
+<div class="box" style="left:127px;top:81px;width:12px;height:10px"></div>
+<div class="box" style="left:123px;top:71px;width:11px;height:9px"></div>
+<div class="box" style="left:106px;top:21px;width:11px;height:9px"></div>
+<div class="box" style="left:92px;top:11px;width:10px;height:8px"></div>
+<div class="box" style="left:143px;top:81px;width:12px;height:10px"></div>
+<div class="box" style="left:145px;top:70px;width:11px;height:8px"></div>
+<div class="box" style="left:125px;top:26px;width:11px;height:9px"></div>
+<div class="box" style="left:143px;top:56px;width:10px;height:7px"></div>
+<div class="box" style="left:140px;top:42px;width:11px;height:8px"></div>
+<div class="box" style="left:127px;top:9px;width:12px;height:9px"></div>
+<div class="box" style="left:143px;top:28px;width:10px;height:8px"></div>
+<div class="box" style="left:140px;top:7px;width:11px;height:9px"></div></div><div class="row between" style="margin-top:8px"><b>CAM-A2</b><span class="badge badge--bad">Alerting</span></div><div class="faint" style="font-size:11.5px">Pen 2 · 0.5 fps · 46 birds</div></div>
+            <div class="card cam"><div class="feed"><div class="fixture" style="left:19px;top:32px;width:53px;height:3px"></div>
+<div class="fixture" style="left:92px;top:64px;width:53px;height:3px"></div>
+<div class="fixture" style="left:120px;top:23px;width:7px;height:7px;border-radius:50%"></div>
+<div class="bird hot" style="left:21px;top:82px;width:13px;height:9px;transform:rotate(-27deg)"><i></i></div>
+<div class="bird" style="left:45px;top:86px;width:10px;height:7px;transform:rotate(36deg)"><i></i></div>
+<div class="bird" style="left:42px;top:68px;width:9px;height:7px;transform:rotate(29deg)"><i></i></div>
+<div class="bird" style="left:22px;top:65px;width:11px;height:8px;transform:rotate(8deg)"><i></i></div>
+<div class="bird" style="left:9px;top:86px;width:10px;height:7px;transform:rotate(20deg)"><i></i></div>
+<div class="bird" style="left:60px;top:83px;width:9px;height:7px;transform:rotate(-2deg)"><i></i></div>
+<div class="bird" style="left:4px;top:67px;width:10px;height:7px;transform:rotate(13deg)"><i></i></div>
+<div class="bird" style="left:59px;top:70px;width:9px;height:6px;transform:rotate(-38deg)"><i></i></div>
+<div class="bird" style="left:38px;top:51px;width:9px;height:7px;transform:rotate(15deg)"><i></i></div>
+<div class="bird" style="left:22px;top:55px;width:9px;height:7px;transform:rotate(-32deg)"><i></i></div>
+<div class="bird" style="left:56px;top:56px;width:10px;height:8px;transform:rotate(39deg)"><i></i></div>
+<div class="bird" style="left:10px;top:54px;width:10px;height:8px;transform:rotate(35deg)"><i></i></div>
+<div class="bird" style="left:74px;top:82px;width:10px;height:7px;transform:rotate(-37deg)"><i></i></div>
+<div class="bird" style="left:73px;top:66px;width:11px;height:8px;transform:rotate(27deg)"><i></i></div>
+<div class="bird" style="left:28px;top:41px;width:10px;height:7px;transform:rotate(-7deg)"><i></i></div>
+<div class="bird" style="left:43px;top:38px;width:10px;height:8px;transform:rotate(27deg)"><i></i></div>
+<div class="bird" style="left:75px;top:54px;width:9px;height:7px;transform:rotate(-33deg)"><i></i></div>
+<div class="bird" style="left:55px;top:42px;width:11px;height:7px;transform:rotate(-26deg)"><i></i></div>
+<div class="bird" style="left:6px;top:39px;width:10px;height:8px;transform:rotate(8deg)"><i></i></div>
+<div class="bird" style="left:90px;top:71px;width:10px;height:7px;transform:rotate(2deg)"><i></i></div>
+<div class="bird" style="left:76px;top:39px;width:11px;height:7px;transform:rotate(12deg)"><i></i></div>
+<div class="bird" style="left:38px;top:24px;width:10px;height:8px;transform:rotate(18deg)"><i></i></div>
+<div class="bird" style="left:23px;top:23px;width:10px;height:7px;transform:rotate(-12deg)"><i></i></div>
+<div class="bird" style="left:5px;top:25px;width:10px;height:8px;transform:rotate(30deg)"><i></i></div>
+<div class="bird" style="left:90px;top:36px;width:9px;height:7px;transform:rotate(15deg)"><i></i></div>
+<div class="bird" style="left:77px;top:23px;width:9px;height:7px;transform:rotate(29deg)"><i></i></div>
+<div class="bird" style="left:107px;top:81px;width:11px;height:7px;transform:rotate(35deg)"><i></i></div>
+<div class="bird" style="left:110px;top:67px;width:11px;height:7px;transform:rotate(11deg)"><i></i></div>
+<div class="bird" style="left:26px;top:11px;width:10px;height:7px;transform:rotate(-7deg)"><i></i></div>
+<div class="bird" style="left:59px;top:11px;width:9px;height:7px;transform:rotate(-2deg)"><i></i></div>
+<div class="bird" style="left:7px;top:14px;width:9px;height:7px;transform:rotate(38deg)"><i></i></div>
+<div class="bird" style="left:93px;top:25px;width:9px;height:6px;transform:rotate(17deg)"><i></i></div>
+<div class="bird" style="left:110px;top:41px;width:9px;height:6px;transform:rotate(31deg)"><i></i></div>
+<div class="bird" style="left:75px;top:7px;width:9px;height:7px;transform:rotate(28deg)"><i></i></div>
+<div class="bird" style="left:128px;top:83px;width:9px;height:7px;transform:rotate(-5deg)"><i></i></div>
+<div class="bird" style="left:123px;top:55px;width:11px;height:8px;transform:rotate(-40deg)"><i></i></div>
+<div class="bird" style="left:112px;top:23px;width:10px;height:8px;transform:rotate(22deg)"><i></i></div>
+<div class="bird" style="left:91px;top:10px;width:9px;height:7px;transform:rotate(-38deg)"><i></i></div>
+<div class="bird" style="left:112px;top:9px;width:9px;height:6px;transform:rotate(22deg)"><i></i></div>
+<div class="bird" style="left:141px;top:80px;width:11px;height:9px;transform:rotate(-31deg)"><i></i></div>
+<div class="bird" style="left:141px;top:65px;width:10px;height:7px;transform:rotate(-29deg)"><i></i></div>
+<div class="bird" style="left:123px;top:27px;width:10px;height:7px;transform:rotate(22deg)"><i></i></div>
+<div class="bird" style="left:142px;top:51px;width:10px;height:8px;transform:rotate(37deg)"><i></i></div>
+<div class="bird" style="left:141px;top:41px;width:9px;height:6px;transform:rotate(22deg)"><i></i></div>
+<div class="bird" style="left:143px;top:25px;width:10px;height:7px;transform:rotate(33deg)"><i></i></div>
+<div class="bird" style="left:142px;top:11px;width:9px;height:7px;transform:rotate(0deg)"><i></i></div>
+<div class="box hot" style="left:21px;top:82px;width:14px;height:11px"></div>
+<div class="box" style="left:44px;top:85px;width:11px;height:9px"></div>
+<div class="box" style="left:41px;top:67px;width:10px;height:8px"></div>
+<div class="box" style="left:22px;top:64px;width:12px;height:10px"></div>
+<div class="box" style="left:8px;top:85px;width:11px;height:9px"></div>
+<div class="box" style="left:60px;top:82px;width:11px;height:8px"></div>
+<div class="box" style="left:4px;top:66px;width:11px;height:9px"></div>
+<div class="box" style="left:58px;top:70px;width:10px;height:7px"></div>
+<div class="box" style="left:38px;top:50px;width:11px;height:8px"></div>
+<div class="box" style="left:21px;top:54px;width:11px;height:8px"></div>
+<div class="box" style="left:55px;top:55px;width:11px;height:9px"></div>
+<div class="box" style="left:9px;top:53px;width:12px;height:9px"></div>
+<div class="box" style="left:73px;top:81px;width:11px;height:8px"></div>
+<div class="box" style="left:73px;top:65px;width:12px;height:9px"></div>
+<div class="box" style="left:27px;top:41px;width:11px;height:9px"></div>
+<div class="box" style="left:42px;top:37px;width:11px;height:9px"></div>
+<div class="box" style="left:74px;top:53px;width:11px;height:8px"></div>
+<div class="box" style="left:54px;top:41px;width:12px;height:9px"></div>
+<div class="box" style="left:5px;top:38px;width:11px;height:9px"></div>
+<div class="box" style="left:89px;top:70px;width:12px;height:9px"></div>
+<div class="box" style="left:75px;top:39px;width:12px;height:9px"></div>
+<div class="box" style="left:38px;top:23px;width:11px;height:9px"></div>
+<div class="box" style="left:22px;top:22px;width:11px;height:9px"></div>
+<div class="box" style="left:4px;top:25px;width:11px;height:9px"></div>
+<div class="box" style="left:89px;top:35px;width:10px;height:8px"></div>
+<div class="box" style="left:76px;top:22px;width:10px;height:8px"></div>
+<div class="box" style="left:106px;top:81px;width:12px;height:9px"></div>
+<div class="box" style="left:110px;top:66px;width:12px;height:9px"></div>
+<div class="box" style="left:26px;top:11px;width:11px;height:8px"></div>
+<div class="box" style="left:59px;top:10px;width:10px;height:8px"></div>
+<div class="box" style="left:7px;top:13px;width:10px;height:8px"></div>
+<div class="box" style="left:92px;top:24px;width:10px;height:7px"></div>
+<div class="box" style="left:110px;top:40px;width:10px;height:8px"></div>
+<div class="box" style="left:74px;top:7px;width:11px;height:9px"></div>
+<div class="box" style="left:128px;top:82px;width:11px;height:8px"></div>
+<div class="box" style="left:123px;top:54px;width:12px;height:9px"></div>
+<div class="box" style="left:111px;top:22px;width:12px;height:9px"></div>
+<div class="box" style="left:90px;top:9px;width:11px;height:8px"></div>
+<div class="box" style="left:112px;top:8px;width:10px;height:8px"></div>
+<div class="box" style="left:141px;top:80px;width:12px;height:10px"></div>
+<div class="box" style="left:140px;top:64px;width:11px;height:8px"></div>
+<div class="box" style="left:122px;top:27px;width:11px;height:8px"></div>
+<div class="box" style="left:141px;top:50px;width:11px;height:9px"></div>
+<div class="box" style="left:141px;top:40px;width:10px;height:8px"></div>
+<div class="box" style="left:143px;top:24px;width:11px;height:9px"></div>
+<div class="box" style="left:141px;top:10px;width:11px;height:8px"></div></div><div class="row between" style="margin-top:8px"><b>CAM-A3</b><span class="badge badge--good">Live</span></div><div class="faint" style="font-size:11.5px">Pen 3 · 0.5 fps · 51 birds</div></div>
+            <div class="card cam"><div class="feed"><div class="fixture" style="left:19px;top:32px;width:53px;height:3px"></div>
+<div class="fixture" style="left:92px;top:64px;width:53px;height:3px"></div>
+<div class="fixture" style="left:120px;top:23px;width:7px;height:7px;border-radius:50%"></div>
+<div class="bird" style="left:23px;top:81px;width:11px;height:9px;transform:rotate(-19deg)"><i></i></div>
+<div class="bird" style="left:23px;top:70px;width:11px;height:8px;transform:rotate(35deg)"><i></i></div>
+<div class="bird" style="left:41px;top:67px;width:9px;height:7px;transform:rotate(-1deg)"><i></i></div>
+<div class="bird" style="left:7px;top:84px;width:10px;height:7px;transform:rotate(-33deg)"><i></i></div>
+<div class="bird" style="left:62px;top:82px;width:9px;height:7px;transform:rotate(11deg)"><i></i></div>
+<div class="bird" style="left:7px;top:69px;width:9px;height:7px;transform:rotate(-39deg)"><i></i></div>
+<div class="bird" style="left:25px;top:57px;width:10px;height:7px;transform:rotate(-25deg)"><i></i></div>
+<div class="bird" style="left:44px;top:52px;width:11px;height:8px;transform:rotate(5deg)"><i></i></div>
+<div class="bird" style="left:7px;top:54px;width:11px;height:8px;transform:rotate(7deg)"><i></i></div>
+<div class="bird" style="left:61px;top:51px;width:11px;height:7px;transform:rotate(3deg)"><i></i></div>
+<div class="bird" style="left:73px;top:81px;width:10px;height:7px;transform:rotate(29deg)"><i></i></div>
+<div class="bird" style="left:74px;top:71px;width:9px;height:7px;transform:rotate(40deg)"><i></i></div>
+<div class="bird" style="left:46px;top:37px;width:9px;height:7px;transform:rotate(-34deg)"><i></i></div>
+<div class="bird" style="left:28px;top:36px;width:9px;height:7px;transform:rotate(36deg)"><i></i></div>
+<div class="bird" style="left:77px;top:51px;width:10px;height:7px;transform:rotate(-36deg)"><i></i></div>
+<div class="bird" style="left:5px;top:42px;width:11px;height:7px;transform:rotate(32deg)"><i></i></div>
+<div class="bird" style="left:60px;top:36px;width:11px;height:8px;transform:rotate(15deg)"><i></i></div>
+<div class="bird" style="left:92px;top:80px;width:10px;height:6px;transform:rotate(39deg)"><i></i></div>
+<div class="bird" style="left:41px;top:24px;width:11px;height:9px;transform:rotate(0deg)"><i></i></div>
+<div class="bird" style="left:24px;top:22px;width:10px;height:7px;transform:rotate(8deg)"><i></i></div>
+<div class="bird" style="left:90px;top:56px;width:11px;height:8px;transform:rotate(3deg)"><i></i></div>
+<div class="bird" style="left:8px;top:25px;width:9px;height:7px;transform:rotate(24deg)"><i></i></div>
+<div class="bird" style="left:61px;top:26px;width:10px;height:7px;transform:rotate(-36deg)"><i></i></div>
+<div class="bird" style="left:93px;top:38px;width:11px;height:7px;transform:rotate(22deg)"><i></i></div>
+<div class="bird" style="left:77px;top:28px;width:9px;height:8px;transform:rotate(3deg)"><i></i></div>
+<div class="bird" style="left:106px;top:68px;width:10px;height:8px;transform:rotate(-8deg)"><i></i></div>
+<div class="bird" style="left:40px;top:10px;width:10px;height:7px;transform:rotate(5deg)"><i></i></div>
+<div class="bird" style="left:26px;top:12px;width:10px;height:7px;transform:rotate(4deg)"><i></i></div>
+<div class="bird" style="left:9px;top:10px;width:11px;height:7px;transform:rotate(6deg)"><i></i></div>
+<div class="bird" style="left:58px;top:8px;width:11px;height:8px;transform:rotate(6deg)"><i></i></div>
+<div class="bird" style="left:93px;top:26px;width:11px;height:8px;transform:rotate(13deg)"><i></i></div>
+<div class="bird" style="left:110px;top:40px;width:9px;height:7px;transform:rotate(13deg)"><i></i></div>
+<div class="bird" style="left:78px;top:8px;width:10px;height:7px;transform:rotate(-37deg)"><i></i></div>
+<div class="bird" style="left:128px;top:81px;width:9px;height:7px;transform:rotate(-17deg)"><i></i></div>
+<div class="bird" style="left:126px;top:66px;width:10px;height:7px;transform:rotate(-34deg)"><i></i></div>
+<div class="bird" style="left:129px;top:54px;width:11px;height:7px;transform:rotate(30deg)"><i></i></div>
+<div class="bird" style="left:109px;top:26px;width:9px;height:6px;transform:rotate(35deg)"><i></i></div>
+<div class="bird" style="left:92px;top:9px;width:9px;height:7px;transform:rotate(-5deg)"><i></i></div>
+<div class="bird" style="left:127px;top:39px;width:11px;height:8px;transform:rotate(-36deg)"><i></i></div>
+<div class="bird" style="left:108px;top:10px;width:10px;height:7px;transform:rotate(34deg)"><i></i></div>
+<div class="bird" style="left:141px;top:82px;width:10px;height:7px;transform:rotate(32deg)"><i></i></div>
+<div class="bird" style="left:141px;top:54px;width:10px;height:7px;transform:rotate(32deg)"><i></i></div>
+<div class="bird" style="left:141px;top:36px;width:10px;height:7px;transform:rotate(-40deg)"><i></i></div>
+<div class="bird" style="left:130px;top:11px;width:10px;height:7px;transform:rotate(1deg)"><i></i></div>
+<div class="bird" style="left:142px;top:24px;width:10px;height:8px;transform:rotate(-12deg)"><i></i></div>
+<div class="bird" style="left:145px;top:9px;width:10px;height:7px;transform:rotate(-20deg)"><i></i></div>
+<div class="box" style="left:22px;top:81px;width:12px;height:10px"></div>
+<div class="box" style="left:22px;top:70px;width:12px;height:9px"></div>
+<div class="box" style="left:40px;top:66px;width:10px;height:8px"></div>
+<div class="box" style="left:7px;top:84px;width:11px;height:8px"></div>
+<div class="box" style="left:61px;top:81px;width:11px;height:9px"></div>
+<div class="box" style="left:6px;top:68px;width:10px;height:8px"></div>
+<div class="box" style="left:25px;top:56px;width:11px;height:9px"></div>
+<div class="box" style="left:43px;top:52px;width:12px;height:10px"></div>
+<div class="box" style="left:6px;top:54px;width:12px;height:9px"></div>
+<div class="box" style="left:60px;top:50px;width:12px;height:8px"></div>
+<div class="box" style="left:72px;top:81px;width:11px;height:8px"></div>
+<div class="box" style="left:74px;top:70px;width:10px;height:8px"></div>
+<div class="box" style="left:45px;top:36px;width:10px;height:8px"></div>
+<div class="box" style="left:28px;top:35px;width:10px;height:8px"></div>
+<div class="box" style="left:76px;top:51px;width:11px;height:8px"></div>
+<div class="box" style="left:5px;top:42px;width:12px;height:9px"></div>
+<div class="box" style="left:59px;top:36px;width:12px;height:9px"></div>
+<div class="box" style="left:91px;top:80px;width:11px;height:8px"></div>
+<div class="box" style="left:40px;top:23px;width:12px;height:10px"></div>
+<div class="box" style="left:23px;top:21px;width:11px;height:8px"></div>
+<div class="box" style="left:89px;top:56px;width:12px;height:9px"></div>
+<div class="box" style="left:7px;top:25px;width:11px;height:8px"></div>
+<div class="box" style="left:60px;top:25px;width:11px;height:9px"></div>
+<div class="box" style="left:93px;top:37px;width:12px;height:9px"></div>
+<div class="box" style="left:77px;top:27px;width:11px;height:9px"></div>
+<div class="box" style="left:105px;top:68px;width:12px;height:9px"></div>
+<div class="box" style="left:39px;top:10px;width:11px;height:8px"></div>
+<div class="box" style="left:26px;top:12px;width:11px;height:9px"></div>
+<div class="box" style="left:9px;top:9px;width:12px;height:9px"></div>
+<div class="box" style="left:57px;top:7px;width:12px;height:9px"></div>
+<div class="box" style="left:92px;top:25px;width:12px;height:9px"></div>
+<div class="box" style="left:110px;top:40px;width:11px;height:8px"></div>
+<div class="box" style="left:78px;top:8px;width:11px;height:8px"></div>
+<div class="box" style="left:127px;top:80px;width:11px;height:8px"></div>
+<div class="box" style="left:125px;top:66px;width:12px;height:8px"></div>
+<div class="box" style="left:128px;top:53px;width:12px;height:9px"></div>
+<div class="box" style="left:108px;top:25px;width:10px;height:8px"></div>
+<div class="box" style="left:91px;top:8px;width:11px;height:8px"></div>
+<div class="box" style="left:127px;top:38px;width:12px;height:10px"></div>
+<div class="box" style="left:107px;top:10px;width:11px;height:8px"></div>
+<div class="box" style="left:140px;top:82px;width:11px;height:8px"></div>
+<div class="box" style="left:140px;top:54px;width:12px;height:9px"></div>
+<div class="box" style="left:140px;top:36px;width:11px;height:8px"></div>
+<div class="box" style="left:129px;top:10px;width:11px;height:8px"></div>
+<div class="box" style="left:142px;top:23px;width:12px;height:9px"></div>
+<div class="box" style="left:144px;top:9px;width:11px;height:9px"></div></div><div class="row between" style="margin-top:8px"><b>CAM-B1</b><span class="badge badge--good">Live</span></div><div class="faint" style="font-size:11.5px">Pen 5 · 0.5 fps · 62 birds</div></div>
+          </div>
+
+          <div class="card" style="overflow:hidden;flex:1">
+            <table class="table">
+              <thead><tr><th>Device</th><th>Type</th><th>Location</th><th>Reading</th><th>Signal</th><th>Heartbeat</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td class="mono" style="font-weight:700">EDGE-01</td><td>Edge PC · YOLO</td><td class="muted">Feed room</td><td class="mono">p50 1.9 s · p95 2.4 s</td><td><span class="sig"><i style="height:4px"></i><i style="height:7px"></i><i style="height:10px"></i><i style="height:12px"></i></span></td><td class="muted">2 s ago</td><td><span class="badge badge--good">Healthy</span></td></tr>
+                <tr><td class="mono" style="font-weight:700">BZ-A2</td><td>Arduino buzzer node</td><td class="muted">Pen 2</td><td class="mono" style="color:var(--bad)">relay ON · 0:36</td><td><span class="sig"><i style="height:4px"></i><i style="height:7px"></i><i style="height:10px"></i><i class="off" style="height:12px"></i></span></td><td class="muted">5 s ago</td><td><span class="badge badge--bad">Sounding</span></td></tr>
+                <tr><td class="mono" style="font-weight:700">BZ-A1</td><td>Arduino buzzer node</td><td class="muted">Pen 1</td><td class="mono">relay off</td><td><span class="sig"><i style="height:4px"></i><i style="height:7px"></i><i style="height:10px"></i><i style="height:12px"></i></span></td><td class="muted">11 s ago</td><td><span class="badge badge--good">Ready</span></td></tr>
+                <tr><td class="mono" style="font-weight:700">BZ-B1</td><td>Arduino buzzer node</td><td class="muted">Pen 5</td><td class="mono faint">no data</td><td><span class="sig"><i class="off" style="height:4px"></i><i class="off" style="height:7px"></i><i class="off" style="height:10px"></i><i class="off" style="height:12px"></i></span></td><td style="color:var(--warn)">14 min ago</td><td><span class="badge badge--warn">Offline</span></td></tr>
+                <tr><td class="mono" style="font-weight:700">TH-A2</td><td>DHT22 sensor</td><td class="muted">Pen 2</td><td class="mono">32.4° · 72%</td><td><span class="sig"><i style="height:4px"></i><i style="height:7px"></i><i style="height:10px"></i><i class="off" style="height:12px"></i></span></td><td class="muted">30 s ago</td><td><span class="badge badge--good">Healthy</span></td></tr>
+                <tr><td class="mono" style="font-weight:700">TH-A1</td><td>DHT22 sensor</td><td class="muted">Pen 1</td><td class="mono">31.1° · 69%</td><td><span class="sig"><i style="height:4px"></i><i style="height:7px"></i><i style="height:10px"></i><i style="height:12px"></i></span></td><td class="muted">28 s ago</td><td><span class="badge badge--good">Healthy</span></td></tr>
+                <tr><td class="mono" style="font-weight:700">GSM-01</td><td>GSM modem · SMS</td><td class="muted">Feed room</td><td class="mono">-71 dBm · 18 sent today</td><td><span class="sig"><i style="height:4px"></i><i style="height:7px"></i><i style="height:10px"></i><i class="off" style="height:12px"></i></span></td><td class="muted">9 s ago</td><td><span class="badge badge--good">Healthy</span></td></tr>
+                <tr><td class="mono" style="font-weight:700">BZ-A3</td><td>Arduino buzzer node</td><td class="muted">Pen 3</td><td class="mono">relay off</td><td><span class="sig"><i style="height:4px"></i><i style="height:7px"></i><i style="height:10px"></i><i style="height:12px"></i></span></td><td class="muted">17 s ago</td><td><span class="badge badge--good">Ready</span></td></tr>
+                <tr><td class="mono" style="font-weight:700">TH-A3</td><td>DHT22 sensor</td><td class="muted">Pen 3</td><td class="mono">32.0° · 71%</td><td><span class="sig"><i style="height:4px"></i><i style="height:7px"></i><i style="height:10px"></i><i class="off" style="height:12px"></i></span></td><td class="muted">12 s ago</td><td><span class="badge badge--good">Healthy</span></td></tr>
+                <tr><td class="mono" style="font-weight:700">TH-B1</td><td>DHT22 sensor</td><td class="muted">Pen 5</td><td class="mono">30.6° · 66%</td><td><span class="sig"><i style="height:4px"></i><i style="height:7px"></i><i style="height:10px"></i><i style="height:12px"></i></span></td><td class="muted">21 s ago</td><td><span class="badge badge--good">Healthy</span></td></tr>
+                <tr><td class="mono" style="font-weight:700">AP-01</td><td>Wi-Fi access point</td><td class="muted">House A</td><td class="mono">9 clients · 2.4 GHz</td><td><span class="sig"><i style="height:4px"></i><i style="height:7px"></i><i style="height:10px"></i><i style="height:12px"></i></span></td><td class="muted">4 s ago</td><td><span class="badge badge--good">Healthy</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px;min-height:0">
+          <div class="card">
+            <div class="card__head" style="padding:12px 16px"><span>BZ-A2 · Pen 2 buzzer node</span><span class="badge badge--bad"><i class="dot"></i>Sounding</span></div>
+            <div class="card__body" style="padding:14px 16px">
+              <div class="wire">
+                <div class="part">ESP8266<small>Wi-Fi link</small></div>
+                <div class="part" style="border-color:var(--brand);background:var(--brand-soft)">Arduino Uno<small>firmware 1.4.2</small></div>
+                <div class="part" style="border-color:var(--bad);background:var(--bad-soft)">Relay + buzzer<small>12 V · 105 dB</small></div>
+              </div>
+              <div class="wire" style="grid-template-columns:1fr 1fr;margin-top:8px">
+                <div class="part">Ack button<small>silences locally</small></div>
+                <div class="part">Strobe light<small>on with buzzer</small></div>
+              </div>
+              <div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px">
+                <div><div class="faint" style="font-size:11px">Uptime</div><div class="big" style="font-size:22px">18d 4h</div></div>
+                <div><div class="faint" style="font-size:11px">Wi-Fi</div><div class="big" style="font-size:22px">-58 dBm</div></div>
+                <div><div class="faint" style="font-size:11px">Self-test</div><div class="big" style="font-size:22px;color:var(--good)">06:00</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="flex:1">
+            <div class="card__head" style="padding:12px 16px">Command log <span class="faint mono" style="font-size:11px;font-weight:500">BZ-A2</span></div>
+            <div class="card__body" style="padding:8px 16px">
+              <div class="cmd"><span class="mono faint">13:02:05</span><span><b class="mono">RELAY_ON</b> <span class="faint">from EDGE-01 · PG-1184</span></span><span class="badge badge--bad">ack'd 41 ms</span></div>
+              <div class="cmd"><span class="mono faint">12:20:22</span><span><b class="mono">RELAY_OFF</b> <span class="faint">ack button pressed</span></span><span class="badge badge--good">ok</span></div>
+              <div class="cmd"><span class="mono faint">12:18:09</span><span><b class="mono">RELAY_ON</b> <span class="faint">from EDGE-01 · PG-1183</span></span><span class="badge badge--good">ok</span></div>
+              <div class="cmd"><span class="mono faint">Mon 14:43</span><span><b class="mono">RELAY_OFF</b> <span class="faint">SMS reply ACK</span></span><span class="badge badge--good">ok</span></div>
+              <div class="cmd"><span class="mono faint">Mon 14:41</span><span><b class="mono">RELAY_ON</b> <span class="faint">from EDGE-01 · PG-1181</span></span><span class="badge badge--good">ok</span></div>
+              <div class="cmd"><span class="mono faint">06:00:00</span><span><b class="mono">SELF_TEST</b> <span class="faint">1 s chirp</span></span><span class="badge badge--good">pass</span></div>
+              <div class="cmd"><span class="mono faint">05:59:30</span><span><b class="mono">HEARTBEAT</b> <span class="faint">every 30 s</span></span><span class="badge">2,880 / day</span></div>
+            </div>
+            <div style="padding:6px 16px 10px"><span class="btn" style="width:100%;justify-content:center;padding:9px">Send test chirp</span></div>
+            <div style="padding:6px 16px 14px"><div class="row between faint" style="font-size:11px"><span>Heartbeats, last 24 h</span><span class="mono">2,879 / 2,880</span></div><div style="display:flex;gap:2px;margin-top:6px"><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.8"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.8"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.8"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.8"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.8"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:#f0b43a;opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.8"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.8"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i><i style="flex:1;height:18px;border-radius:1px;background:var(--good);opacity:0.55"></i></div><div class="row between faint mono" style="font-size:10px;margin-top:4px"><span>13:00 yesterday</span><span>now</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

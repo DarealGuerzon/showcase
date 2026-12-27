@@ -3,55 +3,37 @@ import { Service, SkillGroup } from '@/types'
 export const services: Service[] = [
   {
     id: 'internal-tools',
-    icon: 'layout',
-    title: 'Internal Tools & Dashboards',
-    engagement: 'Project · Retainer',
+    title: 'Internal tools and CRMs',
+    engagement: 'Project or retainer',
     description:
-      'Custom internal tools your team actually uses — approval workflows, admin panels, client portals, reporting dashboards. Next.js + Supabase, with auth, row-level security, and a handoff doc. Built to still work on day 90.',
+      'The system your team runs its day on: approval workflows, CRMs, admin panels, client portals, reporting dashboards. Next.js and Supabase, with row-level security, tests and a handoff doc. If your team lives in Google Sheets, I can sync with them instead of forcing a cutover.',
   },
   {
     id: 'automation',
-    icon: 'robot',
-    title: 'Workflow Automation',
+    title: 'Workflow automation',
     engagement: 'Project work',
     description:
-      'Ops automation with n8n and custom code — email triage and routing, approval chains, data syncs between your SaaS tools, scheduled report generation, webhook integrations.',
+      'Data syncs between the tools you already pay for, scheduled reports, approval chains, email routing and webhook integrations. Built with n8n or custom code, and built to fail loudly instead of silently.',
   },
   {
-    id: 'wordpress',
-    icon: 'browser',
-    title: 'WordPress Development',
-    engagement: 'Project work',
+    id: 'websites',
+    title: 'Website rebuilds',
+    engagement: 'Fixed scope',
     description:
-      'Custom themes, fast landing pages, and the cleanup work most freelancers skip — plugin conflicts, broken pages, Core Web Vitals fixes, and Elementor templates your team can actually reuse.',
+      'Moving a slow WordPress or Elementor site to something fast without losing what it ranks for: baseline scores first, every old URL mapped, measured again at launch.',
   },
 ]
 
 export const skillGroups: SkillGroup[] = [
+  { category: 'Core', skills: ['TypeScript', 'React 18/19', 'Next.js 14–16', 'Astro', 'Node.js', 'Tailwind CSS'] },
   {
-    category: 'Core',
-    skills: ['TypeScript', 'React 18/19', 'Next.js 14–16 (App Router)', 'Node.js', 'Tailwind CSS'],
-  },
-  {
-    category: 'Data & Backend',
-    skills: ['Supabase (Auth/Postgres/Storage/Realtime)', 'PostgreSQL + row-level security', 'Drizzle ORM', 'Redis/Upstash', 'REST APIs', 'MongoDB'],
+    category: 'Data and backend',
+    skills: ['Supabase (Auth, Postgres, Edge Functions, Realtime)', 'PostgreSQL + RLS', 'pgTAP', 'Drizzle ORM', 'Redis / Upstash', 'Google Sheets and Gmail APIs', 'MongoDB'],
   },
   {
     category: 'Reliability',
-    skills: ['Vitest', 'Pino structured logging', 'Rate limiting', 'Caching strategy (SWR/dedup/prewarm)', 'CI/CD', 'GitHub (CODEOWNERS, branch protection, release management)', 'Vercel'],
+    skills: ['Vitest', 'Playwright', 'Structured logging', 'Caching (snapshots, dedup, prewarm)', 'GitHub Actions', 'CODEOWNERS and PR gates', 'Vercel'],
   },
-  {
-    category: 'Automation',
-    skills: ['n8n', 'Webhooks', 'Cron', 'Arduino/IoT'],
-  },
-  {
-    category: 'AI tooling',
-    skills: ['Claude Code', 'Cursor', 'Lovable'],
-  },
-]
-
-export const stats = [
-  { value: '90%', label: 'Manual workload cut' },
-  { value: '5k+', label: 'Lines refactored' },
-  { value: '7+', label: 'Client sites' },
+  { category: 'Automation and AI', skills: ['n8n', 'Webhooks', 'Cron', 'Claude API', 'RAG', 'Arduino / IoT'] },
+  { category: 'AI tooling', skills: ['Claude Code', 'Cursor', 'Codex'] },
 ]

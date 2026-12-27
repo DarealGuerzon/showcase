@@ -1,15 +1,15 @@
-import { Syne, DM_Sans } from 'next/font/google'
+import { Bricolage_Grotesque, JetBrains_Mono } from 'next/font/google'
 
-// Display font — bold, geometric, distinctive
-export const syne = Syne({
+// Display and text: one grotesk whose optical sizes hold from 168px names to 15px body.
+export const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
   variable: '--font-display',
-  weight: ['400', '500', '600', '700', '800'],
+  weight: 'variable',
 })
 
-// Body font — clean, readable, modern
-export const dmSans = DM_Sans({
+// Release metadata only: tags, dates, versions, statuses. Never body copy.
+export const jetbrains = JetBrains_Mono({
   subsets: ['latin'],
-  variable: '--font-body',
-  weight: ['300', '400', '500'],
+  variable: '--font-mono',
+  weight: ['400', '600'],
 })

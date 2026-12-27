@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .out { flex: 1; padding: 18px 22px; display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+  .cmd { white-space: pre-wrap; }
+  .h1 { font-size: 20px; font-weight: 800; color: #fbf7ec; letter-spacing: -0.01em; }
+  .h1 span { color: var(--faint); font-weight: 500; font-size: 13px; margin-left: 12px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .panel { border: 1px solid #34383d; border-radius: 4px; padding: 16px 14px 10px; position: relative; }
+  .panel > .lbl { position: absolute; top: -9px; left: 12px; background: var(--bg); padding: 0 8px; font-weight: 700; font-size: 12.5px; }
+  .pr { display: grid; grid-template-columns: 46px 1fr; gap: 2px 8px; padding: 7px 0; border-bottom: 1px dashed #26292d; }
+  .pr:last-child { border-bottom: 0; }
+  .pr .n { font-weight: 700; color: #fbf7ec; }
+  .pr .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pr .s { grid-column: 2; font-size: 11.5px; color: var(--faint); }
+  .lower { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; }
+  .rv { display: grid; grid-template-columns: 130px 1fr 60px; gap: 10px; align-items: center; padding: 4px 0; }
+  .rv .bar2 { height: 12px; display: flex; gap: 2px; }
+  .rv .bar2 i { display: block; height: 100%; border-radius: 1px; }
+  .act { display: grid; grid-template-columns: 22px 1fr; gap: 8px; padding: 5px 0; }
+</style>
+</head>
+<body>
+<div class="term">
+  <div class="tabs">
+    <div class="tabs__lights"><i></i><i></i><i></i></div>
+    <div class="tab is-on"><b>merge-pilot</b><span class="f">python</span></div>
+    <div class="tab"><b>storefront</b><span class="f">zsh</span></div>
+    <div class="tab"><b>logs</b><span class="f">tail</span></div>
+  </div>
+  <div class="out">
+<div class="cmd"><span class="path">~/code/merge-pilot</span> <span class="f">on</span> <span class="br">main</span> <span class="p">$</span> <span class="b">python main.py northwind storefront "standup summary: what can merge, what is blocked, who is waiting on whom"</span>
+  <span class="g">» registry hit</span>  <span class="hl">summarize_open_prs</span> <span class="f">0.95</span>   <span class="br">» executing</span> <span class="m">list_pull_requests, get_check_runs (batched)</span>   <span class="g">2 API calls</span> <span class="f">·</span> <span class="m">0.9s</span>   <span class="br">» synthesis</span> <span class="m">claude</span></div>
+
+    <div class="h1">Open PRs · northwind/storefront<span>18 open · 3 can merge · 4 blocked · 6 waiting on review · 5 stale · Tue 23 Dec, 09:12</span></div>
+
+    <div class="cols">
+      <div class="panel" style="border-color:rgb(143 207 134 / .5)">
+        <span class="lbl g">Ready to merge  3</span>
+        <div class="pr"><span class="n">#482</span><span class="t">Fix voucher rounding on bundles</span><span class="s">2 approvals · CI green · k.dimaculangan</span></div>
+        <div class="pr"><span class="n">#479</span><span class="t">Cache shipping zones per region</span><span class="s">1 approval · CI green · p.lacson</span></div>
+        <div class="pr"><span class="n">#476</span><span class="t">Return 409 on duplicate order ref</span><span class="s">2 approvals · CI green · j.villareal</span></div>
+        <div class="pr" style="color:var(--faint)"><span class="n" style="color:var(--faint)">tip</span><span class="t">all three target release/2.14</span><span class="s">merge #476 first, #479 rebases cleanly</span></div>
+      </div>
+      <div class="panel" style="border-color:rgb(240 180 80 / .5)">
+        <span class="lbl br">Waiting on review  6</span>
+        <div class="pr"><span class="n">#485</span><span class="t">Saved cards for returning buyers</span><span class="s">requested: t.navarro · 3d</span></div>
+        <div class="pr"><span class="n">#484</span><span class="t">Order export to CSV for finance</span><span class="s">requested: m.santos · 2d</span></div>
+        <div class="pr"><span class="n">#481</span><span class="t">Address autocomplete, PH barangays</span><span class="s">requested: t.navarro, a.reyes · 2d</span></div>
+        <div class="pr"><span class="n">#478</span><span class="t">Lazy-load reviews widget</span><span class="s">no reviewer assigned · 4d</span></div>
+      </div>
+      <div class="panel" style="border-color:rgb(238 123 107 / .5)">
+        <span class="lbl r">Blocked  4</span>
+        <div class="pr"><span class="n">#483</span><span class="t">Upgrade payments SDK to v9</span><span class="s"><span class="r">CI failing</span> · e2e: checkout_gcash</span></div>
+        <div class="pr"><span class="n">#480</span><span class="t">Promo engine: stackable codes</span><span class="s"><span class="y">changes requested</span> by l.bautista</span></div>
+        <div class="pr"><span class="n">#470</span><span class="t">Split checkout into two steps</span><span class="s"><span class="r">CI failing</span> · typecheck · stale 15d</span></div>
+        <div class="pr"><span class="n">#447</span><span class="t">Cart totals in integer centavos</span><span class="s"><span class="r">CI failing</span> · unit: totals.spec · stale 31d</span></div>
+      </div>
+    </div>
+
+    <div class="lower">
+      <div class="panel">
+        <span class="lbl m">Review load · who is waiting on whom</span>
+        <div class="rv"><span>t.navarro</span><span class="bar2"><i style="width:44%;background:var(--warn)"></i><i style="width:10%;background:var(--bad)"></i></span><span class="m" style="text-align:right">5 PRs</span></div>
+        <div class="rv"><span>a.reyes</span><span class="bar2"><i style="width:26%;background:var(--warn)"></i></span><span class="m" style="text-align:right">3 PRs</span></div>
+        <div class="rv"><span>m.santos</span><span class="bar2"><i style="width:18%;background:var(--warn)"></i></span><span class="m" style="text-align:right">2 PRs</span></div>
+        <div class="rv"><span>l.bautista</span><span class="bar2"><i style="width:9%;background:var(--warn)"></i></span><span class="m" style="text-align:right">1 PR</span></div>
+        <div class="rv"><span class="f">unassigned</span><span class="bar2"><i style="width:9%;background:#4a4d52"></i></span><span class="m" style="text-align:right">1 PR</span></div>
+        <div class="row f" style="font-size:11.5px;margin-top:8px;gap:16px"><span><i class="dot" style="color:var(--warn)"></i> waiting under 3 days</span><span><i class="dot" style="color:var(--bad)"></i> waiting 3 days or more</span></div>
+      </div>
+      <div class="panel">
+        <span class="lbl m">Suggested next steps</span>
+        <div class="act"><span class="g">1</span><span>Merge <b class="b">#476</b>, <b class="b">#479</b>, <b class="b">#482</b> before the 2.14 cut</span></div>
+        <div class="act"><span class="g">2</span><span>Re-assign <b class="b">#485</b> away from t.navarro <span class="f">(5 in queue)</span></span></div>
+        <div class="act"><span class="g">3</span><span>Pin the payments SDK test flake on <b class="b">#483</b></span></div>
+        <div class="act"><span class="g">4</span><span>5 PRs already carry <span class="hl">stale</span> <span class="f">· label_stale_prs ran 23 Dec</span></span></div>
+        <div class="f" style="margin-top:10px;font-size:11.5px">run any step: <span class="m">python main.py northwind storefront "&lt;step&gt;"</span></div>
+      </div>
+    </div>
+
+    <div class="lower" style="grid-template-columns:1.6fr 1fr">
+      <div class="panel">
+        <span class="lbl" style="color:var(--brand)">Stale  5 <span class="f" style="font-weight:500">· idle 14+ days, labelled by label_stale_prs</span></span>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:0 28px">
+          <div class="pr"><span class="n">#447</span><span class="t">Cart totals in integer centavos <span class="y">31d</span></span></div>
+          <div class="pr"><span class="n">#463</span><span class="t">Skeleton loaders on product page <span class="y">16d</span></span></div>
+          <div class="pr"><span class="n">#451</span><span class="t">Retry GCash webhook on 502 <span class="y">24d</span></span></div>
+          <div class="pr"><span class="n">#470</span><span class="t">Split checkout into two steps <span class="y">15d</span></span></div>
+          <div class="pr"><span class="n">#458</span><span class="t">Bump image CDN client to v4 <span class="y">19d</span></span></div>
+          <div class="pr"><span class="n f">+13</span><span class="t f">active PRs not stale</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <span class="lbl m">Since yesterday</span>
+        <div class="rv" style="grid-template-columns:1fr 60px"><span>Merged</span><span class="g" style="text-align:right">4</span></div>
+        <div class="rv" style="grid-template-columns:1fr 60px"><span>Opened</span><span style="text-align:right">3</span></div>
+        <div class="rv" style="grid-template-columns:1fr 60px"><span>Reviews left</span><span style="text-align:right">11</span></div>
+        <div class="rv" style="grid-template-columns:1fr 60px"><span>CI went red</span><span class="r" style="text-align:right">2</span></div>
+      </div>
+    </div>
+    <div class="f" style="font-size:12px">  saved to <span class="m">reports/standup-2026-12-23.md</span> · execution logged · <span class="g">registry hit, no planning call</span></div>
+
+<div class="cmd"><span class="path">~/code/merge-pilot</span> <span class="f">on</span> <span class="br">main</span> <span class="p">$</span> <span class="cursor"></span></div>
+  </div>
+  <div class="status">
+    <span class="seg">merge-pilot</span><span class="seg2">0:python*</span><span>1:zsh</span><span>2:tail</span>
+    <span style="margin-left:auto">northwind/storefront</span><span class="seg2">registry hit</span><span class="seg">09:12  23 Dec</span>
+  </div>
+</div>
+</body>
+</html>

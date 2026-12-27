@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .map th, .map td { padding: 10.5px 14px; white-space: nowrap; }
+  .map td { font-size: 12.5px; }
+  .path { font-family: var(--mono); font-size: 12px; color: var(--ink); }
+  .path.old { color: var(--muted); }
+  .code { font-family: var(--mono); font-size: 11.5px; font-weight: 600; padding: 2px 7px; border-radius: 5px; }
+  .c200 { background: var(--good-soft); color: var(--good); }
+  .c301 { background: rgb(120 170 255 / 0.13); color: #8db6ff; }
+  .c404 { background: var(--surface-2); color: var(--muted); }
+  .ok { color: var(--good); font-family: var(--mono); font-size: 12px; }
+  .stat { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .stat:last-child { border-bottom: 0; }
+  .stat b { font-family: var(--mono); font-size: 18px; font-weight: 500; }
+  .atk { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+  .atk:last-child { border-bottom: 0; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="hdr" id="hdr"></header>
+  <script src="_ui.js"></script>
+  <script>header('URL map')</script>
+
+  <div class="body">
+    <div class="page-title">
+      <div>
+        <h1 style="font-size:25px">Every old URL has somewhere to go</h1>
+        <p>Matching WordPress's trailing-slash style kept 9 of 11 old URLs as they were. Moved pages get a real 301. Checked from outside after the DNS swap.</p>
+      </div>
+      <div class="row">
+        <span class="badge" style="background:var(--good-soft);color:var(--good);padding:5px 11px"><i class="dot"></i>Last check 11 Dec, 3:51 AM · 22 of 22 pass</span>
+        <span class="btn">Re-run check</span>
+      </div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1fr 390px;flex:1;min-height:0">
+      <div class="card" style="overflow:hidden">
+        <table class="table map">
+          <thead><tr><th>Old URL</th><th></th><th>New URL</th><th>Rule</th><th>Response</th><th style="text-align:right">Check</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;min-height:0">
+        <div class="card card__body">
+          <div class="row between"><span style="font-weight:600">Old site, 11 pages</span><span class="faint" style="font-size:12px">from the old sitemap</span></div>
+          <div style="display:flex;height:12px;border-radius:4px;overflow:hidden;margin-top:12px;gap:2px">
+            <span style="flex:9;background:var(--good)"></span><span style="flex:2;background:#8db6ff"></span>
+          </div>
+          <div style="margin-top:6px">
+            <div class="stat"><span class="muted"><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--good);margin-right:8px"></i>Kept, same URL</span><b>9</b></div>
+            <div class="stat"><span class="muted"><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#8db6ff;margin-right:8px"></i>Moved, 301 to new page</span><b>2</b></div>
+            <div class="stat"><span class="muted">Legacy aliases, 301</span><b>3</b></div>
+            <div class="stat"><span class="muted">New pages on the new site</span><b>2</b></div>
+            <div class="stat"><span style="font-weight:600">Pages live now</span><b>13</b></div>
+          </div>
+        </div>
+        <div class="card card__body" style="flex:1">
+          <div class="row between"><span style="font-weight:600">WordPress attack paths</span><span class="code c404">404</span></div>
+          <div class="faint" style="font-size:12px;margin-top:4px">Bots still probe these. There is no PHP app behind them any more.</div>
+          <div style="margin-top:8px">
+            <div class="atk"><span class="path old" style="flex:1">/wp-login.php</span><span class="code c404">404</span></div>
+            <div class="atk"><span class="path old" style="flex:1">/wp-admin/</span><span class="code c404">404</span></div>
+            <div class="atk"><span class="path old" style="flex:1">/xmlrpc.php</span><span class="code c404">404</span></div>
+            <div class="atk"><span class="path old" style="flex:1">/wp-json/wp/v2/users</span><span class="code c404">404</span></div>
+            <div class="atk"><span class="path old" style="flex:1">/wp-content/plugins/</span><span class="code c404">404</span></div>
+            <div class="atk"><span class="path old" style="flex:1">/readme.html</span><span class="code c404">404</span></div>
+          </div>
+          <div class="faint" style="font-size:12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)">Same script as the URL map: status, Location header, final status, hop count.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  const ar = '<span class="faint">&rarr;</span>'
+  const rows = [
+    ['/', '/', 'kept', '200'],
+    ['/about-us/', '/about-us/', 'kept', '200'],
+    ['/services/', '/services/', 'kept', '200'],
+    ['/services/old-name/', '/services/new-name/', 'moved', '301'],
+    ['/industries/', '/industries/', 'kept', '200'],
+    ['/why-us/', '/why-us/', 'kept', '200'],
+    ['/resources/old-guide/', '/guides/new-guide/', 'moved', '301'],
+    ['/testimonials/', '/testimonials/', 'kept', '200'],
+    ['/team/', '/team/', 'kept', '200'],
+    ['/contact-us/', '/contact-us/', 'kept', '200'],
+    ['/privacy-policy/', '/privacy-policy/', 'kept', '200'],
+    ['/home/', '/', 'alias', '301'],
+    ['/contact/', '/contact-us/', 'alias', '301'],
+    ['/services/old-name', '/services/new-name/', 'alias', '301'],
+    ['', '/services/second-service/', 'new', '200'],
+    ['', '/faq/', 'new', '200'],
+  ]
+  const rule = { kept: '<span class="badge" style="background:var(--good-soft);color:var(--good)">kept</span>', moved: '<span class="badge" style="background:rgb(120 170 255 / 0.13);color:#8db6ff">moved</span>', alias: '<span class="badge">legacy alias</span>', new: '<span class="badge" style="color:var(--ink)">new page</span>' }
+  document.getElementById('rows').innerHTML = rows.map(([o, n, k, c]) => `
+    <tr>
+      <td class="path old">${o || '<span class="faint">none</span>'}</td><td>${o ? ar : ''}</td>
+      <td class="path">${n}</td><td>${rule[k]}</td>
+      <td>${c === '301' ? '<span class="code c301">301</span> <span class="faint mono" style="font-size:11px">&rarr; 200, 1 hop</span>' : '<span class="code c200">200</span>'}</td>
+      <td style="text-align:right"><span class="ok">pass</span></td>
+    </tr>`).join('')
+</script>
+</body>
+</html>

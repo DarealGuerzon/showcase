@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .panes { grid-template-columns: 1fr 520px; }
+  .pane { white-space: pre-wrap; }
+  .rule { display: block; border-top: 1px solid var(--line); margin: 4px 0 2px 36px; width: 830px; height: 0; }
+</style>
+</head>
+<body>
+<div class="term">
+  <div class="tabs">
+    <div class="tabs__lights"><i></i><i></i><i></i></div>
+    <div class="tab is-on"><b>merge-pilot</b><span class="f">python</span></div>
+    <div class="tab"><b>storefront</b><span class="f">zsh</span></div>
+    <div class="tab"><b>logs</b><span class="f">tail</span></div>
+  </div>
+  <div class="panes">
+<div class="pane"><span class="path">~/code/merge-pilot</span> <span class="f">on</span> <span class="br">main</span> <span class="p">$</span> <span class="b">python main.py northwind storefront "label every open PR with no activity in 14 days as stale, then show me who owns them"</span>
+
+  <span class="b">merge-pilot 0.4.2</span>  <span class="f">·</span>  <span class="c">northwind/storefront</span>  <span class="f">·</span>  <span class="m">registry: 11 capabilities</span>
+  <span class="m">» registry lookup</span>   <span class="y">no match</span> <span class="f">(closest: summarize_open_prs, similarity 0.41)</span>
+  <span class="br">» planning</span>          <span class="m">novel goal, decomposing into known GitHub tools</span>
+
+    <span class="f">1</span>  <span class="c">list_pull_requests</span>      <span class="m">state=open, per_page=50</span>
+    <span class="f">2</span>  <span class="c">get_pull_request</span>        <span class="m">per PR older than 14d: last commit, comments, draft</span>
+    <span class="f">3</span>  <span class="c">list_labels</span>             <span class="m">does "stale" exist?</span>
+    <span class="f">4</span>  <span class="c">create_label</span>            <span class="m">stale  #c9b98a  only if missing</span>
+    <span class="f">5</span>  <span class="c">add_labels_to_issue</span>     <span class="m">every PR idle 14+ days</span>
+
+  <span class="br">» executing</span>
+    <span class="g">GET </span>  <span class="m">/repos/northwind/storefront/pulls?state=open</span>           <span class="g">200</span>  <span class="f">311ms</span>   18 open
+    <span class="g">GET </span>  <span class="m">/repos/northwind/storefront/pulls/{n}</span>  <span class="f">x6</span>             <span class="g">200</span>  <span class="f">742ms</span>   6 candidates
+    <span class="g">GET </span>  <span class="m">/repos/northwind/storefront/labels</span>                     <span class="g">200</span>  <span class="f"> 96ms</span>   <span class="y">"stale" missing</span>
+    <span class="y">POST</span>  <span class="m">/repos/northwind/storefront/labels</span>                     <span class="g">201</span>  <span class="f">148ms</span>   created stale
+    <span class="y">POST</span>  <span class="m">/repos/northwind/storefront/issues/{n}/labels</span>  <span class="f">x5</span>     <span class="g">200</span>  <span class="f">603ms</span>   5 labelled
+  <span class="br">» verifying</span>         <span class="m">re-read labels on #447 #451 #458 #463 #470</span>   <span class="g">5/5 match</span>
+
+    <span class="f">PR     TITLE                                        AUTHOR            IDLE  REVIEWS    CI       RESULT</span><span class="rule"></span>    <span class="b">#447</span>   Move cart totals to integer centavos         <span class="m">r.alcantara</span>       <span class="y">31d</span>   <span class="f">none</span>       <span class="r">failing</span>  <span class="br">+ stale</span>
+    <span class="b">#451</span>   Retry GCash webhook on 502                   <span class="m">j.villareal</span>       <span class="y">24d</span>   <span class="y">changes</span>    <span class="g">passing</span>  <span class="br">+ stale</span>
+    <span class="b">#458</span>   Bump image CDN client to v4                  <span class="m">deps-bot</span>          <span class="y">19d</span>   <span class="f">none</span>       <span class="g">passing</span>  <span class="br">+ stale</span>
+    <span class="b">#463</span>   Skeleton loaders on product page             <span class="m">m.santos</span>          <span class="y">16d</span>   <span class="g">1 approve</span>  <span class="y">pending</span>  <span class="br">+ stale</span>
+    <span class="b">#470</span>   Split checkout into address and payment      <span class="m">a.reyes</span>           <span class="y">15d</span>   <span class="f">none</span>       <span class="r">failing</span>  <span class="br">+ stale</span>
+    <span class="b">#466</span>   Wishlist share links                         <span class="m">l.bautista</span>        <span class="m">12d</span>   <span class="g">1 approve</span>  <span class="g">passing</span>  <span class="f">untouched</span>
+    <span class="b">#482</span>   Fix voucher rounding on bundles              <span class="m">k.dimaculangan</span>     <span class="m">2d</span>   <span class="g">2 approve</span>  <span class="g">passing</span>  <span class="f">untouched</span>
+    <span class="f">... 11 more active PRs untouched</span>
+
+  <span class="g">[ok]</span> <span class="b">5 PRs labelled stale</span> <span class="f">·</span> 13 untouched <span class="f">·</span> <span class="br">14 API calls</span> <span class="f">·</span> 6.4s
+  <span class="g">[ok]</span> <span class="b">registered capability</span> <span class="hl">label_stale_prs</span>   <span class="m">params: days=14, label="stale"   dry-run test 5/5</span>
+       <span class="f">learned:</span> <span class="m">updated_at on the list response is enough, per-PR detail calls dropped</span>
+       <span class="f">steps:  </span> <span class="m">list_pull_requests → filter idle ≥ days → ensure label → add_labels_to_issue</span>
+
+<span class="path">~/code/merge-pilot</span> <span class="f">on</span> <span class="br">main</span> <span class="p">$</span> <span class="cursor"></span></div>
+<div class="pane"><span class="path">~/code/merge-pilot</span> <span class="p">$</span> <span class="b">python main.py northwind checkout-api "mark prs that went quiet for 3 weeks as stale"</span>
+
+  <span class="g">» registry hit</span>    <span class="hl">label_stale_prs</span>  <span class="f">0.93</span>
+                   <span class="m">days=21  label="stale"</span>
+  <span class="br">» executing</span>       <span class="f">planning skipped</span>
+    <span class="g">GET </span> <span class="m">/pulls?state=open</span>      <span class="g">200</span> <span class="f">204ms</span>
+    <span class="g">GET </span> <span class="m">/labels</span>                <span class="g">200</span> <span class="f"> 88ms</span>
+    <span class="y">POST</span> <span class="m">/issues/212/labels</span>     <span class="g">200</span> <span class="f">131ms</span>
+
+    <span class="f">PR    TITLE                       IDLE  RESULT</span>
+    <span class="b">#212</span>  Idempotency keys on refunds  <span class="y">23d</span>   <span class="br">+ stale</span>
+    <span class="b">#219</span>  Card BIN lookup cache         <span class="m">6d</span>   <span class="f">untouched</span>
+    <span class="f">... 7 more untouched</span>
+
+  <span class="g">[ok]</span> <span class="b">1 PR labelled</span> <span class="f">·</span> <span class="g">3 API calls</span> <span class="f">·</span> 1.1s
+       <span class="f">first run of this capability:</span> <span class="m">14 calls, 6.4s</span>
+
+<span class="path">~/code/merge-pilot</span> <span class="p">$</span> <span class="b">python main.py registry --top 6</span>
+
+  <span class="f">CAPABILITY               USED  FIRST  REPEAT</span>
+  <span class="c">summarize_open_prs</span>         19      9      <span class="g">2</span>
+  <span class="c">flag_failing_ci</span>            11     12      <span class="g">4</span>
+  <span class="c">ready_to_merge</span>              7      8      <span class="g">2</span>
+  <span class="c">label_stale_prs</span>             <span class="br">4</span>     14      <span class="g">3</span>
+  <span class="c">request_missing_reviews</span>     2     16      <span class="g">5</span>
+  <span class="c">list_unlabelled_prs</span>         1      4      <span class="f">-</span>
+
+  <span class="f">11 capabilities · 44 reuses · 287 calls saved</span>
+
+<span class="path">~/code/merge-pilot</span> <span class="p">$</span> <span class="b">python main.py history --last 4</span>
+
+  <span class="f">14:32</span>  checkout-api  <span class="g">hit </span> label_stale_prs    <span class="g"> 3</span>
+  <span class="f">14:31</span>  storefront    <span class="br">new </span> label_stale_prs    <span class="br">14</span>
+  <span class="f">14:18</span>  storefront    <span class="g">hit </span> summarize_open_prs <span class="g"> 2</span>
+  <span class="f">13:57</span>  admin-portal  <span class="g">hit </span> flag_failing_ci    <span class="g"> 4</span>
+
+<span class="path">~/code/merge-pilot</span> <span class="p">$</span> </div>
+  </div>
+  <div class="status">
+    <span class="seg">merge-pilot</span><span class="seg2">0:python*</span><span>1:zsh</span><span>2:tail</span>
+    <span style="margin-left:auto">northwind · 2 repos</span><span class="seg2">registry 11</span><span class="seg">14:32  23 Dec</span>
+  </div>
+</div>
+</body>
+</html>

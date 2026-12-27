@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="mockup-size" content="390x844">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .m { height: 100vh; display: flex; flex-direction: column; }
+  .body { flex: 1; min-height: 0; padding: 6px 16px 12px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+  h1 { font-size: 32px; line-height: 1; letter-spacing: -0.03em; }
+  .split { display: flex; gap: 18px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .split > div { flex: 1; }
+  .split b { display: block; font-family: var(--mono); font-size: 30px; font-weight: 600; line-height: 1; margin-top: 4px; }
+  .split b small { font-size: 13px; color: var(--faint); }
+  .blk { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .t { font-family: var(--font-display); text-transform: uppercase; font-weight: 700; font-size: 14px; letter-spacing: 0.03em; }
+  .ax { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; color: var(--faint); margin-top: 4px; }
+  .vb { display: flex; align-items: flex-end; gap: 6px; height: 74px; margin-top: 10px; }
+  .vb i { flex: 1; background: #2e2e35; border-radius: 3px 3px 1px 1px; display: block; }
+</style>
+</head>
+<body>
+<div class="m">
+  <div class="status"><span>7:02</span><svg width="58" height="12" viewBox="0 0 58 12" aria-hidden="true"><g fill="#edebe7"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="1" width="3" height="11" rx="1"/><rect x="33" y="1" width="21" height="10" rx="3" fill="none" stroke="#edebe7"/><rect x="35" y="3" width="12" height="6" rx="1.5"/><rect x="55" y="4" width="2" height="4" rx="1"/></g></svg></div>
+  <div class="body">
+    <div class="row between" style="align-items:flex-end">
+      <div><div class="eyebrow">Rafa · last 8 weeks</div><h1 style="margin-top:6px">Trends</h1></div>
+      <span class="badge mono">8 wk</span>
+    </div>
+
+    <div class="split">
+      <div><div class="eyebrow" style="font-size:9px">Weight vs target</div><b>78.4<small>kg</small></b><div class="mono" style="font-size:11px;color:var(--muted);margin-top:4px">+1.6kg from 76.8</div></div>
+      <div style="width:1px;flex:none;background:var(--line)"></div>
+      <div><div class="eyebrow" style="font-size:9px">Adherence streak</div><b style="color:var(--good)">18<small>d</small></b><div class="mono" style="font-size:11px;color:var(--muted);margin-top:4px">protein + deficit</div></div>
+    </div>
+
+    <div class="blk">
+      <div class="row between"><span class="t">Bench press · e1RM</span><span class="mono" style="font-size:16px;font-weight:600;color:var(--brand)">72.9</span></div>
+      <svg viewBox="0 0 330 120" style="width:100%;height:120px;margin-top:8px" aria-hidden="true">
+        <defs><linearGradient id="a" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff6b1a" stop-opacity=".28"/><stop offset="1" stop-color="#ff6b1a" stop-opacity="0"/></linearGradient></defs>
+        <g stroke="#28282e"><line x1="0" y1="20" x2="330" y2="20"/><line x1="0" y1="60" x2="330" y2="60"/><line x1="0" y1="100" x2="330" y2="100"/></g>
+        <path d="M6 98 L51 92 L97 86 L142 74 L188 70 L233 62 L279 62 L324 44 L324 120 L6 120Z" fill="url(#a)"/>
+        <polyline points="6,98 51,92 97,86 142,74 188,70 233,62 279,62 324,44" fill="none" stroke="#ff6b1a" stroke-width="2.5"/>
+        <circle cx="324" cy="44" r="4.5" fill="#ff6b1a"/>
+        
+      </svg>
+      <div class="ax"><span>2 Nov</span><span>23 Nov</span><span>14 Dec</span><span>22 Dec</span></div>
+      <div class="mono" style="font-size:10.5px;color:var(--faint);margin-top:8px">Epley, best set per session · 62.5 × 5 today</div>
+    </div>
+
+    <div class="blk">
+      <div class="row between"><span class="t">Weekly volume</span><span class="mono" style="font-size:12px;color:var(--muted)">11,840 kg last wk</span></div>
+      <div class="vb"><i style="height:62%"></i><i style="height:69%"></i><i style="height:73%"></i><i style="height:46%;opacity:.5"></i><i style="height:77%"></i><i style="height:83%"></i><i style="height:92%;background:var(--brand)"></i><i style="height:31%;background:repeating-linear-gradient(135deg,rgb(255 107 26 / .45) 0 4px,transparent 4px 8px);border:1px solid rgb(255 107 26 / .6)"></i></div>
+      <div class="ax"><span>2 Nov</span><span>deload</span><span>this wk</span></div>
+    </div>
+
+    <div class="blk" style="flex:1;min-height:0">
+      <div class="row between"><span class="t">Assault bike sprints</span><span class="mono" style="font-size:12px;color:var(--muted)">kcal / 30 s</span></div>
+      <div class="row" style="gap:6px;align-items:flex-end;height:84px;margin-top:12px">
+        <div style="flex:1;height:60%;background:rgb(255 107 26 / .5);border-radius:3px"></div>
+        <div style="flex:1;height:66%;background:rgb(255 107 26 / .58);border-radius:3px"></div>
+        <div style="flex:1;height:68%;background:rgb(255 107 26 / .66);border-radius:3px"></div>
+        <div style="flex:1;height:76%;background:rgb(255 107 26 / .74);border-radius:3px"></div>
+        <div style="flex:1;height:84%;background:rgb(255 107 26 / .84);border-radius:3px"></div>
+        <div style="flex:1;height:92%;background:var(--brand);border-radius:3px"></div>
+      </div>
+      <div class="ax"><span>11.6</span><span>6 key sessions</span><span style="color:var(--brand)">14.2</span></div>
+    </div>
+  </div>
+  <div class="tabbar"><span>Today</span><span>Log</span><span class="is-on">Trends</span><span>Program</span></div>
+</div>
+</body>
+</html>

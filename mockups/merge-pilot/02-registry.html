@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .tui { flex: 1; display: grid; grid-template-columns: 470px 1fr; gap: 14px; padding: 14px; min-height: 0; }
+  .box { border: 1px solid #34383d; border-radius: 4px; position: relative; padding: 18px 16px 14px; min-height: 0; }
+  .box.is-focus { border-color: var(--brand); }
+  .box > .lbl { position: absolute; top: -9px; left: 12px; background: var(--bg); padding: 0 8px; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .box.is-focus > .lbl { color: var(--brand); }
+  .hdr { display: flex; align-items: center; gap: 22px; padding: 12px 18px; border-bottom: 1px solid var(--line); background: #121417; }
+  .hdr .name { font-weight: 800; color: var(--brand); }
+  .stat b { color: var(--ink); font-weight: 700; }
+  .stat { color: var(--faint); }
+  .cap { display: grid; grid-template-columns: 1fr 44px 92px; gap: 8px; align-items: center; padding: 9px 10px; border-radius: 3px; }
+  .cap.is-sel { background: var(--brand); color: #19130a; }
+  .cap.is-sel .f, .cap.is-sel .m, .cap.is-sel .c, .cap.is-sel .g { color: #3a2a0c; }
+  .cap .calls { text-align: right; }
+  .cap small { display: block; font-size: 11px; color: var(--faint); line-height: 1.3; }
+  .mini { display: flex; gap: 2px; align-items: flex-end; height: 16px; justify-content: flex-end; }
+  .mini i { width: 6px; background: var(--good); border-radius: 1px; }
+  .mini i.first { background: var(--warn); }
+  .cap.is-sel .mini i { background: #3a2a0c; }
+  .right { display: grid; grid-template-rows: auto auto 1fr; gap: 14px; min-height: 0; }
+  .kv { display: grid; grid-template-columns: 110px 1fr; gap: 4px 12px; }
+  .kv dt { color: var(--faint); }
+  .step { display: grid; grid-template-columns: 26px 210px 1fr 70px; gap: 10px; padding: 6px 0; border-bottom: 1px dashed #26292d; }
+  .step:last-child { border-bottom: 0; }
+  .chart { display: flex; align-items: flex-end; gap: 18px; height: 132px; padding: 10px 6px 0; border-bottom: 1px solid #34383d; }
+  .col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+  .col i { width: 100%; max-width: 54px; display: block; border-radius: 2px 2px 0 0; background: repeating-linear-gradient(0deg, var(--good) 0 9px, transparent 9px 11px); }
+  .col i.first { background: repeating-linear-gradient(0deg, var(--warn) 0 9px, transparent 9px 11px); }
+  .col b { font-size: 12px; }
+  .xl { display: flex; gap: 18px; padding: 6px 6px 0; font-size: 11px; color: var(--faint); }
+  .xl span { flex: 1; text-align: center; }
+  .tt { width: 100%; border-collapse: collapse; }
+  .tt th { text-align: left; font-weight: 500; color: var(--faint); font-size: 11.5px; padding: 0 10px 6px 0; border-bottom: 1px solid #34383d; }
+  .tt td { padding: 7px 10px 7px 0; border-bottom: 1px dashed #26292d; white-space: nowrap; }
+  .tt tr:last-child td { border-bottom: 0; }
+  .keys { display: flex; gap: 22px; padding: 0 18px; height: 30px; align-items: center; border-top: 1px solid var(--line); background: #090a0b; font-size: 12px; color: var(--muted); }
+  .keys b { color: #19130a; background: var(--brand); padding: 0 5px; border-radius: 2px; margin-right: 6px; font-weight: 700; }
+  .big { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+</style>
+</head>
+<body>
+<div class="term">
+  <div class="tabs">
+    <div class="tabs__lights"><i></i><i></i><i></i></div>
+    <div class="tab"><b>merge-pilot</b><span class="f">python</span></div>
+    <div class="tab is-on"><b>registry</b><span class="f">python main.py registry --tui</span></div>
+  </div>
+  <div class="hdr">
+    <span class="name">CAPABILITY REGISTRY</span>
+    <span class="stat">org <b>northwind</b></span>
+    <span class="stat">capabilities <b>11</b></span>
+    <span class="stat">reuses <b>44</b></span>
+    <span class="stat">API calls saved <b class="g">287</b></span>
+    <span class="stat">match threshold <b>0.80</b></span>
+    <span class="stat" style="margin-left:auto">store <b>memory/agent.db</b> <span class="f">sqlite</span></span>
+  </div>
+  <div class="tui">
+    <div class="box is-focus">
+      <span class="lbl">capabilities  11</span>
+      <div class="cap f" style="padding-top:0;padding-bottom:4px;font-size:11.5px"><span>NAME</span><span class="calls">USED</span><span class="calls">FIRST/RPT</span></div>
+      <div class="cap"><div><span class="c">summarize_open_prs</span><small>open PRs grouped by state</small></div><span class="calls">19</span><span class="calls"><span class="y">9</span><span class="f">/</span><span class="g">2</span></span></div>
+      <div class="cap"><div><span class="c">flag_failing_ci</span><small>check runs on head SHA</small></div><span class="calls">11</span><span class="calls"><span class="y">12</span><span class="f">/</span><span class="g">4</span></span></div>
+      <div class="cap"><div><span class="c">ready_to_merge</span><small>approved and green</small></div><span class="calls">7</span><span class="calls"><span class="y">8</span><span class="f">/</span><span class="g">2</span></span></div>
+      <div class="cap is-sel"><div><span style="font-weight:800">label_stale_prs</span><small style="color:#4a3610">idle PRs get a label</small></div><span class="calls" style="font-weight:800">4</span><span class="calls" style="font-weight:800">14/3</span></div>
+      <div class="cap"><div><span class="c">request_missing_reviews</span><small>PRs with zero reviews</small></div><span class="calls">2</span><span class="calls"><span class="y">16</span><span class="f">/</span><span class="g">5</span></span></div>
+      <div class="cap"><div><span class="c">pr_review_digest</span><small>reviews per author, 7 days</small></div><span class="calls">2</span><span class="calls"><span class="y">11</span><span class="f">/</span><span class="g">3</span></span></div>
+      <div class="cap"><div><span class="c">ci_flake_report</span><small>checks that fail then pass</small></div><span class="calls">1</span><span class="calls"><span class="y">21</span><span class="f">/</span><span class="g">6</span></span></div>
+      <div class="cap"><div><span class="c">label_by_path</span><small>labels from changed folders</small></div><span class="calls">1</span><span class="calls"><span class="y">13</span><span class="f">/</span><span class="g">4</span></span></div>
+      <div class="cap"><div><span class="c">draft_older_than</span><small>drafts past N days</small></div><span class="calls">1</span><span class="calls"><span class="y">5</span><span class="f">/</span><span class="g">2</span></span></div>
+      <div class="cap"><div><span class="c">list_unlabelled_prs</span><small>PRs with no labels</small></div><span class="calls">1</span><span class="calls"><span class="y">4</span><span class="f">/</span><span class="f">-</span></span></div>
+      <div class="cap"><div><span class="c">list_labels_used</span><small>label usage counts</small></div><span class="calls">0</span><span class="calls"><span class="y">3</span><span class="f">/</span><span class="f">-</span></span></div>
+    </div>
+
+    <div class="right">
+      <div class="box">
+        <span class="lbl">label_stale_prs</span>
+        <div class="row" style="align-items:flex-start;gap:28px">
+          <dl class="kv" style="flex:1">
+            <dt>learned</dt><dd>23 Dec 14:31 <span class="f">from</span> <span class="m">"label every open PR with no activity in 14 days as stale, then..."</span></dd>
+            <dt>params</dt><dd><span class="c">days</span><span class="f">: int = 14</span><span style="margin-left:18px" class="c">label</span><span class="f">: str = "stale"</span><span style="margin-left:18px" class="c">repo</span><span class="f">: str</span></dd>
+            <dt>test</dt><dd><span class="g">passed</span> <span class="f">· dry run on storefront, 5/5 PRs matched, labels re-read</span></dd>
+          </dl>
+        </div>
+        <div style="margin-top:12px">
+          <div class="step f" style="font-size:11.5px;padding-top:0"><span>#</span><span>TOOL</span><span>WHAT IT DOES</span><span style="text-align:right">CALLS</span></div>
+          <div class="step"><span class="f">1</span><span class="c">list_pull_requests</span><span class="m">open PRs, updated_at comes back on the list</span><span style="text-align:right">1</span></div>
+          <div class="step"><span class="f">2</span><span class="br">filter</span><span class="m">keep PRs where now - updated_at ≥ days</span><span style="text-align:right" class="f">0</span></div>
+          <div class="step"><span class="f">3</span><span class="c">list_labels</span><span class="m">create_label only when the label is missing</span><span style="text-align:right">1</span></div>
+          <div class="step"><span class="f">4</span><span class="c">add_labels_to_issue</span><span class="m">once per matched PR</span><span style="text-align:right">n</span></div>
+          <div class="step" style="opacity:.55"><span class="f">-</span><span class="f" style="text-decoration:line-through">get_pull_request</span><span class="f">dropped after the first run: list data was enough</span><span style="text-align:right" class="f">-6</span></div>
+        </div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1.1fr 1fr;gap:14px">
+        <div class="box">
+          <span class="lbl">API calls per run</span>
+          <div class="chart">
+            <div class="col"><b class="y">14</b><i class="first" style="height:84%"></i></div>
+            <div class="col"><b class="g">3</b><i style="height:18%"></i></div>
+            <div class="col"><b class="g">4</b><i style="height:24%"></i></div>
+            <div class="col"><b class="g">3</b><i style="height:18%"></i></div>
+            <div class="col"><b class="g">3</b><i style="height:18%"></i></div>
+          </div>
+          <div class="xl"><span>first</span><span>run 2</span><span>run 3</span><span>run 4</span><span>run 5</span></div>
+        </div>
+        <div class="box">
+          <span class="lbl">effect</span>
+          <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px 18px">
+            <div><div class="f" style="font-size:11.5px">first run</div><div class="big y">14</div><div class="m" style="font-size:12px">calls · 6.4s</div></div>
+            <div><div class="f" style="font-size:11.5px">repeat (avg)</div><div class="big g">3.3</div><div class="m" style="font-size:12px">calls · 1.2s</div></div>
+            <div><div class="f" style="font-size:11.5px">planning step</div><div class="big">0</div><div class="m" style="font-size:12px">LLM calls on a hit</div></div>
+            <div><div class="f" style="font-size:11.5px">saved so far</div><div class="big g">43</div><div class="m" style="font-size:12px">GitHub API calls</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <span class="lbl">goals routed to this capability</span>
+        <table class="tt">
+          <thead><tr><th>WHEN</th><th>GOAL</th><th>REPO</th><th>MATCH</th><th>PARAMS</th><th style="text-align:right">CALLS</th></tr></thead>
+          <tbody>
+            <tr><td class="f">14:32</td><td>"mark prs that went quiet for 3 weeks as stale"</td><td class="m">checkout-api</td><td class="g">0.93</td><td class="m">days=21</td><td style="text-align:right" class="g">3</td></tr>
+            <tr><td class="f">13:10</td><td>"stale-label anything untouched since nov 20"</td><td class="m">admin-portal</td><td class="g">0.88</td><td class="m">days=33</td><td style="text-align:right" class="g">4</td></tr>
+            <tr><td class="f">11:42</td><td>"which PRs look abandoned? tag them"</td><td class="m">mobile-app</td><td class="g">0.84</td><td class="m">days=14</td><td style="text-align:right" class="g">3</td></tr>
+            <tr><td class="f">10:05</td><td>"close stale PRs older than 60 days"</td><td class="m">storefront</td><td class="r">0.71</td><td class="f">below 0.80, closes PRs</td><td style="text-align:right" class="y">planned fresh</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="keys"><span><b>↑↓</b>select</span><span><b>enter</b>run</span><span><b>t</b>re-test</span><span><b>p</b>edit params</span><span><b>/</b>search</span><span><b>d</b>retire</span><span style="margin-left:auto"><b>q</b>quit</span></div>
+</div>
+</body>
+</html>

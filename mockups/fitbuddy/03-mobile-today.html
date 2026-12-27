@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="mockup-size" content="390x844">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .m { height: 100vh; display: flex; flex-direction: column; }
+  .body { flex: 1; min-height: 0; padding: 6px 16px 12px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+  h1 { font-size: 32px; line-height: 1; letter-spacing: -0.03em; font-weight: 700; }
+  .blk { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  .nm { font-family: var(--font-display); text-transform: uppercase; font-weight: 700; font-size: 16px; }
+  .rx { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .s { display: grid; grid-template-columns: 48px 1fr 1fr 26px; align-items: center; padding: 8px 14px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 13px; }
+  .s .k { color: var(--faint); font-size: 11px; }
+  .box { width: 20px; height: 20px; border-radius: 5px; background: var(--good); display: grid; place-items: center; }
+  .box svg { width: 12px; height: 12px; stroke: #0d0d0f; stroke-width: 3; fill: none; }
+  .inp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 14px 0; border-top: 1px solid var(--line); }
+  .inp label { display: block; font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+  .inp div div { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-family: var(--mono); font-size: 20px; font-weight: 600; display: flex; justify-content: space-between; align-items: baseline; }
+  .inp div div small { font-size: 12px; color: var(--faint); font-weight: 400; }
+  .inp .focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+  .log { margin: 10px 14px 0; background: var(--brand); color: #0d0d0f; border-radius: 8px; text-align: center; padding: 12px; font-weight: 700; font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; font-size: 15px; }
+  .q { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; border-top: 1px solid var(--line); }
+  .q:first-child { border-top: 0; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-chk" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol></defs></svg>
+<div class="m">
+  <div class="status"><span>6:48</span><svg width="58" height="12" viewBox="0 0 58 12" aria-hidden="true"><g fill="#edebe7"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="1" width="3" height="11" rx="1"/><rect x="33" y="1" width="21" height="10" rx="3" fill="none" stroke="#edebe7"/><rect x="35" y="3" width="12" height="6" rx="1.5"/><rect x="55" y="4" width="2" height="4" rx="1"/></g></svg></div>
+  <div class="body">
+    <div class="row between" style="align-items:flex-end">
+      <div><div class="eyebrow">Tue 22 Dec · Block 2 · Wk 3/5</div><h1 style="margin-top:6px">Today</h1></div>
+      <div style="text-align:right"><div class="eyebrow">Streak</div><div class="mono" style="font-size:22px;font-weight:600;color:var(--good);line-height:1.1">18<span style="font-size:12px;color:var(--faint)">d</span></div></div>
+    </div>
+
+    <div class="blk" style="padding:11px 14px">
+      <div class="row between"><span class="nm" style="color:var(--brand)">Upper + neck</span><span class="mono" style="font-size:12px;color:var(--warn)">moderate</span></div>
+      <div class="row between rx" style="margin-top:6px"><span>5 of 13 sets</span><span>1,535 kg today</span></div>
+      <div class="bar" style="margin-top:6px"><i style="width:38%"></i></div>
+    </div>
+
+    <div class="blk" style="padding:10px 14px;display:flex;align-items:center;gap:12px;opacity:.8">
+      <span class="box"><svg><use href="#i-chk"/></svg></span>
+      <div style="flex:1"><div class="nm" style="font-size:14px">Bench press</div><div class="rx" style="font-size:11px">62.5 × 5, 5, 4 · e1RM 72.9</div></div>
+      <span class="badge badge--warn">1 missed</span>
+    </div>
+
+    <div class="blk" style="border-color:rgb(255 107 26 / .45);padding-bottom:12px">
+      <div style="padding:12px 14px 10px">
+        <div class="row between"><span class="nm" style="font-size:19px">Barbell row</span><span class="rx" style="color:var(--ink)">3 × 6</span></div>
+        <div class="row between" style="margin-top:4px"><span class="rx">last week 52.5 × 6, 6, 6</span><span class="badge badge--good mono">+2.5 kg</span></div>
+      </div>
+      <div class="s"><span class="k">SET 1</span><span>55 kg</span><span>6 reps</span><span class="box"><svg><use href="#i-chk"/></svg></span></div>
+      <div class="s"><span class="k">SET 2</span><span>55 kg</span><span>6 reps</span><span class="box"><svg><use href="#i-chk"/></svg></span></div>
+      <div class="inp">
+        <div><label>Set 3 · weight</label><div>55<small>kg</small></div></div>
+        <div><label>Reps</label><div class="focus"><span><span style="display:inline-block;width:2px;height:20px;background:var(--brand);vertical-align:-3px"></span></span><small>reps</small></div></div>
+      </div>
+      <div class="rx" style="font-size:11px;padding:7px 14px 0;color:var(--faint)">Reps are required. Enter 0 for a failed set.</div>
+      <div class="log">Log set 3</div>
+    </div>
+
+    <div class="blk" style="flex:1;min-height:0;overflow:hidden">
+      <div class="q"><div><div class="nm" style="font-size:14px">Overhead press</div><div class="rx" style="font-size:11px">2 × 6 @ 37.5 kg</div></div><span class="rx" style="color:var(--brand)">next</span></div>
+      <div class="q"><div><div class="nm" style="font-size:14px">Face pull</div><div class="rx" style="font-size:11px">2 × 15 @ 20 kg</div></div><span class="rx">queued</span></div>
+      <div class="q"><div><div class="nm" style="font-size:14px">Neck, 3 planes</div><div class="rx" style="font-size:11px">3 × 15 each</div></div><span class="rx">queued</span></div>
+      <div class="q"><div><div class="nm" style="font-size:14px;color:var(--good)">Cardio</div><div class="rx" style="font-size:11px">15 min · 128 to 148 bpm</div></div><span class="rx">queued</span></div>
+    </div>
+  </div>
+  <div class="tabbar"><span class="is-on">Today</span><span>Log</span><span>Trends</span><span>Program</span></div>
+</div>
+</body>
+</html>

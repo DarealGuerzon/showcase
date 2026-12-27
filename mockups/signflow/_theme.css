@@ -1,0 +1,64 @@
+/* SignFlow: ink-blue on cool paper. Public Sans for UI, JetBrains Mono for refs. */
+:root {
+  --font: 'Public Sans', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --sig: 'Mrs Saint Delafield', cursive;
+  --bg: #f2f4f8;
+  --surface-2: #f3f5f9;
+  --ink: #111a2f;
+  --muted: #566078;
+  --faint: #8a92a6;
+  --line: #e1e5ed;
+  --brand: #2346c6;
+  --brand-soft: #e6ebfb;
+  --good: #16784c;
+  --good-soft: #e1f3ea;
+  --warn: #b25c06;
+  --warn-soft: #fdf0de;
+  --bad: #c03a2b;
+  --bad-soft: #fce7e4;
+  --teal: #0c7480;
+  --teal-soft: #dff2f3;
+  --radius: 10px;
+  --hero-bg: #e8ecf5;
+  --hero-glow: #d6e0fb;
+}
+body { font-size: 13px; }
+.mono { font-family: var(--mono); font-size: 11px; letter-spacing: 0; }
+
+/* Navy sidebar */
+.side { background: #0d1630; border-color: #0d1630; color: #e6ebf7; padding: 18px 12px; }
+.side .nav { color: #a3adc8; gap: 11px; padding: 8px 10px; }
+.side .nav svg { width: 16px; height: 16px; flex: none; opacity: .85; }
+.side .nav.is-on { background: rgb(255 255 255 / 0.09); color: #fff; box-shadow: inset 2px 0 0 #7d97ff; }
+.side__logo { background: #fff; color: #2346c6; border-radius: 7px; }
+.side__group { color: #6d7898; }
+.side__foot { border-color: rgb(255 255 255 / 0.1); }
+.side .nav__count { color: #0d1630; background: #9fb3ff; border-radius: 999px; padding: 0 7px; font-weight: 700; font-size: 10.5px; line-height: 17px; }
+.side .nav__count--quiet { background: rgb(255 255 255 / 0.12); color: #c9d1e8; }
+
+.top { padding: 12px 28px; }
+.icon-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted); position: relative; background: #fff; }
+.icon-btn b { position: absolute; top: -4px; right: -4px; min-width: 16px; height: 16px; border-radius: 999px; background: var(--bad); color: #fff; font-size: 10px; display: grid; place-items: center; padding: 0 4px; }
+
+.badge--sig { background: var(--brand-soft); color: var(--brand); }
+.badge--teal { background: var(--teal-soft); color: var(--teal); }
+.ver { font-family: var(--mono); font-size: 10.5px; border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; color: var(--muted); background: #fff; }
+.age { font-family: var(--mono); font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; }
+.age--ok { background: var(--good-soft); color: var(--good); }
+.age--mid { background: var(--warn-soft); color: var(--warn); }
+.age--late { background: var(--bad-soft); color: var(--bad); }
+
+/* chain chips: one dot per approver */
+.chain { display: inline-flex; align-items: center; gap: 3px; }
+.chain i { width: 18px; height: 6px; border-radius: 3px; background: #dde2ec; display: block; }
+.chain i.d { background: var(--good); }
+.chain i.a { background: var(--brand); }
+.chain i.r { background: var(--bad); }
+
+.doc-ico { width: 30px; height: 36px; border-radius: 4px; background: #fff; border: 1px solid var(--line); position: relative; flex: none; display: grid; place-items: end center; padding-bottom: 4px; }
+.doc-ico::after { content: 'PDF'; font-size: 7.5px; font-weight: 700; color: #fff; background: var(--bad); border-radius: 2px; padding: 0 3px; }
+.tabs { display: flex; gap: 4px; }
+.tab { padding: 5px 10px; border-radius: 7px; font-weight: 600; color: var(--muted); font-size: 12px; }
+.tab.is-on { background: var(--ink); color: #fff; }
+.tab span { opacity: .6; margin-left: 4px; }

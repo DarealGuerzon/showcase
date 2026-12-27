@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .hero-row { display: grid; grid-template-columns: 1.1fr 1.1fr 0.9fr; gap: 14px; }
+  .clock { padding: 16px 18px; }
+  .big-time { font-family: var(--mono); font-size: 38px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; margin-top: 6px; }
+  .timer { padding: 16px 18px; border-color: #f1cf9f; background: linear-gradient(180deg, #fffaf2, #fff 60%); }
+  .timer .big-time { color: var(--amber); }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px rgb(201 106 6 / 0.18); display: inline-block; }
+  .tl { position: relative; margin: 4px 0 0 112px; }
+  .tl__hours { position: relative; height: 18px; }
+  .tl__hours span { position: absolute; transform: translateX(-50%); font-family: var(--mono); font-size: 10.5px; color: var(--faint); }
+  .tl__track { position: relative; height: 30px; border-radius: 5px; background: repeating-linear-gradient(90deg, var(--surface-2) 0 calc(100% / 14 - 1px), var(--line) calc(100% / 14 - 1px) calc(100% / 14)); margin-top: 8px; }
+  .tl__lbl { position: absolute; left: -112px; top: 7px; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .seg { position: absolute; top: 3px; bottom: 3px; border-radius: 4px; font-size: 10.5px; font-weight: 600; color: #fff; padding: 0 6px; display: flex; align-items: center; overflow: hidden; white-space: nowrap; }
+  .seg--work { background: var(--brand); }
+  .seg--break { background: repeating-linear-gradient(45deg, #c9d2de 0 4px, #dde3eb 4px 8px); color: var(--muted); }
+  .seg--task { background: #2b4a7a; }
+  .seg--run { background: var(--amber); }
+  .seg--plan { background: transparent; border: 1.5px dashed #a9b4c3; color: var(--faint); }
+  .now { position: absolute; top: 14px; bottom: -6px; width: 2px; background: var(--bad); }
+  .now::before { content: '3:41 PM'; position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: 10.5px; color: #fff; background: var(--bad); border-radius: 3px; padding: 0 4px; white-space: nowrap; }
+  .entries td, .entries th { padding: 8px 14px; }
+  .entries td { font-size: 12.5px; }
+  .entries td.mono { white-space: nowrap; }
+  .tl__hours span { white-space: nowrap; }
+  .entries tfoot td { background: var(--surface-2); font-weight: 600; border-top: 1px solid var(--line); }
+  .dl { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .dl:last-child { border-bottom: 0; }
+  .dl__date { width: 44px; flex: none; text-align: center; border: 1px solid var(--line); border-radius: 6px; padding: 3px 0; font-size: 10px; color: var(--faint); line-height: 1.2; }
+  .dl__date b { display: block; font-family: var(--mono); font-size: 15px; color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" data-on="Dashboard"></aside>
+  <script src="_side.js"></script>
+  <main class="main">
+    <div class="top">
+      <div class="crumbs">Dashboard</div>
+      <div class="input" style="margin-left:auto">Search tasks, projects, people</div>
+      <span class="clockpill"><i class="dot"></i>On the clock <b>5:56</b></span>
+    </div>
+    <div class="content">
+      <div class="page-title">
+        <div><h1>Good afternoon, Carla</h1><p>Tuesday, 15 December 2026 · payroll window 11-24 is open</p></div>
+        <div class="row"><span class="badge">Daily target 8h</span><span class="btn">My time</span><span class="btn">Add task</span></div>
+      </div>
+
+      <div class="hero-row">
+        <div class="card clock">
+          <div class="row between"><span class="label">Work session</span><span class="badge badge--good"><i class="dot"></i>Clocked in 8:52 AM</span></div>
+          <div class="big-time">05:56:12</div>
+          <div class="muted" style="font-size:12px">worked today · 53 min break not counted</div>
+          <div class="bar" style="margin-top:12px;height:8px"><i style="width:74%;background:var(--brand)"></i></div>
+          <div class="row between faint" style="font-size:11px;margin-top:5px"><span>74% of 8h</span><span>2h 04m to go</span></div>
+          <div class="row" style="margin-top:14px"><span class="btn">Start break</span><span class="btn btn--teal">Clock out</span></div>
+          <div class="faint" style="font-size:11.5px;margin-top:8px">Clocking out also stops your running timer.</div>
+        </div>
+        <div class="card timer">
+          <div class="row between"><span class="label" style="color:var(--amber)"><span class="pulse" style="margin-right:8px"></span>Timer running</span><span class="faint mono">since 2:28 PM</span></div>
+          <div class="big-time">01:12:34</div>
+          <div style="font-weight:600;font-size:14px;margin-top:4px">March ad copy variations</div>
+          <div class="muted" style="font-size:12px">Harbor Coffee · Paid social · due Fri</div>
+          <div class="row" style="margin-top:14px"><span class="btn btn--amber">Stop timer</span><span class="btn">Switch task</span><span class="btn">Add note</span></div>
+          <div class="faint" style="font-size:11.5px;margin-top:8px">Starting another timer stops this one at the same second.</div>
+        </div>
+        <div class="card" style="padding:16px 18px;display:flex;flex-direction:column">
+          <div class="row between"><span class="label">End-of-day report</span><span class="badge">Draft</span></div>
+          <div class="stack" style="margin-top:12px;font-size:12.5px">
+            <div class="row between"><span class="muted">Tasks worked</span><b class="num">5</b></div>
+            <div class="row between"><span class="muted">Task time</span><b class="num">5h 52m</b></div>
+            <div class="row between"><span class="muted">Untracked</span><b class="num">4m</b></div>
+            <div class="row between"><span class="muted">Goes to</span><span>Your team lead</span></div>
+          </div>
+          <div class="row" style="margin-top:auto;padding-top:14px"><span class="btn btn--teal">Send report</span><span class="faint" style="font-size:11px">2 of 3 sends left today</span></div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:14px 18px 16px">
+        <div class="row between"><span style="font-weight:600">Today's timeline</span><span class="row" style="gap:14px;font-size:11.5px" class="muted"><span class="row" style="gap:5px"><i style="width:10px;height:10px;border-radius:2px;background:var(--brand)"></i>Work</span><span class="row" style="gap:5px"><i style="width:10px;height:10px;border-radius:2px;background:#cdd5e0"></i>Break</span><span class="row" style="gap:5px"><i style="width:10px;height:10px;border-radius:2px;background:#2b4a7a"></i>Task timer</span><span class="row" style="gap:5px"><i style="width:10px;height:10px;border-radius:2px;background:var(--amber)"></i>Running</span></span></div>
+        <div class="tl">
+          <div class="tl__hours" id="hours"></div>
+          <div class="tl__track"><span class="tl__lbl">Session</span>
+            <span class="seg seg--work" style="left:13.33%;width:22.98%">8:52 AM to 12:05 PM</span>
+            <span class="seg seg--break" style="left:36.31%;width:6.31%">Break</span>
+            <span class="seg seg--work" style="left:42.62%;width:19.4%">12:58 PM to now</span>
+            <span class="seg seg--plan" style="left:62.02%;width:16.55%">shift ends 6:00 PM</span>
+          </div>
+          <div class="tl__track"><span class="tl__lbl">Task timers</span>
+            <span class="seg seg--task" style="left:13.69%;width:5.36%">Inbox</span>
+            <span class="seg seg--task" style="left:19.05%;width:11.9%;background:#36598f">SEO report</span>
+            <span class="seg seg--task" style="left:30.95%;width:5.36%;background:#4a6aa0">Call prep</span>
+            <span class="seg seg--task" style="left:42.62%;width:10.71%">Landing page QA</span>
+            <span class="seg seg--run" style="left:53.33%;width:8.69%">Ad copy</span>
+          </div>
+          <div class="now" style="left:62.02%"></div>
+        </div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1.65fr 1fr;flex:1;min-height:0">
+        <div class="card" style="overflow:hidden">
+          <table class="table entries">
+            <thead><tr><th>Task</th><th>Project</th><th>Start</th><th>End</th><th style="text-align:right">Duration</th><th>Source</th></tr></thead>
+            <tbody>
+              <tr><td><b>March ad copy variations</b></td><td class="muted">Harbor Coffee</td><td class="mono">2:28 PM</td><td><span class="badge badge--amber"><span class="pulse" style="width:6px;height:6px;box-shadow:none"></span>running</span></td><td class="mono" style="text-align:right">1h 12m</td><td class="muted">Timer</td></tr>
+              <tr><td><b>Landing page QA, spring promo</b></td><td class="muted">Lumen Optical</td><td class="mono">12:58 PM</td><td class="mono">2:28 PM</td><td class="mono" style="text-align:right">1h 30m</td><td class="muted">Timer</td></tr>
+              <tr><td><b>Client call prep</b></td><td class="muted">Harbor Coffee</td><td class="mono">11:20 AM</td><td class="mono">12:05 PM</td><td class="mono" style="text-align:right">45m</td><td><span class="badge badge--brand">Corrected by HR</span></td></tr>
+              <tr><td><b>Monthly SEO report</b></td><td class="muted">Northwind Dental</td><td class="mono">9:40 AM</td><td class="mono">11:20 AM</td><td class="mono" style="text-align:right">1h 40m</td><td class="muted">Timer</td></tr>
+              <tr><td><b>Inbox and standup notes</b></td><td class="muted">Internal</td><td class="mono">8:55 AM</td><td class="mono">9:40 AM</td><td class="mono" style="text-align:right">45m</td><td class="muted">Timer</td></tr>
+            </tbody>
+            <tfoot><tr><td colspan="4">Today · 5 entries · no overlaps</td><td class="mono" style="text-align:right">5h 52m</td><td class="muted" style="font-weight:500;white-space:nowrap">of 5h 56m</td></tr></tfoot>
+          </table>
+        </div>
+        <div class="card card__body" style="padding:12px 16px;overflow:hidden">
+          <div class="row between"><span style="font-weight:600">My deadlines</span><span class="faint" style="font-size:11.5px">7 open tasks</span></div>
+          <div class="dl"><div class="dl__date">DEC<b>15</b></div><div><div style="font-weight:600">Ad spend recap, week 50</div><div class="faint" style="font-size:11.5px">Harbor Coffee · due 5:00 PM today</div></div><span class="badge badge--warn" style="margin-left:auto">Today</span></div>
+          <div class="dl"><div class="dl__date">DEC<b>18</b></div><div><div style="font-weight:600">March ad copy variations</div><div class="faint" style="font-size:11.5px">Harbor Coffee · 3h 05m logged</div></div><span class="badge" style="margin-left:auto">Fri</span></div>
+          <div class="dl"><div class="dl__date">DEC<b>22</b></div><div><div style="font-weight:600">Q1 content calendar draft</div><div class="faint" style="font-size:11.5px">Lumen Optical · assigned by Rhea Santos</div></div><span class="badge" style="margin-left:auto">Tue</span></div>
+          <div style="margin-top:10px;padding:10px 12px;border-radius:6px;background:var(--brand-soft);font-size:12px;line-height:1.45">
+            <b style="color:var(--brand)">Correction approved</b> <span class="faint mono" style="font-size:11px">10:14 AM</span><br>
+            <span class="muted">Client call prep now ends 12:05 PM, not 12:30 PM, so it no longer overlaps your break. Approved by Rhea Santos, time manager.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+  // Hour ticks 7 AM to 9 PM across the timeline
+  document.getElementById('hours').innerHTML = Array.from({ length: 15 }, (_, k) => {
+    const h = 7 + k, lbl = h === 12 ? '12 PM' : h > 12 ? (h - 12) + ' PM' : h + ' AM'
+    return `<span style="left:${(k / 14) * 100}%">${k % 2 ? '' : lbl}</span>`
+  }).join('')
+</script>
+</body>
+</html>

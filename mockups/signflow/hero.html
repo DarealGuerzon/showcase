@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .browser { left: 60px; top: 70px; width: 1160px; }
+  .steps { margin-top: 14px; }
+  .step { display: grid; grid-template-columns: 24px 1fr auto; gap: 10px; align-items: start; position: relative; padding-bottom: 14px; }
+  .step::before { content: ''; position: absolute; left: 11px; top: 24px; bottom: 0; width: 2px; background: var(--line); }
+  .step.done::before { background: var(--good); }
+  .step:last-child { padding-bottom: 0; }
+  .step:last-child::before { display: none; }
+  .knob { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; background: var(--surface-2); color: var(--faint); border: 1.5px solid var(--line); z-index: 1; }
+  .done .knob { background: var(--good); border-color: var(--good); color: #fff; }
+  .act .knob { background: #fff; border-color: var(--brand); color: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); }
+  .step b { display: block; font-size: 13px; }
+  .step small { color: var(--muted); font-size: 11.5px; }
+  .toast { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 14px 16px; background: #111a2f; color: #e6ebf7; border-color: #111a2f; }
+  .toast .avatar { width: 34px; height: 34px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="browser">
+    <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">approvals.example.com/documents/SF-2026-0418</span></div>
+    <img src="../../public/images/projects/signflow/02-document.jpg" alt="">
+  </div>
+
+  <!-- Signature decision: multi-approver chain that advances in realtime -->
+  <div class="float" style="right:44px; top:420px; width:350px; padding:18px 20px">
+    <div class="row between"><span style="font-weight:700;font-size:15px">Approval chain</span><span class="badge badge--teal">Sequential</span></div>
+    <div class="muted" style="font-size:12px;margin-top:2px">Service agreement, facilities FY2027 · <span class="mono">v3</span></div>
+    <div class="steps">
+      <div class="step done"><span class="knob">&#10003;</span><div><b>Jerome Castillo</b><small>Operations · submitted 27 Nov</small></div><span class="badge badge--good">Submitted</span></div>
+      <div class="step done"><span class="knob">&#10003;</span><div><b>Liza Ramos</b><small>Head of Operations · 2 Dec</small></div><span class="badge badge--good">Approved</span></div>
+      <div class="step done"><span class="knob">&#10003;</span><div><b>Paolo Mendoza</b><small>Legal · signed 9 Dec</small></div><span class="badge badge--good">Signed</span></div>
+      <div class="step act"><span class="knob">4</span><div><b>Andrea Villanueva</b><small>Finance · signature placed on p3</small></div><span class="badge badge--sig"><i class="dot"></i>Signing</span></div>
+      <div class="step"><span class="knob">5</span><div><b>Contractor signatory</b><small>External · one-time email link</small></div><span class="badge">Waiting</span></div>
+    </div>
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:11.5px" class="muted"><span>25 RLS policies scope who sees it</span><span class="mono">0 of 5 skipped</span></div>
+  </div>
+
+  <div class="float toast" style="left:24px; bottom:60px; width:410px">
+    <span class="avatar" style="background:#3b7d6e">LR</span>
+    <div>
+      <div class="row between"><b style="color:#fff">It's your turn to sign</b><span class="mono" style="color:#8d97b3">just now</span></div>
+      <div style="font-size:12.5px;color:#b8c1da;margin-top:2px">Liza Ramos approved <b style="color:#fff">Capex request, warehouse racking</b>. Your inbox updated without a refresh.</div>
+      <div class="row" style="margin-top:10px;gap:8px"><span class="btn btn--primary" style="padding:5px 10px">Open document</span><span class="btn" style="padding:5px 10px;background:transparent;color:#c9d1e8;border-color:#2c3756">Later</span><span style="margin-left:auto;font-size:11px;color:#6fd3a0;display:inline-flex;align-items:center;gap:5px"><i class="dot"></i>Realtime</span></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

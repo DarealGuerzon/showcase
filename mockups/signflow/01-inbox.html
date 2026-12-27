@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .table td { padding: 9px 12px; white-space: nowrap; }
+  .table th { padding: 9px 12px !important; }
+  .chain i { width: 13px !important; }
+  .table th { padding: 9px 14px; }
+  .doc { display: flex; gap: 10px; align-items: center; }
+  .doc b { font-weight: 600; display: block; white-space: nowrap; }
+  .feed { display: flex; flex-direction: column; }
+  .feed > div { display: flex; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  .feed > div:last-child { border-bottom: 0; }
+  .feed .avatar { width: 26px; height: 26px; font-size: 10px; }
+  .feed p { font-size: 12.5px; line-height: 1.4; }
+  .feed .faint { font-size: 11px; }
+  .live { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--good); }
+  .live i { width: 7px; height: 7px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 3px var(--good-soft); }
+  .kpi { padding: 14px 16px; }
+  .kpi__value { font-size: 25px; }
+  .kpi__label { font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="side__brand"><span class="side__logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 17c3-1 4-8 7-8s1 7 4 7 3-3 5-4"/></svg></span>SignFlow</div>
+    <div class="nav is-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6H3v-6z"/></svg>My Inbox <span class="nav__count">7</span></div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>All Documents</div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Submit Document</div>
+    <div class="side__group">Records</div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>Repository</div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Notifications <span class="nav__count nav__count--quiet">3</span></div>
+    <div class="side__group">Admin</div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>Approval Matrix</div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a6 6 0 0 0-4-5.6"/></svg>User Management</div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V5l8-2v18M12 9h8v12M8 8v1M8 12v1M8 16v1M16 13v1M16 17v1"/></svg>Departments</div>
+    <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics</div>
+    <div class="side__foot">
+      <span class="avatar" style="background:#d4893a">AV</span>
+      <div style="min-width:0"><div style="font-weight:600">Andrea Villanueva</div><div style="font-size:11px;color:#8d97b3">Finance · Approver</div></div>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <div class="crumbs">Workspace / <span style="color:var(--ink);font-weight:600">Dashboard</span></div>
+      <div class="input" style="margin-left:auto;min-width:300px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search documents, refs, people...<span class="mono" style="margin-left:auto;border:1px solid var(--line);border-radius:4px;padding:0 4px">/</span></div>
+      <span class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b>3</b></span>
+      <span class="btn btn--primary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>Submit document</span>
+    </div>
+    <div class="content">
+      <div class="page-title">
+        <div><h1>Good morning, Andrea</h1><p>7 documents are waiting on your approval. 2 have been open longer than 14 days.</p></div>
+        <div class="row"><span class="live"><i></i>Live updates on</span><span class="btn">Wednesday, 16 December</span></div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:repeat(5,1fr);gap:14px">
+        <div class="card kpi" style="background:var(--ink);border-color:var(--ink);color:#fff"><div class="kpi__label" style="color:#a9b3cc">Waiting on me</div><div class="kpi__value">7</div><div class="kpi__delta" style="color:#9fb3ff">3 need a signature</div></div>
+        <div class="card kpi"><div class="kpi__label">Overdue, over 14 days</div><div class="kpi__value" style="color:var(--bad)">2</div><div class="kpi__delta" style="color:var(--bad)">Oldest: 19 days</div></div>
+        <div class="card kpi"><div class="kpi__label">Approved this month</div><div class="kpi__value">38</div><div class="kpi__delta">+11 vs November</div></div>
+        <div class="card kpi"><div class="kpi__label">Median turnaround</div><div class="kpi__value">2.4<span style="font-size:15px;color:var(--muted);font-weight:600"> days</span></div><div class="kpi__delta">down from 6.1 on paper</div></div>
+        <div class="card kpi"><div class="kpi__label">Returned for revision</div><div class="kpi__value">4</div><div class="kpi__delta" style="color:var(--muted)">2 resubmitted today</div></div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1fr 316px;flex:1;min-height:0">
+        <div class="card" style="overflow:hidden;display:flex;flex-direction:column">
+          <div class="card__head" style="padding:10px 14px">
+            <div class="tabs"><span class="tab is-on">Waiting on me<span>7</span></span><span class="tab">Submitted by me<span>12</span></span><span class="tab">Watching<span>5</span></span><span class="tab">Completed<span>214</span></span></div>
+            <div class="row" style="font-weight:500"><span class="btn">Department: All</span><span class="btn">Sort: Oldest first</span></div>
+          </div>
+          <table class="table">
+            <thead><tr><th>Document</th><th>Submitted by</th><th>Chain</th><th>Status and age</th></tr></thead>
+            <tbody>
+              <tr><td><div class="doc"><span class="doc-ico"></span><div><b>Service agreement, facilities maintenance FY2027</b><span class="mono faint">SF-2026-0418</span> <span class="ver">v3</span> <span class="faint" style="font-size:11.5px">· Operations</span></div></div></td><td><div class="row"><span class="avatar" style="width:22px;height:22px;font-size:9px;background:#3b7d6e">JC</span>Jerome Castillo</div></td><td><span class="chain"><i class="d"></i><i class="d"></i><i class="d"></i><i class="a"></i><i></i></span><div class="faint" style="font-size:11px">Step 4 of 5</div></td><td><span class="badge badge--sig"><i class="dot"></i>For Signature</span> <span class="age age--late">19d</span></td></tr>
+              <tr><td><div class="doc"><span class="doc-ico"></span><div><b>Capex request, warehouse racking phase 2</b><span class="mono faint">SF-2026-0431</span> <span class="ver">v2</span> <span class="faint" style="font-size:11.5px">· Logistics</span></div></div></td><td><div class="row"><span class="avatar" style="width:22px;height:22px;font-size:9px;background:#8a5bb0">RB</span>Rhea Bautista</div></td><td><span class="chain"><i class="d"></i><i class="d"></i><i class="a"></i><i></i></span><div class="faint" style="font-size:11px">Step 3 of 4</div></td><td><span class="badge badge--warn"><i class="dot"></i>For Review</span> <span class="age age--late">15d</span></td></tr>
+              <tr><td><div class="doc"><span class="doc-ico"></span><div><b>Vendor accreditation, Northpoint Paper Supply</b><span class="mono faint">SF-2026-0447</span> <span class="ver">v1</span> <span class="faint" style="font-size:11.5px">· Procurement</span></div></div></td><td><div class="row"><span class="avatar" style="width:22px;height:22px;font-size:9px;background:#c2563d">KM</span>Karlo Medina</div></td><td><span class="chain"><i class="d"></i><i class="a"></i><i></i></span><div class="faint" style="font-size:11px">Step 2 of 3</div></td><td><span class="badge badge--warn"><i class="dot"></i>For Review</span> <span class="age age--mid">9d</span></td></tr>
+              <tr><td><div class="doc"><span class="doc-ico"></span><div><b>Q1 2027 marketing budget reallocation</b><span class="mono faint">SF-2026-0452</span> <span class="ver">v4</span> <span class="faint" style="font-size:11.5px">· Marketing</span></div></div></td><td><div class="row"><span class="avatar" style="width:22px;height:22px;font-size:9px;background:#2f6fb3">TS</span>Trisha Sison</div></td><td><span class="chain"><i class="d"></i><i class="d"></i><i class="a"></i></span><div class="faint" style="font-size:11px">Step 3 of 3</div></td><td><span class="badge badge--sig"><i class="dot"></i>For Signature</span> <span class="age age--mid">8d</span></td></tr>
+              <tr><td><div class="doc"><span class="doc-ico"></span><div><b>Employee reimbursement policy revision</b><span class="mono faint">SF-2026-0460</span> <span class="ver">v2</span> <span class="faint" style="font-size:11.5px">· Human Resources</span></div></div></td><td><div class="row"><span class="avatar" style="width:22px;height:22px;font-size:9px;background:#a3742a">PG</span>Pia Gonzales</div></td><td><span class="chain"><i class="d"></i><i class="r"></i><i></i><i></i></span><div class="faint" style="font-size:11px">Resubmitted</div></td><td><span class="badge badge--warn"><i class="dot"></i>For Review</span> <span class="age age--ok">5d</span></td></tr>
+              <tr><td><div class="doc"><span class="doc-ico"></span><div><b>Software subscription renewal, design tools</b><span class="mono faint">SF-2026-0466</span> <span class="ver">v1</span> <span class="faint" style="font-size:11.5px">· IT</span></div></div></td><td><div class="row"><span class="avatar" style="width:22px;height:22px;font-size:9px;background:#4a5a7a">NL</span>Nico Lim</div></td><td><span class="chain"><i class="d"></i><i class="a"></i></span><div class="faint" style="font-size:11px">Step 2 of 2</div></td><td><span class="badge badge--sig"><i class="dot"></i>For Signature</span> <span class="age age--ok">3d</span></td></tr>
+              <tr><td><div class="doc"><span class="doc-ico"></span><div><b>Petty cash replenishment, Cebu branch</b><span class="mono faint">SF-2026-0471</span> <span class="ver">v1</span> <span class="faint" style="font-size:11.5px">· Finance</span></div></div></td><td><div class="row"><span class="avatar" style="width:22px;height:22px;font-size:9px;background:#3b7d6e">AD</span>Aldrin Dela Cruz</div></td><td><span class="chain"><i class="a"></i><i></i></span><div class="faint" style="font-size:11px">Step 1 of 2</div></td><td><span class="badge badge--warn"><i class="dot"></i>For Review</span> <span class="age age--ok">1d</span></td></tr>
+              <tr><td><div class="doc"><span class="doc-ico"></span><div><b>NDA, Lakeside Events partnership</b><span class="mono faint">SF-2026-0474</span> <span class="ver">v1</span> <span class="faint" style="font-size:11.5px">· Legal</span></div></div></td><td><div class="row"><span class="avatar" style="width:22px;height:22px;font-size:9px;background:#c2563d">PM</span>Paolo Mendoza</div></td><td><span class="chain"><i class="d"></i><i class="a"></i><i></i></span><div class="faint" style="font-size:11px">Step 2 of 3</div></td><td><span class="badge badge--warn"><i class="dot"></i>For Review</span> <span class="age age--ok">0d</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid" style="grid-template-rows:1fr auto;gap:16px;min-height:0">
+          <div class="card" style="overflow:hidden">
+            <div class="card__head">Activity <span class="live"><i></i>Realtime</span></div>
+            <div class="feed">
+              <div><span class="avatar" style="background:#3b7d6e">LR</span><div><p><b>Liza Ramos</b> approved <b>Capex request, warehouse racking</b>. It moved to you.</p><span class="faint">Just now · step 2 of 4</span></div></div>
+              <div><span class="avatar" style="background:#c2563d">PM</span><div><p><b>Paolo Mendoza</b> returned <b>Reimbursement policy</b> with a note: "Update clause 4.2."</p><span class="faint">18 min ago</span></div></div>
+              <div><span class="avatar" style="background:#2f6fb3">TS</span><div><p><b>Trisha Sison</b> resubmitted <b>Q1 marketing budget</b> as v4.</p><span class="faint">42 min ago</span></div></div>
+              <div><span class="avatar" style="background:#0c7480">EX</span><div><p><b>External signer</b> opened the signing link for <b>NDA, Lakeside Events</b>.</p><span class="faint">1 h ago · link expires in 6 days</span></div></div>
+              <div style="background:var(--surface-2);font-size:11px;color:var(--muted)">Pushed over a realtime channel, no refresh needed.</div>
+            </div>
+          </div>
+          <div class="card card__body">
+            <div class="row between" style="font-weight:600;margin-bottom:10px"><span>Open by department</span><span class="faint" style="font-weight:500;font-size:11px">43 in flight</span></div>
+            <div class="stack" style="font-size:12px">
+              <div><div class="row between"><span>Operations</span><span class="num muted">12</span></div><div class="bar"><i style="width:86%"></i></div></div>
+              <div><div class="row between"><span>Finance</span><span class="num muted">10</span></div><div class="bar"><i style="width:71%"></i></div></div>
+              <div><div class="row between"><span>Procurement</span><span class="num muted">9</span></div><div class="bar"><i style="width:64%"></i></div></div>
+              <div><div class="row between"><span>Human Resources</span><span class="num muted">7</span></div><div class="bar"><i style="width:50%"></i></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

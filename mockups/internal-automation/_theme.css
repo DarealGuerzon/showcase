@@ -1,0 +1,55 @@
+/* Ops Automation: graphite dark console, mint for the cron identity, amber for people. Geist + Geist Mono. */
+:root {
+  --font: 'Geist', system-ui, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, monospace;
+  --bg: #0d1011;
+  --surface: #14191a;
+  --surface-2: #1a2021;
+  --ink: #e4ebe8;
+  --muted: #95a39e;
+  --faint: #67746f;
+  --line: #242c2d;
+  --brand: #4cc38a;
+  --brand-soft: rgb(76 195 138 / 0.12);
+  --good: #4cc38a;
+  --good-soft: rgb(76 195 138 / 0.12);
+  --warn: #e0a84a;
+  --warn-soft: rgb(224 168 74 / 0.13);
+  --bad: #ef6f5e;
+  --bad-soft: rgb(239 111 94 / 0.13);
+  --sky: #7ab0f0;
+  --sky-soft: rgb(122 176 240 / 0.13);
+  --radius: 8px;
+  --shadow: none;
+  --hero-bg: #0b0e0f;
+  --hero-glow: #16302a;
+  --hero-grid: rgb(228 235 232 / 0.04);
+}
+body { font-size: 12.5px; }
+.mono, .m { font-family: var(--mono); font-size: 11.5px; letter-spacing: -0.01em; }
+.side { background: #0a0d0e; border-color: var(--line); padding: 16px 12px; }
+.side__brand { font-size: 14px; }
+.side__logo { background: var(--brand); color: #07130d; border-radius: 6px; width: 26px; height: 26px; }
+.nav { padding: 7px 10px; gap: 10px; }
+.nav svg { width: 15px; height: 15px; flex: none; opacity: .8; }
+.nav.is-on { background: var(--surface-2); color: var(--ink); box-shadow: inset 2px 0 0 var(--brand); }
+.side__group { font-size: 10.5px; padding: 12px 10px 5px; }
+.top { background: var(--bg); padding: 12px 24px; }
+.content { padding: 18px 24px; gap: 14px; }
+.card { background: var(--surface); }
+.card__head { padding: 11px 14px; font-size: 13px; }
+.card__body { padding: 14px; }
+.table th { background: #12171800; padding: 8px 12px; font-size: 10.5px; color: var(--faint); }
+.table td { padding: 8px 12px; }
+.btn { background: var(--surface); color: var(--ink); border-color: #2d3637; }
+.btn--primary { background: var(--brand); border-color: var(--brand); color: #07130d; }
+.input { background: var(--surface); border-color: #2d3637; }
+.kpi { padding: 13px 15px; }
+.kpi__label { font-size: 11.5px; }
+.kpi__value { font-size: 24px; font-weight: 600; }
+.kpi__delta { font-size: 11.5px; }
+.badge { border-radius: 5px; background: var(--surface-2); }
+.badge--sky { background: var(--sky-soft); color: var(--sky); }
+.id { display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 10.5px; padding: 1px 6px; border-radius: 4px; border: 1px solid; }
+.id--cron { color: var(--brand); border-color: rgb(76 195 138 / .35); }
+.id--user { color: var(--warn); border-color: rgb(224 168 74 / .35); }

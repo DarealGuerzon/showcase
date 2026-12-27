@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="_theme.css">
+<style>
+  .shell { display: flex; flex-direction: column; height: 100vh; }
+  .content { padding: 16px 22px; gap: 14px; }
+  .table td { padding: 7px 12px; white-space: nowrap; }
+  .m { font-family: var(--mono); font-size: 11px; }
+  .st { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 11.5px; }
+  .st i { width: 8px; height: 8px; border-radius: 50%; }
+  .org { font-family: var(--mono); font-size: 10.5px; padding: 1px 6px; border-radius: 3px; }
+  .org--snap { background: #eef0f3; color: #3c4650; }
+  .org--live { background: var(--good-soft); color: var(--good); }
+  .ledger td { padding: 6px 12px; white-space: normal; }
+  .ledger td.m { white-space: nowrap; }
+  .meter { height: 10px; background: #ecebe5; border-radius: 2px; position: relative; overflow: hidden; }
+  .meter i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--warn); }
+  .mail { font-size: 11.5px; }
+  .mail .r { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  .mail .r:last-child { border-bottom: 0; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="chrome">
+    <div class="logo"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 19V11M12 19V5M19 19v-5"/></svg></i>Ad Reports</div>
+    <div class="ptabs">
+      <span>Clients</span>
+      <span>Budget health</span>
+      <span>Spend tracker</span>
+      <span>KPI tracker</span>
+      <span>Change history</span>
+      <span class="on">System status</span>
+    </div>
+    <div class="row" style="margin-left:auto;gap:10px">
+      <span class="fresh"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Internal · <b>PIN session</b></span>
+      <span class="avatar" style="background:#8a5a2b;width:26px;height:26px;font-size:10px">MS</span>
+    </div>
+  </div>
+  <div class="content">
+    <div class="page-title">
+      <div><h1 style="font-size:21px">System status</h1><p>Data pulls, paid AI spend and the snapshot cache. Not visible in client views.</p></div>
+      <div class="row"><span class="badge badge--warn"><i class="dot"></i>2 issues, bundled into today's digest</span><span class="mono faint" style="font-size:11px">Tue 22 Dec · 10:14</span></div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:12px">
+      <div class="card kpi"><div class="kpi__label muted">Requests per report page load</div><div class="kpi__value num">6 <span style="font-size:13px;color:var(--faint);font-weight:500;text-decoration:line-through">20</span></div><div class="kpi__delta up">Served from snapshots first</div></div>
+      <div class="card kpi"><div class="kpi__label muted">Snapshot hit rate, 7 days</div><div class="kpi__value num">93.8%</div><div class="kpi__delta up">+2.1 pts vs last week</div></div>
+      <div class="card kpi"><div class="kpi__label muted">Data pulls, last 24 h</div><div class="kpi__value num">1,412 <span style="font-size:13px;color:var(--bad);font-weight:600">9 failed</span></div><div class="kpi__delta muted">Failed reads kept the stored figures</div></div>
+      <div class="card kpi"><div class="kpi__label muted">Paid AI spend, December</div><div class="kpi__value num">$146.20 <span style="font-size:13px;color:var(--faint);font-weight:500">/ $150</span></div><div class="meter" style="margin-top:7px"><i style="width:97.5%"></i></div></div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1fr 450px;gap:14px">
+      <div class="card" style="overflow:hidden">
+        <div class="card__head">Data pulls by platform <span class="faint" style="font-weight:400;font-size:11.5px">each source has its own auth model, one output contract</span></div>
+        <table class="table">
+          <thead><tr><th>Source</th><th>Auth</th><th>Last pull</th><th style="text-align:right">Accounts ok</th><th style="text-align:right">p95</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill"><i class="sw" style="background:var(--g)"></i>Google Ads</span></td><td class="muted">OAuth + developer token</td><td class="m">10:05</td><td class="num" style="text-align:right">11 / 11</td><td class="m" style="text-align:right">1.8 s</td><td><span class="st" style="color:var(--good)"><i style="background:var(--good)"></i>Healthy</span></td></tr>
+            <tr><td><span class="pill"><i class="sw" style="background:var(--m)"></i>Meta</span></td><td class="muted">System user token</td><td class="m">10:05</td><td class="num" style="text-align:right">8 / 8</td><td class="m" style="text-align:right">2.4 s</td><td><span class="st" style="color:var(--good)"><i style="background:var(--good)"></i>Healthy</span></td></tr>
+            <tr style="background:#fffaf0"><td><span class="pill"><i class="sw" style="background:var(--l)"></i>LinkedIn</span></td><td class="muted">OAuth, 60-day refresh</td><td class="m">10:06</td><td class="num" style="text-align:right;color:var(--warn);font-weight:600">3 / 5</td><td class="m" style="text-align:right">4.1 s</td><td><span class="st" style="color:var(--warn)"><i style="background:var(--warn)"></i>Partial read, stored figures kept</span></td></tr>
+            <tr style="background:#fff6f4"><td><span class="pill"><i class="sw" style="background:var(--ms)"></i>Microsoft Ads</span></td><td class="muted">OAuth + customer ID</td><td class="m">09:42</td><td class="num" style="text-align:right">2 / 2</td><td class="m" style="text-align:right">n/a</td><td><span class="st" style="color:var(--bad)"><i style="background:var(--bad)"></i>429, regeneration paused</span></td></tr>
+            <tr><td><span class="pill"><i class="sw" style="background:#c9c7c0"></i>GA4</span></td><td class="muted">Service account</td><td class="m">10:04</td><td class="num" style="text-align:right">24 / 24</td><td class="m" style="text-align:right">0.9 s</td><td><span class="st" style="color:var(--good)"><i style="background:var(--good)"></i>Healthy</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="overflow:hidden;display:flex;flex-direction:column">
+        <div class="card__head">AI spend ledger <span class="badge badge--warn">$3.80 left this month</span></div>
+        <table class="table ledger">
+          <tbody>
+            <tr style="background:#fff6f4"><td class="m">10:11</td><td>Monthly summary · Casa Verde<div class="faint" style="font-size:11px">est. $4.10 &gt; $3.80 left, refused before the call</div></td><td class="m" style="text-align:right;color:var(--bad);font-weight:500">402 blocked</td></tr>
+            <tr><td class="m">09:58</td><td>Next steps · Lumen Skin Clinic</td><td class="m" style="text-align:right">$0.41</td></tr>
+            <tr><td class="m">09:31</td><td>Monthly summary · Harbor &amp; Pine</td><td class="m" style="text-align:right">$1.12</td></tr>
+            <tr><td class="m">08:47</td><td>Section notes · Northgate Dental</td><td class="m" style="text-align:right">$0.36</td></tr>
+            <tr><td class="m">08:20</td><td>Keyword ideas · Ridgeback Solar</td><td class="m" style="text-align:right">$0.58</td></tr>
+          </tbody>
+        </table>
+        <div style="padding:9px 12px;border-top:1px solid var(--line);font-size:11.5px;margin-top:auto" class="row between"><span class="muted">November reconcile: tracked $148.90, invoice $151.12</span><span class="m" style="color:var(--warn)">+1.5%</span></div>
+      </div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1fr 450px;gap:14px;flex:1;min-height:0">
+      <div class="card" style="overflow:hidden">
+        <div class="card__head">Snapshot cache <span style="font-weight:400;font-size:11.5px;color:var(--muted)">Prewarm cron at <span class="m">05:00</span> · 26 of 26 clients · 6 at a time</span></div>
+        <table class="table">
+          <thead><tr><th>Client</th><th>Source</th><th>Range</th><th>Served</th><th>Pulled</th><th style="text-align:right">Age</th><th>Provenance</th></tr></thead>
+          <tbody>
+            <tr><td>Harbor &amp; Pine Furniture</td><td><span class="pill"><i class="sw" style="background:var(--g)"></i>Google Ads</span></td><td class="m">1 to 21 Dec</td><td><span class="org org--snap">snapshot</span></td><td class="m">08:12</td><td class="m" style="text-align:right">2h 02m</td><td class="m faint">gads:hp-01:dec:c41e</td></tr>
+            <tr><td>Harbor &amp; Pine Furniture</td><td><span class="pill"><i class="sw" style="background:var(--m)"></i>Meta</span></td><td class="m">1 to 21 Dec</td><td><span class="org org--snap">snapshot</span></td><td class="m">08:12</td><td class="m" style="text-align:right">2h 02m</td><td class="m faint">meta:hp-01:dec:9a07</td></tr>
+            <tr><td>Lumen Skin Clinic</td><td><span class="pill"><i class="sw" style="background:var(--m)"></i>Meta</span></td><td class="m">1 to 21 Dec</td><td><span class="org org--live">live</span></td><td class="m">10:09</td><td class="m" style="text-align:right">5m</td><td class="m faint">meta:ls-02:dec:e3b2</td></tr>
+            <tr><td>Casa Verde Realty</td><td><span class="pill"><i class="sw" style="background:var(--l)"></i>LinkedIn</span></td><td class="m">1 to 21 Dec</td><td><span class="org org--snap">snapshot</span></td><td class="m">05:03</td><td class="m" style="text-align:right;color:var(--warn)">5h 11m</td><td class="m faint">li:cv-04:dec:72d8 <span style="color:var(--warn)">kept</span></td></tr>
+            <tr><td>Summit Peak Outfitters</td><td><span class="pill"><i class="sw" style="background:var(--ms)"></i>Microsoft Ads</span></td><td class="m">1 to 21 Dec</td><td><span class="org org--snap">snapshot</span></td><td class="m">05:04</td><td class="m" style="text-align:right">5h 10m</td><td class="m faint">msa:sp-03:dec:1f60</td></tr>
+            <tr><td>Kalye Coffee Co.</td><td><span class="pill"><i class="sw" style="background:var(--m)"></i>Meta</span></td><td class="m">1 to 21 Dec</td><td><span class="org org--snap">snapshot</span></td><td class="m">05:01</td><td class="m" style="text-align:right">5h 13m</td><td class="m faint">meta:kc-05:dec:44f1</td></tr>
+            <tr><td>Tidewater Logistics</td><td><span class="pill"><i class="sw" style="background:var(--l)"></i>LinkedIn</span></td><td class="m">1 to 21 Dec</td><td><span class="org org--snap">snapshot</span></td><td class="m">05:03</td><td class="m" style="text-align:right">5h 11m</td><td class="m faint">li:tw-06:dec:0c9e <span style="color:var(--warn)">kept</span></td></tr>
+            <tr><td>Northgate Dental Group</td><td><span class="pill"><i class="sw" style="background:#c9c7c0"></i>GA4</span></td><td class="m">1 to 21 Dec</td><td><span class="org org--snap">snapshot</span></td><td class="m">09:40</td><td class="m" style="text-align:right">34m</td><td class="m faint">ga4:nd-07:dec:b85c</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column">
+        <div class="card__head">Daily digest <span class="faint m" style="font-weight:400">sent 08:00 to 4 people</span></div>
+        <div class="card__body mail" style="flex:1">
+          <div style="font-weight:600;font-size:12.5px;margin-bottom:4px">Ad Reports: 2 issues, 0 new since yesterday</div>
+          <div class="r"><span class="st" style="color:var(--warn)"><i style="background:var(--warn)"></i></span><div><b>LinkedIn token expires in 6 days</b> for 2 accounts. Re-authorise before 28 Dec or pulls stop.</div></div>
+          <div class="r"><span class="st" style="color:var(--bad)"><i style="background:var(--bad)"></i></span><div><b>Microsoft Ads rate limited</b> at 09:42. Reports keep serving the 05:04 snapshot until the window resets.</div></div>
+          <div class="r"><span class="st" style="color:var(--warn)"><i style="background:var(--warn)"></i></span><div><b>1 PDF export refused</b> for Casa Verde: LinkedIn data failed to load, so no half-empty deck was sent.</div></div>
+          <div class="r"><span class="st" style="color:var(--good)"><i style="background:var(--good)"></i></span><div>7 earlier failures recovered on retry and are folded into this one email.</div></div>
+          <div style="margin-top:10px;background:var(--surface-2);border-radius:5px;padding:8px 10px;color:var(--muted)">One email a day instead of one alert per failed pull, so the alerts still get read.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
