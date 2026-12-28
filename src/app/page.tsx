@@ -1,8 +1,10 @@
 import Image from 'next/image'
 import { chapters, ledger, ledgerMonths, projects } from '@/data/projects'
 import { services, skillGroups } from '@/data/services'
-import { LINKS } from '@/lib/links'
+import { LINKS, mailto } from '@/lib/links'
 import { Case } from '@/components/Case'
+import { CopyEmail } from '@/components/CopyEmail'
+import { LeadForm } from '@/components/LeadForm'
 
 export default function HomePage() {
   return (
@@ -34,6 +36,9 @@ export default function HomePage() {
               </a>
               <a className="btn btn--line" href={LINKS.cv} download>
                 Download CV
+              </a>
+              <a className="btn btn--line" href="#quote">
+                Request a quote
               </a>
             </p>
           </div>
@@ -133,6 +138,22 @@ export default function HomePage() {
         <a className="close__email" href={LINKS.email}>
           {LINKS.emailAddress}
         </a>
+        <p className="btn-row">
+          <CopyEmail />
+          <a className="btn btn--line" href={mailto('[Role] ')}>
+            Email about a role
+          </a>
+          <a className="btn btn--line" href={mailto('[Project] ')}>
+            Email about a project
+          </a>
+        </p>
+        <div id="quote" className="close__lead">
+          <div>
+            <h3 className="close__lead-h">Request a quote or a call</h3>
+            <p className="close__lead-sub">Tell me what you need. I reply within two working days.</p>
+          </div>
+          <LeadForm />
+        </div>
         <div className="close__cols">
           <ul className="close__creds">
             <li>
