@@ -28,8 +28,8 @@
       <div class="nav ${g[0] === on ? 'is-on' : owner(g) ? 'is-open' : ''}" ${g[0] === on ? 'style="background:rgb(255 255 255 / 0.09);color:#fff"' : ''}>${g[1]}${g[0]}${g[2].length ? `<svg class="nav__count" style="width:12px;height:12px;color:#6c7f9c;${owner(g) ? 'transform:rotate(180deg)' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>` : ''}</div>
       ${owner(g) ? g[2].map((s) => `<div class="sub ${s === on ? 'is-on' : ''}">${s}</div>`).join('') : ''}`).join('')}
     <div class="side__foot">
-      <span class="avatar" style="background:#2fb39f;color:#10213d">${side.dataset.who || 'CM'}</span>
-      <div><div style="font-weight:600;color:#fff">${side.dataset.name || 'Carla Mendoza'}</div><div class="faint" style="font-size:11px">${side.dataset.role || 'Strategist · Paid social'}</div></div>
+      <span class="avatar" style="background:#2fb39f;color:#10213d">${side.dataset.who || 'MM'}</span>
+      <div><div style="font-weight:600;color:#fff">${side.dataset.name || 'Margarete Mendoza'}</div><div class="faint" style="font-size:11px">${side.dataset.role || 'Strategist · Paid social'}</div></div>
     </div>
     <div class="ver">v4.2.0 · Asia/Manila</div>`
 })()
