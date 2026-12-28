@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Analytics } from '@vercel/analytics/next'
 import { bricolage, jetbrains } from '@/lib/fonts'
 import { TopBar } from '@/components/TopBar'
 import { ScrollCraftMount } from '@/components/ScrollCraftMount'
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <TopBar />
         <main>{children}</main>
         <ScrollCraftMount />
+        <Analytics />
       </body>
     </html>
   )
