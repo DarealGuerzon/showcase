@@ -252,7 +252,7 @@ a:hover { color: var(--purple-text); }
 
 /* Lead form on the close field: inverse devices (white strokes, ink-on-white send) per the Ink Selection Rule. */
 .close__lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem clamp(2rem, 5vw, 5rem); margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgb(255 255 255 / 0.3); scroll-margin-top: 4.5rem; }
-.close__lead-h { font-size: clamp(1.75rem, 1rem + 2.5vw, 3.25rem); font-weight: 750; line-height: 1.02; letter-spacing: -0.03em; max-width: 14ch; }
+.close__lead-h { font-size: clamp(1.9rem, 1.2rem + 2.2vw, 3.25rem); font-weight: 750; line-height: 1.02; letter-spacing: -0.03em; max-width: 14ch; }
 .close__lead-sub { margin-top: 1rem; color: var(--on-purple-soft); line-height: 1.6; max-width: 30ch; }
 .lead { display: grid; gap: 1.5rem; }
 .lead__topics { display: flex; flex-wrap: wrap; gap: 0.6rem; border: 0; padding: 0; margin: 0; }

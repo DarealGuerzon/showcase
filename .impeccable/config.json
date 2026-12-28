@@ -38,6 +38,12 @@
         ],
         "createdAt": "2026-12-23T07:50:47.533Z",
         "reason": "Claude: terminal UI mockup; a CLI renders one monospace size by nature, hierarchy comes from weight and colour"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "0.875rem",
+        "createdAt": "2026-12-28T06:42:50.719Z",
+        "reason": "Claude triage: existing step used by .private-note/.rel__tag/.hero__tag for small soft notes; top of DESIGN.md Label range (0.7-0.875rem)"
       }
     ]
   }
